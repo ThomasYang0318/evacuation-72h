@@ -816,6 +816,71 @@ body > #mapNotices {position:fixed;z-index:1301;}
   .touch-wide .mapwrap > #playerStatus { bottom:8px; left:8px; }
 }
 </style>
+
+<style id="desktop-zoom-minimap-v11">
+/* Full-size landscape players now use the same follow-camera and map controls. */
+@media (min-width:741px) and (pointer:fine) {
+  .game-stage > .mapwrap {
+    height:clamp(420px,67vh,810px);
+    min-height:0; width:100%; overflow:hidden; display:block; position:relative;
+  }
+}
+.mapwrap > canvas#map {
+  position:absolute; left:0; top:0; max-width:none; max-height:none;
+  margin:0; border:0; box-shadow:none; transform-origin:0 0;
+  touch-action:none; cursor:crosshair;
+}
+.mapwrap > .touch-map-tools {
+  display:flex; position:absolute; top:10px; right:10px;
+  left:auto; bottom:auto; z-index:11; gap:5px; line-height:1;
+}
+.mapwrap > .touch-map-tools button {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:44px; min-height:44px; margin:0; padding:0 7px;
+  color:#fff1cc; background:#172a30ed;
+  border:1px solid #93a39a; border-radius:6px;
+  font:600 13px/1.2 system-ui,sans-serif;
+}
+.mapwrap > .touch-map-tools button[hidden]{display:none}
+.mapwrap > .touch-map-tools button[aria-pressed=true]{color:#142830;background:#f4d798}
+.mapwrap > .touch-map-tools #mapOverview{
+  display:flex; flex-direction:column; align-items:stretch;
+  justify-content:center; width:clamp(88px,12vw,114px);
+  min-height:44px; padding:3px;
+  overflow:hidden; border-color:#8daca8; background:#11262b;
+}
+.mapwrap > .touch-map-tools canvas#miniMap{
+  position:static; display:block; width:100%; height:auto;
+  aspect-ratio:26/19; max-width:none; max-height:none;
+  border:0; margin:0; box-shadow:none;
+  pointer-events:none; image-rendering:auto;
+}
+.mapwrap > .touch-map-tools .mini-caption{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:6px; padding:3px 4px 1px; font:600 12px/1.3 system-ui,sans-serif;
+}
+.mapwrap > .touch-map-tools #mapOverview[aria-pressed=true]{
+  width:auto; padding:0 10px;
+}
+.mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] #miniMap{display:none}
+.mapwrap > .touch-map-tools #mapRecenter{
+  position:absolute; top:calc(100% + 5px); right:0;
+  bottom:auto; white-space:nowrap;
+}
+/* Status bars stay lower-left and pop-up subtitles clear the mini-map. */
+.mapwrap > #playerStatus{z-index:11}
+.mapwrap > #mapNoticeAnchor{top:clamp(100px,12vw,128px)}
+@media (max-width:740px), (pointer:coarse) and (max-width:1100px){
+  .game-stage > .mapwrap{height:auto;min-height:0}
+  .mapwrap > .touch-map-tools{top:8px;right:8px;bottom:auto}
+  .mapwrap > .touch-map-tools #mapOverview{width:clamp(82px,25vw,108px)}
+  .mapwrap > #mapNoticeAnchor{top:clamp(94px,25vw,120px)}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .touch-wide > .mapwrap{height:100%;min-height:0}
+  .touch-wide .mapwrap > #mapNoticeAnchor{top:98px}
+}
+</style>
 </head><body><main class="shell"><header class="top"><div class="brand"><div class="logo" aria-hidden="true">72</div><div><div class="title">撤離倒數：72小時</div></div></div><span id="stairWords" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span><div id="badgeToast" role="status" aria-live="polite" hidden></div><div class="top-actions"><button class="ghost" id="achievementBook" aria-haspopup="dialog">成就</button><button class="ghost" id="sound" aria-haspopup="dialog">聲音設定</button><button class="ghost" id="help">操作說明</button><button class="ghost" id="reset">重新開始</button></div></header><div class="board"><section class="panel game-stage"><div class="maphead"><div><div class="eyebrow" id="chapter">序章 · 操作教學</div><div class="maptitle" id="location">自家公寓</div></div><div style="text-align:right"><div class="small muted" id="timerLabel">準備演練</div><div class="timer" id="timer">--:--</div></div><button type="button" class="mobile-only touch-menu" id="touchMenu" aria-label="遊戲選單" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="menu-glyph" aria-hidden="true"></span></button></div><div id="intakeHint" role="status" aria-live="polite" hidden></div><div class="field-bulletin" id="fieldBulletin" hidden role="status" aria-live="polite"></div><div id="tutorialBar" class="tutorial-bar" hidden aria-live="polite"><div class="stepnum" id="stepnum"></div><div><div class="tutorial-title" id="stepTitle"></div><div class="tutorial-copy" id="stepCopy"></div><div class="tutorial-dots" id="stepDots"></div></div><div id="tutorialVitalsGuide" hidden>
 <p id="tutorialScale">每項滿分 100。</p>
 <dl id="tutorialMeanings" aria-label="健康與體力說明">
@@ -1464,8 +1529,8 @@ function paintStairWords(now) {
   const pos=worldPos(line.actor,now),text=line.actor.line;
   ctx.save();ctx.font='bold 13px system-ui,sans-serif';
   const width=Math.ceil(ctx.measureText(text).width)+14;
-  const left=phoneLayout.matches?Math.max(0,-camera.left*T/camera.tile):0;
-  const right=phoneLayout.matches?Math.min(W*T,(camera.width-camera.left)*T/camera.tile):W*T;
+  const left=camera.tile?Math.max(0,-camera.left*T/camera.tile):0;
+  const right=camera.tile?Math.min(W*T,(camera.width-camera.left)*T/camera.tile):W*T;
   const x=Math.max(left+3,Math.min(right-width-3,(pos.x+.5)*T-width/2)),y=Math.max(3,pos.y*T-28);
   r(x,y,width,24,'#3b473f');r(x+2,y+2,width-4,20,'#f3ecd7');
   label(text,x+width/2,y+16,'#283932',13);r(Math.max(x+5,Math.min(x+width-9,(pos.x+.5)*T)),y+24,5,3,'#ddd5bf');ctx.restore();
@@ -1501,7 +1566,7 @@ function beginSceneFrame() {
   if (viewWidth <= 0 || viewHeight <= 0) return false;
 
   let mapWidth, mapHeight, left, top;
-  if (phoneLayout.matches) {
+  if (camera.tile) {
     mapWidth = W * camera.tile;
     mapHeight = H * camera.tile;
     left = camera.left;
@@ -2306,7 +2371,7 @@ function playQuotedDialogue(speaker, questId, prose) {
 function playNearbyDialogue(bubble, part, actor, line, pos) {
   if (bubble.voicedPart === part || document.hidden || $('touchDrawer').open) return;
   if (worldDistance(actor, {x:S.px, y:S.py}) > 5) return;
-  if (phoneLayout.matches) {
+  if (camera.tile) {
     const x = camera.left + (pos.x + .5) * camera.tile;
     const y = camera.top + pos.y * camera.tile;
     if (x < 0 || x > camera.width || y < 0 || y > camera.height) return;
@@ -4846,14 +4911,14 @@ function escapeReportText(value){
 
 function end(failed){S.phase='end';let name;let rel=S.relations, flags=S.flags;if(S.stats.health<=0||S.flags.deathCause){name='未能抵達明天'}else if(failed){name='下一站：醫療照護'}else if(S.stats.health<30){name='下一站：醫療照護'}else if(flags.bear&&flags.kidReunion){name='熊熊的任務完成了'}else if(flags.helper&&S.stats.trust>=48&&S.stats.health>=55){name='守護家園'}else if(flags.consoleAward&&(rel.gamer||0)>=3){name='最昂貴的磚頭'}else if(flags.late){name='晚了幾秒'}else if(S.stats.health<50||S.stats.energy<28){name='陌生人的善意'}else if(flags.truth&&S.stats.trust>=32){name='真相守門人'}else if(flags.family){name='我回來了'}else if(flags.noodles){name='泡麵富翁'}else if(S.stats.comm<15){name='永遠的離線'}else if(S.packed.length<=3&&!S.late){name='極簡生存者'}else{name='平安度過'}S.outcome=name;playCue(failed||S.stats.health<30?'loss':'ending');let unlocked=[];try{const saved=JSON.parse(localStorage.getItem('evac72-v5-endings')||'[]');unlocked=Array.isArray(saved)?saved.filter(n=>typeof n==='string'):[];if(!unlocked.includes(name))unlocked.push(name);localStorage.setItem('evac72-v5-endings',JSON.stringify(unlocked))}catch{unlocked=[name]};renderUI();showEndReport(name,unlocked)}
 function intro() {
-  const controls = phoneLayout.matches ? '點地板移動，點物資拾取。' : '方向鍵或 WASD 移動，按 E 拾取物資。';
+  const controls = '點地板移動，點物資拾取。右上角可查看全圖。';
   openDialog(`<time class="eyebrow" datetime="21:21">21:21</time>
     <h1 id="dialogTitle">撤離倒數：72小時</h1>
     <p><strong>行動</strong>　${controls}</p>
     <div class="mission"><strong>目標</strong>　60 秒內裝好背包，到大門撤離。</div>
     <div class="foot"><button class="ghost" data-action="skipTutorial">跳過教學</button><button class="primary" data-action="tutorial">開始教學</button></div>`, 'intro');
 }
-function help(){openDialog(`<h2 id="dialogTitle">操作說明</h2><ul class="help-points">${phoneLayout.matches?'<li>點地板移動，點道具拾取，點居民交談。</li><li>拖曳查看附近。點小地圖看整層，青色是你，金色是目標。</li>':'<li>方向鍵或 WASD 移動，E 互動。也可點地板或目標。</li>'}<li>整備限時 60 秒，開啟選單仍會倒數。背包越重，走得越慢，每一步也越耗體力。</li><li>停在原地可恢復體力。耗盡時，休息到 ${WALK_AGAIN_AT} 點才能再走。搬運等重活也會耗力，體力不足時硬撐會受傷。</li><li>警報響起即停止搜集，前往大門。到避難處後，可與居民交談或休息。</li><li>缺水或肚子餓時，狀態列會提醒你。打開背包可喝一瓶水，或吃一份食物。</li><li>和居民交談時，可按右上角的「小知識」查看出處。</li></ul><div class="foot"><button class="primary" data-action="close">返回遊戲</button></div>`,'help')}
+function help(){openDialog(`<h2 id="dialogTitle">操作說明</h2><ul class="help-points"><li>點地板移動，點道具拾取，點居民交談。</li><li>拖曳查看附近，右上角小地圖可展開全圖；青色是你，金色是目標。</li><li>整備限時 60 秒，開啟選單仍會倒數。背包越重，走得越慢，每一步也越耗體力。</li><li>停在原地可恢復體力。耗盡時，休息到 ${WALK_AGAIN_AT} 點才能再走。搬運等重活也會耗力，體力不足時硬撐會受傷。</li><li>警報響起即停止搜集，前往大門。到避難處後，可與居民交談或休息。</li><li>缺水或肚子餓時，狀態列會提醒你。打開背包可喝一瓶水，或吃一份食物。</li><li>和居民交談時，可按右上角的「小知識」查看出處。</li></ul><div class="foot"><button class="primary" data-action="close">返回遊戲</button></div>`,'help')}
 
 
 const NPC_IDLE={manager:'「我以前送信，現在送包裹。怎麼退休了還是在幫大家找東西。」',uncle:'「這棟樓我住了三十年，閉著眼睛都知道哪扇門是誰家。今天可不能閉著眼走。」',aunt:'「我兒子總說我想太多。其實我只是想知道他吃飯了沒有。」',kid:'「我把今天的事都畫下來，媽媽看到就會知道我在這裡。」',gamer:'「現實副本沒有存檔點。希望下一關可以有熱水。」',volunteer:'「先照顧好自己。等我換班，也想打個電話回家。」',nurse:'「你不用忍著不舒服。有需要就告訴我，這不是比誰能撐。」',supply:'「每一批物資都在登記。先說你的需求，不用不好意思。」',reg:'「我先記下聯絡方式；不必因為證件沒帶就不敢來。」',notice:'公告上的時間正在更新。',rest:'休息區有居民坐著等候。'};
@@ -6100,10 +6165,10 @@ function setMapView(overview, follow = true) {
 }
 
 function updateMapCamera(now) {
-  if (!phoneLayout.matches || !S || !camera.width || !camera.height) return;
+  if (!S || !camera.width || !camera.height) return;
   // Keep the return control clear of the tiles on the expanded map.
   const w = camera.width, h = camera.overview ? Math.max(1, camera.height - 56) : camera.height;
-  const tile = camera.overview ? Math.min(w / W, h / H) : Math.max(44, w / W, h / H);
+  const tile = camera.overview ? Math.min(w / W, h / H) : phoneLayout.matches ? Math.max(44,w/W,h/H) : Math.max(48,Math.min(72,w/17),Math.min(72,h/12));
   const width = W * tile, height = H * tile;
   let left = camera.left, top = camera.top;
   if ((camera.follow && !gesture) || camera.overview) {
@@ -6134,12 +6199,7 @@ function measureMap() {
   desktopMapBounds = null;
   camera.width = mapViewport.clientWidth;
   camera.height = mapViewport.clientHeight;
-  if (phoneLayout.matches) updateMapCamera(performance.now());
-  else {
-    ['width', 'height', 'transform'].forEach(name => mapCanvas.style.removeProperty(name));
-    camera.tile = 0;
-    camera.transform = null;
-  }
+  updateMapCamera(performance.now());
 }
 
 function resetMapCamera() {
@@ -6153,7 +6213,7 @@ function showTapMark(x, y, blocked = false) {
 }
 
 function drawTouchMarks(now) {
-  if (!phoneLayout.matches || !$('overlay').hidden) return;
+  if (!camera.tile || !$('overlay').hidden) return;
   if (camera.overview) {
     const p = positionAt(now);
     const x = (p.x + 0.5) * T, y = (p.y + 0.5) * T;
@@ -6282,7 +6342,7 @@ mapCanvas.addEventListener('touchend', event => {
   if (phoneLayout.matches && event.cancelable) event.preventDefault();
 }, {passive:false});
 mapCanvas.addEventListener('pointerdown', event => {
-  if (!phoneLayout.matches || !$('overlay').hidden || event.button !== 0) return;
+  if (!$('overlay').hidden || event.button !== 0) return;
   if (gesture) {
     gesture.cancelled = true;
     return;
@@ -6348,7 +6408,6 @@ function renderTouchCopy() {
   document.body.dataset.uiPhase = S.phase;
   const controls = document.querySelector('.controls');
   controls.classList.toggle('touch-at-door', phoneLayout.matches && atDoor());
-  if (!phoneLayout.matches) return;
   const phase = S.phase, exit = $('finishprep'), action = $('interact');
   if (phase === 'tutorial') {
     $('timerLabel').textContent = '教學演練';
@@ -6370,7 +6429,10 @@ function renderTouchCopy() {
     $('hint').textContent = atDoor() ? '已到大門，點「離開住宅」。' :
       phase === 'evacuate' ? '警報已響，點「前往大門」撤離。' : '倒數結束前，到大門撤離。';
     $('sceneStatus').textContent = phase === 'evacuate' ? '立即撤離' : atDoor() ? '已到大門' : '整備中';
-  } else if (phase === 'story') syncStoryTouch(nearest());
+  } else if (phase === 'story') {
+    syncStoryTouch(nearest());
+    $('hint').textContent = nearest() ? '點人物交談，或點空地移動。' : '點地板移動，點人物或任務標記互動。';
+  }
 }
 
 const incidentLightControl=document.createElement('button');
@@ -6380,10 +6442,8 @@ incidentLightControl.className='ghost';
 incidentLightControl.textContent='打開手電筒';
 incidentLightControl.onclick=incidentFlash;
 $('peopleJournal').onclick=personJournal;
-$('map').addEventListener('pointerdown',e=>{if(phoneLayout.matches||!$('overlay').hidden||S.phase==='end')return;let b=$('map').getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*W),y=Math.floor((e.clientY-b.top)/b.height*H);let o=objects.find(a=>a.x===x&&a.y===y&&(a.npc||a.items?.length)&&incidentVisible(a));if(S.phase==='tutorial'){if(tutorialStep===1){if(x===currentHome.first.x&&y===currentHome.first.y){path=bfs(x,y)||[];target=null}return}if(tutorialStep===2){if(o?.id===TRAIN_ITEM){goObject(o);return}path=bfs(x,y)||[];target=null;return}if(tutorialStep===3){if(o?.id===TRAIN_ITEM)pickup(o);return}if(tutorialStep===6){path=bfs(x,homeDoorTap(x,y)?currentHome.door.y:y)||[];target=null}return}if(mode==='home'&&homeDoorTap(x,y)&&S.phase!=='tutorial'){goObject(objects.find(a=>a.id==='exit'));return}if(o&&(S.phase!=='evacuate'||o.kind)){goObject(o);return}path=bfs(x,y)||[];target=null;});
-$('map').addEventListener('pointermove',e=>{if(phoneLayout.matches||S.phase!=='prep')return;let b=$('map').getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*W),y=Math.floor((e.clientY-b.top)/b.height*H);hoverId=objects.find(o=>o.x===x&&o.y===y&&o.items?.length)?.id||null;$('map').style.cursor=hoverId?'pointer':'default'});$('map').addEventListener('pointerleave',()=>{hoverId=null;$('map').style.cursor='default'});
 const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}, keyMap={w:'up',a:'left',s:'down',d:'right',arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right'};window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(keyMap[k]&&$('overlay').hidden){e.preventDefault();if(!e.repeat&&!S.exhausted){keys[keyMap[k]]=true;path=[];target=null}}if(k==='e'&&$('overlay').hidden&&!e.repeat){e.preventDefault();interact()}if(k==='escape'&&modalType==='result'&&$('dialog').querySelector('.exchange')){e.preventDefault();$('dialog').querySelector('[data-action=returnStory]')?.click();return}if(k==='escape'&&['bag','help','confirm','quest','npc','neighborRequest','audio','achievements'].includes(modalType)){closeDialog();activeQuest=null;renderUI()}});window.addEventListener('keyup',e=>{let k=keyMap[e.key.toLowerCase()];if(k)keys[k]=false});window.addEventListener('blur',()=>{keys={}});document.querySelectorAll('[data-dir]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();if(!$('overlay').hidden||S.exhausted)return;b.setPointerCapture(e.pointerId);keys[b.dataset.dir]=true;path=[];target=null;move(...dirs[b.dataset.dir])});['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,()=>keys[b.dataset.dir]=false))});
-$('wait').onclick=waitScene;$('interact').onclick=interact;$('startprep').onclick=startPrep;$('finishprep').onclick=()=>phoneLayout.matches?walkToDoor():finishPrep();$('help').onclick=help;$('sound').onclick=openAudioSettings;$('reset').onclick=()=>openDialog(`<h2 id="dialogTitle">重新開始？</h2><p>這一局將重新開始。圖鑑、成就和結局收藏會保留。</p><div class="foot"><button data-action="close">取消</button><button class="primary" data-action="restart">重新開始</button></div>`,'confirm');$('inventory').addEventListener('click',e=>{let b=e.target.closest('[data-bag]');if(b)showBag(Number(b.dataset.bag))});$('dialog').addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.action;if(a==='tutorial'||a==='skipTutorial'){openPrepNotice(a==='tutorial');return}if(a==='close'||a==='returnStory'){closeDialog();activeQuest=null;if(a==='returnStory'&&(S.flags.medicalTransfer||S.stats.health<=0)){end(true)}else renderUI()}else if(a==='waitBasement'||a==='waitRelief')waitScene();else if(a==='relief')moveScene('relief',12);else if(a==='final')moveScene('final',72);else if(a==='restart'){gameAudio.enterTitle();closeDialog();resetState();intro()}else if(b.dataset.cross!==undefined)crossStairs(b.dataset.cross);else if(b.dataset.wait!==undefined)resolveWait(b.dataset.wait);else if(b.dataset.quest!==undefined){let q=byID(b.dataset.quest);if(q)showQuest(q)}else if(b.dataset.use!==undefined){const slot=Number(b.dataset.use);if(modalType==='bag'&&$('dialog').contains(b)&&S.bag[slot]===b.dataset.item)useItem(slot)}else if(b.dataset.drop!==undefined){let i=Number(b.dataset.drop);if(['prep','tutorial'].includes(S.phase)&&S.bag[i]){playCue('drop');let k=S.bag.splice(i,1)[0];log(`丟棄 ${ITEMS[k].n}`);closeDialog();if(S.phase==='tutorial'){const practice=objects.find(o=>o.id===TRAIN_ITEM);if(practice)practice.items=[k];advance(6)}else{let spots=[[S.px,S.py],[S.px+1,S.py],[S.px-1,S.py],[S.px,S.py+1],[S.px,S.py-1]];let loc=spots.find(([x,y])=>pass(x,y)&&!objects.some(o=>o.x===x&&o.y===y&&(o.items?.length||o.kind)));if(loc)objects.push({id:'drop'+frame+'-'+objects.length,x:loc[0],y:loc[1],n:'地上物品',items:[k]});renderUI()}}}else if(b.dataset.choice!==undefined)choose(Number(b.dataset.choice))});
+$('wait').onclick=waitScene;$('interact').onclick=interact;$('startprep').onclick=startPrep;$('finishprep').onclick=walkToDoor;$('help').onclick=help;$('sound').onclick=openAudioSettings;$('reset').onclick=()=>openDialog(`<h2 id="dialogTitle">重新開始？</h2><p>這一局將重新開始。圖鑑、成就和結局收藏會保留。</p><div class="foot"><button data-action="close">取消</button><button class="primary" data-action="restart">重新開始</button></div>`,'confirm');$('inventory').addEventListener('click',e=>{let b=e.target.closest('[data-bag]');if(b)showBag(Number(b.dataset.bag))});$('dialog').addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.action;if(a==='tutorial'||a==='skipTutorial'){openPrepNotice(a==='tutorial');return}if(a==='close'||a==='returnStory'){closeDialog();activeQuest=null;if(a==='returnStory'&&(S.flags.medicalTransfer||S.stats.health<=0)){end(true)}else renderUI()}else if(a==='waitBasement'||a==='waitRelief')waitScene();else if(a==='relief')moveScene('relief',12);else if(a==='final')moveScene('final',72);else if(a==='restart'){gameAudio.enterTitle();closeDialog();resetState();intro()}else if(b.dataset.cross!==undefined)crossStairs(b.dataset.cross);else if(b.dataset.wait!==undefined)resolveWait(b.dataset.wait);else if(b.dataset.quest!==undefined){let q=byID(b.dataset.quest);if(q)showQuest(q)}else if(b.dataset.use!==undefined){const slot=Number(b.dataset.use);if(modalType==='bag'&&$('dialog').contains(b)&&S.bag[slot]===b.dataset.item)useItem(slot)}else if(b.dataset.drop!==undefined){let i=Number(b.dataset.drop);if(['prep','tutorial'].includes(S.phase)&&S.bag[i]){playCue('drop');let k=S.bag.splice(i,1)[0];log(`丟棄 ${ITEMS[k].n}`);closeDialog();if(S.phase==='tutorial'){const practice=objects.find(o=>o.id===TRAIN_ITEM);if(practice)practice.items=[k];advance(6)}else{let spots=[[S.px,S.py],[S.px+1,S.py],[S.px-1,S.py],[S.px,S.py+1],[S.px,S.py-1]];let loc=spots.find(([x,y])=>pass(x,y)&&!objects.some(o=>o.x===x&&o.y===y&&(o.items?.length||o.kind)));if(loc)objects.push({id:'drop'+frame+'-'+objects.length,x:loc[0],y:loc[1],n:'地上物品',items:[k]});renderUI()}}}else if(b.dataset.choice!==undefined)choose(Number(b.dataset.choice))});
 setInterval(()=>{const now=performance.now();if(S.phase==='prep'){let prev=S.seconds;S.seconds=Math.max(0,Math.ceil((S.deadline-now)/1000));if(prev!==S.seconds){renderUI();if(S.seconds===45){toast('電視插播整備消息');playCue('notify')}if(S.seconds===30){toast('家人：留出走到出口的時間。');playCue('notify')}if(S.seconds===15){playCue('attention');toast('剩 15 秒，留時間走到大門。')}if(S.seconds<=5&&S.seconds>0)playCue('count')}if(S.seconds===0){timeUp();return}}updateWalkingRest(now);if(!$('overlay').hidden||document.hidden||$('touchDrawer').open||S.phase==='end'||S.exhausted)return;if(now-S.lastStep>=stepDelay()){let dir=Object.keys(keys).find(k=>keys[k]);if(dir){move(...dirs[dir])}else if(path.length){let p=path[0],oldPath=path;let ok=move(p.x-S.px,p.y-S.py);if(ok&&path===oldPath){path.shift();if(!path.length&&target){let o=objects.find(a=>a.id===target);target=null;if(o&&near(o))interactObject(o)}}else if(!ok){path=[];target=null}}}},35);
 
 // These stable public identifiers keep old result links working when the report layout changes.
