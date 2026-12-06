@@ -950,8 +950,11 @@ function nextHomeIndex() {
 
 
 // Each room contributes one item before any room gets a second.
+
 function drawHomeSupplies() {
-  const pools = [
+  // Water and shelf-stable meals are repeatable portions; the player still has
+  // to decide which ones fit in the emergency bag.
+  const pools=[
     ['plush','console','shoes','jacket','id','whistle'],
     ['blanket','med','aid','id','jacket'],
     ['radio','contact','laptop','battery','flash'],
@@ -959,33 +962,36 @@ function drawHomeSupplies() {
     ['hygiene','aid'],
     ['flash','shoes','whistle','jacket','battery','snack','noodle']
   ];
-  const bins = pools.map(()=>[]);
-  const chosen = new Set();
-  function draw(room, choices) {
-    const available = choices.filter(k=>!chosen.has(k));
-    if (!available.length) return;
-    const item = available[Math.floor(Math.random()*available.length)];
-    bins[room].push(item);
-    chosen.add(item);
+  const bins=pools.map(()=>[]),used=new Set();
+  function add(room,item,repeat=false){
+    if(!repeat&&used.has(item))return false;
+    bins[room].push(item);used.add(item);return true;
   }
-  const chargerPair = Math.random() < .35;
-  draw(0, chargerPair ? ['power'] : pools[0]);
-  draw(4, pools[4]);
-  draw(1, pools[1]);
-  draw(2, ['radio','contact']);
-  draw(3, ['water']);
-  const foodRoom = Math.random() < .5 ? 3 : 5;
-  draw(foodRoom, ['food','snack']);
-  if (foodRoom===3) draw(5, pools[5]);
-  if (chargerPair) draw(2, ['cable']);
-  const targetCount = 12 + Math.floor(Math.random()*4);
-  // Fill the least-stocked rooms first. A second item in the bathroom is optional.
-  while (chosen.size < targetCount) {
-    const eligible = shuffle(pools.map((_,i)=>i)).filter(i=>
-      bins[i].length < (i===4?2:3) && pools[i].some(k=>!chosen.has(k)));
-    if (!eligible.length) break;
+  function pick(room,options){
+    const available=options.filter(item=>!used.has(item));
+    return available.length&&add(room,available[Math.floor(Math.random()*available.length)]);
+  }
+  const chargerPair=Math.random()<.35;
+  pick(0,chargerPair?['power']:pools[0]);
+  pick(1,pools[1]);pick(2,['radio','contact']);pick(4,pools[4]);
+  if(chargerPair)pick(2,['cable']);
+
+  // Kitchen pantry and fridge: two bottles, two meals and a snack/noodle.
+  for(const item of ['water','food','water','food'])add(3,item,true);
+  add(3,Math.random()<.5?'noodle':'snack',true);
+  // Dining area and bedroom: readily accessible backup drink and food.
+  for(const item of ['water','snack',Math.random()<.55?'food':'noodle'])add(5,item,true);
+  add(0,'water',true);add(0,'snack',true);
+
+  const roomLimits=[4,3,4,6,2,5],targetCount=19+Math.floor(Math.random()*3);
+  let count=bins.reduce((n,items)=>n+items.length,0);
+  while(count<targetCount){
+    const eligible=shuffle(pools.map((_,i)=>i)).filter(i=>
+      bins[i].length<roomLimits[i]&&pools[i].some(item=>!used.has(item)));
+    if(!eligible.length)break;
     eligible.sort((a,b)=>bins[a].length-bins[b].length);
-    draw(eligible[0], pools[eligible[0]]);
+    if(pick(eligible[0],pools[eligible[0]]))count++;
+    else break;
   }
   return bins;
 }
@@ -1038,6 +1044,9 @@ function buildHome(index, practice=false) {
   const door=point(entrance,H-2);
   reserve(door);
   reserve(point(entrance,H-3));
+  reserve(point(entrance,H-4));
+  reserve(point(entrance-1,H-2));
+  reserve(point(entrance+1,H-2));
   for (const d of doors) {
     tileMap[d.y][d.x]='floor';
     reserve(d);
@@ -1048,6 +1057,28 @@ function buildHome(index, practice=false) {
   const spawn=point(spawnX,t+2), first=point(spawnX,t+3), battery=point(r-1,t+2);
   for(const p of [spawn,first,battery]) reserve(p);
   const furnishings=[];
+  function layoutConnected() {
+    // A furniture candidate must leave the apartment entry and every room reachable.
+    const blocked=new Set();
+    for(const f of furnishings)for(let y=f.y;y<f.y+f.h;y++)
+      for(let x=f.x;x<f.x+f.w;x++)blocked.add(key(x,y));
+    const visited=new Set([key(spawn.x,spawn.y)]),queue=[spawn];
+    for(let i=0;i<queue.length;i++){
+      const p=queue[i];
+      for(const [dx,dy] of [[0,1],[0,-1],[1,0],[-1,0]]){
+        const x=p.x+dx,y=p.y+dy,k=key(x,y);
+        if(tileMap[y]?.[x]!=='floor'||blocked.has(k)||visited.has(k))continue;
+        visited.add(k);queue.push({x,y});
+      }
+    }
+    if(!visited.has(key(door.x,door.y))||
+       doors.some(d=>!visited.has(key(d.x,d.y))))return false;
+    return zones.every(z=>{
+      for(let y=z.y;y<z.y+z.h;y++)for(let x=z.x;x<z.x+z.w;x++)
+        if(visited.has(key(x,y)))return true;
+      return false;
+    });
+  }
   const within=(x,y,z)=>x>=z.x&&x<z.x+z.w&&y>=z.y&&y<z.y+z.h;
   function addFurniture(i,type,dx,dy,w,h,col) {
     const [l,t,r,b]=specs[i];
@@ -1058,19 +1089,29 @@ function buildHome(index, practice=false) {
       for(let j=yy;j<yy+h;j++) for(let k=x;k<x+w;k++) {
         if(tileMap[j][k]==='wall'||reserved.has(key(k,j))||furnishings.some(f=>within(k,j,f))) clear=false;
       }
-      if(clear){const f={x,y:yy,w,h,t:type,col};furnishings.push(f);return f;}
+      if(clear){const f={x,y:yy,w,h,t:type,col};furnishings.push(f);if(layoutConnected())return f;furnishings.pop();}
     }
     return null;
   }
+  // Placing the counter, refrigerator, WC and living room furniture near
+  // logical walls keeps the central walking route free.
+  const dims=i=>({w:specs[i][2]-specs[i][0]+1,h:specs[i][3]-specs[i][1]+1});
+  const bathSize=dims(4),livingSize=dims(5);
   addFurniture(0,'bed',0,0,2,3,'#809899');
   addFurniture(0,'desk',r-l-2,0,3,2,'#a48760');
-  addFurniture(1,'bed',0,0,3,2,'#b18f81'); addFurniture(1,'cabinet',5,0,2,2,'#a28261');
-  addFurniture(2,'books',0,0,3,2,'#99734b'); addFurniture(2,'desk',5,0,2,2,'#a58c6c');
-  addFurniture(3,'kitchen',0,0,4,2,'#c0bfa2'); addFurniture(3,'fridge',8,7,2,2,'#b9c6ba');
+  addFurniture(1,'bed',0,0,3,2,'#b18f81');
+  addFurniture(1,'cabinet',Math.max(0,dims(1).w-2),0,2,2,'#a28261');
+  addFurniture(2,'books',0,0,3,2,'#99734b');
+  addFurniture(2,'desk',Math.max(0,dims(2).w-2),0,2,2,'#a58c6c');
+  addFurniture(3,'kitchen',0,0,4,2,'#c0bfa2');
+  addFurniture(3,'fridge',4,0,2,2,'#b9c6ba');
   addFurniture(4,'sink',0,0,2,1,'#afc2b8');
-  addFurniture(5,'sofa',0,0,3,2,'#73907a'); addFurniture(5,'table',7,1,2,2,'#a88a62');
-  addFurniture(5,'tv',2,6,2,1,'#666a60');
-  addFurniture(4,'wc',0,4,1,1,'#e0e2d0');
+  addFurniture(4,'wc',Math.max(0,bathSize.w-1),Math.max(1,bathSize.h-2),1,1,'#e0e2d0');
+  const sofaX=Math.max(1,Math.min(livingSize.w-4,livingSize.w<=9?livingSize.w-5:3));
+  addFurniture(5,'sofa',sofaX,0,3,2,'#73907a');
+  if(!addFurniture(5,'table',Math.max(0,livingSize.w-2),1,2,2,'#a88a62'))
+    addFurniture(5,'table',Math.max(0,livingSize.w-2),1,2,1,'#a88a62');
+  addFurniture(5,'tv',sofaX+1,Math.min(4,livingSize.h-1),2,1,'#666a60');
   const stocked = [];
   if (practice) {
     stocked.push({id:TRAIN_ITEM,...battery,n:'書桌旁',items:['power']});
@@ -1108,7 +1149,7 @@ function buildHome(index, practice=false) {
         const spot=candidates.shift();
         if(!spot) return;
         placed.push(spot);const {x,y}=spot;
-        stocked.push({id:'supply-'+item,x,y,n:z.n,items:[item]});
+        stocked.push({id:'supply-'+room+'-'+placed.length+'-'+item,x,y,n:z.n,items:[item]});
       });
     });
   }
