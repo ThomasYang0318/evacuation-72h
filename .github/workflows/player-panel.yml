@@ -1,0 +1,61 @@
+name: Player Panel — separate desktop and mobile research
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "styles/**"
+      - "index.html"
+      - "tools/player-panel.cjs"
+      - "agents/player-research/**"
+      - ".github/workflows/player-panel.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "styles/**"
+      - "index.html"
+      - "agents/player-research/**"
+      - ".github/agents/**"
+      - ".github/workflows/player-panel.yml"
+  workflow_dispatch:
+  schedule:
+    # Monday 09:00 Asia/Taipei.
+    - cron: "0 1 * * 1"
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright for synthetic personas
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run seven independent interest personas for desktop and mobile
+        run: node tools/player-panel.cjs
+        env:
+          PANEL_OUTPUT: player-panel-artifacts
+      - name: Upload JSON, Markdown and screenshot evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: player-panel-evidence
+          path: player-panel-artifacts/
+          if-no-files-found: ignore
+      - name: Handoff verified findings to GitHub Issues
+        if: always() && github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+          PANEL_OUTPUT: player-panel-artifacts
+        run: node tools/publish-player-panel.cjs

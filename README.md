@@ -23,3 +23,7 @@
 - **完整版本**：`node tools/build-standalone.cjs` 可重新生成 `versions/v2.0.html`，不需 npm 安裝。
 - **裝置驗收**：GitHub Actions 透過 Playwright 分開測桌面、手機直向／橫向及核心劇情。
 - **協作改版**：修改 `src/` 新增檔案時須同步更新 `src/manifest.cjs`、`index.html` 和版本快照，且不刪除舊版。
+
+## 多興趣玩家研究統籌 Agent
+
+已建立 [玩家研究面板](agents/player-research/README.md) 與 `.github/agents/` 下的七種評審角色、統籌及修復協調 Agent。使用 [Player Panel GitHub Actions](.github/workflows/player-panel.yml) 產生**電腦、手機直向、手機橫向各自獨立**的模擬測試與截圖；確定的問題會交由對應領域 Agent，主觀意見仍需真正的 Agent／人工評審補齊。
