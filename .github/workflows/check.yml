@@ -16,3 +16,25 @@ jobs:
           node-version: '22'
       - name: Run dependency-free tests
         run: node --test tests/*.test.cjs
+
+  browser-smoke:
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test runtime (not needed for the game)
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test desktop and mobile viewports separately
+        run: node tests/browser-smoke.cjs
+      - name: Upload viewport screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v19-viewport-screenshots
+          path: test-artifacts/*.png
+          if-no-files-found: ignore
