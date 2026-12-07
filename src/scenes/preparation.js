@@ -3,7 +3,7 @@ function startPrep(){
   if(S.phase!=='tutorial'||tutorialStep!==7)return;
   closeDialog();
   const homeIndex=S.homeIndex,alarmSeen=S.seenNotes?.includes('phone_alarm');
-  S=initialRunState();
+  S=sessionStore.create();
   if(alarmSeen)S.seenNotes=['phone_alarm'];
   S.homeIndex=homeIndex;
   S.phase='prep';

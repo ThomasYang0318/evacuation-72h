@@ -11,72 +11,88 @@ function clearMovementInput() {
   path = [];
   target = null;
 }
-function move(dx, dy) {
+class MovementController {
+ constructor(readState){this.readState=readState;}
+ get state(){return this.readState();}
+ move(dx, dy) {
   const now = performance.now();
-  if (now - S.lastStep < stepDelay() || Math.abs(dx) + Math.abs(dy) !== 1) return false;
+  if (now - this.state.lastStep < stepDelay() || Math.abs(dx) + Math.abs(dy) !== 1) return false;
   if (!oldMove(dx, dy)) return false;
-  S.lastStep = now;
-  S.steps++;
-  if(['prep','evacuate'].includes(S.phase)&&atDoor()){S.walkingUntil=0;finishPrep();return true;}
-  if(S.phase==='story'&&mode==='hall'&&GameSystems.PassageZones.isStairTile(S.px,S.py)){S.flags.stairs=true;moveScene('stairs',1+Number(!!S.flags.liftTried));return true;}
-  if (S.phase !== 'tutorial') {
-    S.walkingUntil = now + stepDelay();
-    S.nextRestAt = S.walkingUntil + REST_DELAY_MS;
+  this.state.lastStep = now;
+  this.state.steps++;
+  if(['prep','evacuate'].includes(this.state.phase)&&atDoor()){this.state.walkingUntil=0;finishPrep();return true;}
+  if(this.state.phase==='story'&&mode==='hall'&&GameSystems.PassageZones.isStairTile(this.state.px,this.state.py)){this.state.flags.stairs=true;moveScene('stairs',1+Number(!!this.state.flags.liftTried));return true;}
+  if (this.state.phase !== 'tutorial') {
+    this.state.walkingUntil = now + stepDelay();
+    this.state.nextRestAt = this.state.walkingUntil + REST_DELAY_MS;
   }
-  if (S.phase === 'story') {
-    S.storySteps++;
-    if (mode === 'stairs' && S.px >= 15 && S.py >= 11) playStairBlackout();
+  if (this.state.phase === 'story') {
+    this.state.storySteps++;
+    if (mode === 'stairs' && this.state.px >= 15 && this.state.py >= 11) playStairBlackout();
     incidentStep();
   }
   anim.end = anim.start + (reduced ? 0 : Math.min(stepDelay() - 8, 170));
   renderUI();
   return true;
 }
-function updateWalkingRest(now) {
-  const previous = S.lastStaminaTick || now;
-  S.lastStaminaTick = now;
-  if (S.phase === 'tutorial' || S.phase === 'end') return;
+
+ tick(now) {
+  const previous = this.state.lastStaminaTick || now;
+  this.state.lastStaminaTick = now;
+  if (this.state.phase === 'tutorial' || this.state.phase === 'end') return;
   if (document.hidden || !$('overlay').hidden || $('touchDrawer').open) {
-    S.walkingUntil = 0;
-    S.nextRestAt = now + REST_DELAY_MS;
+    this.state.walkingUntil = 0;
+    this.state.nextRestAt = now + REST_DELAY_MS;
     return;
   }
   const elapsedMs = Math.max(0, Math.min(250, now - previous));
-  const walkedMs = Math.max(0, Math.min(now, S.walkingUntil) - (now - elapsedMs));
+  const walkedMs = Math.max(0, Math.min(now, this.state.walkingUntil) - (now - elapsedMs));
   const movementRequested = path.length || target || Object.values(keys).some(Boolean);
   if (walkedMs > 0) {
-    S.nextRestAt = now + REST_DELAY_MS;
-    if (S.stats.energy > 0) {
-      S.staminaDrainCarry += walkedMs / 1000 * walkingEnergyCost();
-      const spent = Math.floor(S.staminaDrainCarry);
+    this.state.nextRestAt = now + REST_DELAY_MS;
+    if (this.state.stats.energy > 0) {
+      this.state.staminaDrainCarry += walkedMs / 1000 * walkingEnergyCost();
+      const spent = Math.floor(this.state.staminaDrainCarry);
       if (spent > 0) {
-        S.staminaDrainCarry -= spent;
+        this.state.staminaDrainCarry -= spent;
         changeStats({energy:-spent});
         renderPlayerStatus();
       }
-    } else S.staminaDrainCarry = 0;
+    } else this.state.staminaDrainCarry = 0;
     return;
   }
-  if (movementRequested || now < S.nextRestAt || S.stats.energy >= 100) return;
-  S.nextRestAt = now + REST_INTERVAL_MS;
-  S.staminaDrainCarry = 0;
+  if (movementRequested || now < this.state.nextRestAt || this.state.stats.energy >= 100) return;
+  this.state.nextRestAt = now + REST_INTERVAL_MS;
+  this.state.staminaDrainCarry = 0;
   changeStats({energy:REST_GAIN});
   renderPlayerStatus();
 }
-function recordItem(k,where,consume=false,slot=S.bag.indexOf(k)){if(slot<0||S.bag[slot]!==k)return;S.used[k]??=[];S.used[k].push(where);if(consume){S.bag.splice(slot,1);S.spent[k]=(S.spent[k]||0)+1}}
-function changeStats(d) {
-  const beforeEnergy = S.stats.energy;
+
+}
+const movementController=new MovementController(()=>S);
+function move(dx,dy){return movementController.move(dx,dy);}
+function updateWalkingRest(now){return movementController.tick(now);}
+function recordItem(k,where,consume=false,slot=S.bag.indexOf(k)){return inventoryController.record(k,where,consume,slot)}
+class VitalsController {
+ constructor(readState){this.readState=readState;}
+ get state(){return this.readState();}
+ change(d) {
+  const beforeEnergy = this.state.stats.energy;
   for (const [key, delta] of Object.entries(d || {})) {
-    if (key in S.stats) S.stats[key] = clamp(S.stats[key] + delta);
+    if (key in this.state.stats) this.state.stats[key] = clamp(this.state.stats[key] + delta);
   }
   if (d?.energy < 0) {
-    S.nextRestAt = Math.max(S.nextRestAt, performance.now() + REST_DELAY_MS);
-    if (S.stats.energy === 0) {
-      S.exhausted = true;
-      S.staminaDrainCarry = 0;
+    this.state.nextRestAt = Math.max(this.state.nextRestAt, performance.now() + REST_DELAY_MS);
+    if (this.state.stats.energy === 0) {
+      this.state.exhausted = true;
+      this.state.staminaDrainCarry = 0;
       if (beforeEnergy > 0) toast('體力耗盡：還能慢慢走，停下休息可恢復體力。');
     }
   }
-  if (S.exhausted && S.stats.energy >= WALK_AGAIN_AT) S.exhausted = false;
+  if (this.state.exhausted && this.state.stats.energy >= WALK_AGAIN_AT) this.state.exhausted = false;
 }
+
+}
+const vitalsController=new VitalsController(()=>S);
+function changeStats(delta){return vitalsController.change(delta);}
 function changeRel(d){for(let [k,v] of Object.entries(d||{}))S.relations[k]=Math.max(-2,Math.min(8,(S.relations[k]||0)+v))}

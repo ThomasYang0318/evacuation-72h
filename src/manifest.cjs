@@ -1,9 +1,10 @@
-/* Ordered classic-script dependencies until ESM migration is safe. */
+/* Explicit, ordered dependency graph for browser classic scripts. */
 module.exports={
   "version": "v2.0",
   "scripts": [
     "src/game-systems.js",
     "src/core/bootstrap.js",
+    "src/core/services.js",
     "src/scenes/home.js",
     "src/core/runtime.js",
     "src/render/primitives.js",
