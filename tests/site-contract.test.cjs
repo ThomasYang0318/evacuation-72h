@@ -34,3 +34,10 @@ test('No extra exit button and stair triggers on walking',()=>{
  assert.match(move,/atDoor\(\)\)\{this\.state\.walkingUntil=0;finishPrep\(\)/);
  assert.match(move,/GameSystems\.PassageZones\.isStairTile/);
 });
+
+test('Ticker is initialized only after the boot scene is ready',()=>{
+ const ticker=read('src/core/ticker.js'),entry=read('src/core/entry.js');
+ assert.match(ticker,/class GameLoop/);
+ assert.match(ticker,/function startGameTicker\(\)/);
+ assert.match(entry,/resetState\(\);openGameEntry\(\);reflectAudioControls\(\);startGameTicker\(\);requestAnimationFrame\(draw\)/);
+});

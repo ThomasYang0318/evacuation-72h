@@ -1,4 +1,4 @@
 'use strict';
-resetState();openGameEntry();reflectAudioControls();requestAnimationFrame(draw);
+resetState();openGameEntry();reflectAudioControls();startGameTicker();requestAnimationFrame(draw);
 
 
