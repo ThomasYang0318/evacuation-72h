@@ -14,7 +14,7 @@ test('Ordered script and CSS dependency contracts',()=>{
 test('Functional boundaries are present',()=>{
  assert.match(read('src/core/bootstrap.js'),/const ITEMS=/);
  assert.match(read('src/data/quest-catalog.js'),/const QUESTS=/);
- assert.match(read('src/data/dialogues.js'),/const QUEST_DIALOGUE\\s*=/);
+ assert.match(read('src/data/dialogues.js'),/const QUEST_DIALOGUE\s*=/);
  assert.match(read('src/scenes/manager.js'),/function setMap\(/);
  assert.match(read('src/systems/movement.js'),/function move\(/);
  assert.match(read('src/audio/audio.js'),/const gameAudio/);
@@ -31,6 +31,6 @@ test('No extra exit button and stair triggers on walking',()=>{
  const html=read('index.html'),move=read('src/systems/movement.js'),css=read('styles/overrides.css');
  assert.doesNotMatch(html,/id="finishprep"/);
  assert.match(css,/#interact\{display:none!important\}/);
- assert.match(move,/atDoor\(\)\)\{S\.walkingUntil=0;finishPrep\(\)/);
+ assert.match(move,/atDoor\(\)\)\{this\.state\.walkingUntil=0;finishPrep\(\)/);
  assert.match(move,/GameSystems\.PassageZones\.isStairTile/);
 });

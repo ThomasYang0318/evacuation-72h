@@ -9,3 +9,8 @@
 遊戲情境為虛構模擬，實際應變請遵循官方指引：https://prepare.mnd.gov.tw/
 
 維護者可執行 `node --test tests/*.test.cjs` 檢查核心規則與頁面拆檔結構（不需要 npm install）。
+
+
+## v2.0 版本建置
+
+正式網頁按遊戲領域分檔，以 `src/manifest.cjs` 管理固定載入順序。執行 `node tools/build-standalone.cjs` 可以重建 `versions/v2.0.html` 完整單檔版本，不需安裝額外依賴。
