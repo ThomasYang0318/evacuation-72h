@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "baseline": "v2.0",
+  "coordinator": "player-research-coordinator",
+  "personas": [
+    {
+      "id": "story",
+      "name": "劇情沉浸型學生",
+      "focus": "角色塑造、人物記憶、對話自然度、支線與多結局",
+      "owner": "劇情 Agent",
+      "file": "src/data/dialogues.js；src/data/quest-catalog.js；src/dialogue/；src/characters/",
+      "questions": [
+        "未曾見過的角色會不會突然認識我？",
+        "每次選擇真的改變後續反應嗎？",
+        "角色說話符合前文和場景嗎？",
+        "可以不做支線仍順利通關嗎？"
+      ],
+      "autoChecks": [
+        "intro",
+        "tutorial",
+        "kid-memory",
+        "ending"
+      ],
+      "targets": [
+        "desktop",
+        "mobile-portrait",
+        "mobile-landscape"
+      ]
+    },
+    {
+      "id": "gameplay",
+      "name": "操作與遊戲性玩家",
+      "focus": "拾取、尋路、60秒、背包重量、體力、關卡節奏",
+      "owner": "UX／遊戲系統 Agent",
+      "file": "src/systems/；src/input/；src/scenes/",
+      "questions": [
+        "是否能不讀說明就找到操作？",
+        "重量懲罰有沒有意義又不會卡死？",
+        "出口與任務能否直覺找到？",
+        "不同選擇有回報與風險嗎？"
+      ],
+      "autoChecks": [
+        "tutorial",
+        "pickup",
+        "door",
+        "stairs",
+        "stamina"
+      ],
+      "targets": [
+        "desktop",
+        "mobile-portrait",
+        "mobile-landscape"
+      ]
+    },
+    {
+      "id": "visual",
+      "name": "美術與空間設計玩家",
+      "focus": "像素風格、地圖可讀性、角色辨識度、畫面層級、文字與提示重疊",
+      "owner": "美術／Frontend Agent",
+      "file": "src/render/；src/scenes/；styles/",
+      "questions": [
+        "玩家一眼看得懂場景裡的入口嗎？",
+        "UI 有沒有遮到主要人物或道路？",
+        "顏色、光影、圖示和碰撞是否一致？",
+        "手機橫向場景是否被面板擠壓？"
+      ],
+      "autoChecks": [
+        "layout",
+        "screenshots",
+        "hud-overlap",
+        "b1-signs"
+      ],
+      "targets": [
+        "desktop",
+        "mobile-portrait",
+        "mobile-landscape"
+      ]
+    },
+    {
+      "id": "realism",
+      "name": "真實合理性玩家",
+      "focus": "防空警報、地下避難、時間推進、物資使用與因果一致性",
+      "owner": "劇情／國防內容 Agent",
+      "file": "src/scenes/；src/world/；src/data/",
+      "questions": [
+        "災情與人物行動是否符合當下時間？",
+        "警報後有沒有鼓勵違反避難原則的行為？",
+        "所有方向指示是否真的通往安全出口？",
+        "道具的物權與消耗是否連續？"
+      ],
+      "autoChecks": [
+        "alarm",
+        "b1-gating",
+        "supplies",
+        "character-memory"
+      ],
+      "targets": [
+        "desktop",
+        "mobile-portrait",
+        "mobile-landscape"
+      ]
+    },
+    {
+      "id": "newcomer",
+      "name": "第一次玩的普通學生",
+      "focus": "零經驗教學、任務目標、介面文字密度、困惑點",
+      "owner": "UX Agent",
+      "file": "src/input/；src/ui/；styles/",
+      "questions": [
+        "不事先看說明能否開始？",
+        "新手教學哪一步最可能不知如何繼續？",
+        "手機與電腦是否教授對應操作？",
+        "遊戲中是否知道下一步該去哪？"
+      ],
+      "autoChecks": [
+        "intro",
+        "tutorial",
+        "door",
+        "navigation"
+      ],
+      "targets": [
+        "desktop",
+        "mobile-portrait",
+        "mobile-landscape"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "name": "介面易用性與無障礙玩家",
+      "focus": "觸控熱區、鍵盤操作、焦點、對比、字幕排版、窄螢幕",
+      "owner": "UX／Frontend Agent",
+      "file": "src/ui/；src/input/；styles/",
+      "questions": [
+        "手機是否需要點很小的按鈕？",
+        "不靠滑鼠可以按 Tab/Enter 找到選項嗎？",
+        "字幕是否擋到地圖或被截斷？",
+        "橫屏與安全區是否可操作？"
+      ],
+      "autoChecks": [
+        "targets",
+        "focus",
+        "overflow",
+        "landscape"
+      ],
+      "targets": [
+        "desktop",
+        "mobile-portrait",
+        "mobile-landscape"
+      ]
+    },
+    {
+      "id": "education",
+      "name": "全民國防教育取向玩家",
+      "focus": "避難知識、查證來源、情境與現實區隔、遊戲後反思",
+      "owner": "國防內容／劇情 Agent",
+      "file": "src/ui/notebook.js；src/data/；src/world/",
+      "questions": [
+        "能從行動結果學到哪些正確防災知識？",
+        "有出處與情境說明嗎？",
+        "失敗後的回饋會不會只有懲罰、沒有學習？",
+        "模擬倒帶是否讓人誤解真正警報流程？"
+      ],
+      "autoChecks": [
+        "alarm",
+        "notebook",
+        "ending",
+        "b1-gating"
+      ],
+      "targets": [
+        "desktop",
+        "mobile-portrait",
+        "mobile-landscape"
+      ]
+    }
+  ],
+  "devices": [
+    {
+      "id": "desktop",
+      "label": "電腦版",
+      "width": 1366,
+      "height": 768,
+      "isMobile": false,
+      "hasTouch": false,
+      "input": "keyboard-mouse"
+    },
+    {
+      "id": "mobile-portrait",
+      "label": "手機直向",
+      "width": 393,
+      "height": 852,
+      "isMobile": true,
+      "hasTouch": true,
+      "input": "touch"
+    },
+    {
+      "id": "mobile-landscape",
+      "label": "手機橫向",
+      "width": 844,
+      "height": 390,
+      "isMobile": true,
+      "hasTouch": true,
+      "input": "touch"
+    }
+  ],
+  "priorities": {
+    "P0": "無法開始／進行／嚴重安全錯誤",
+    "P1": "主要流程卡關／重要誤導",
+    "P2": "體驗顯著不便／反覆操作",
+    "P3": "美術或文案微調"
+  },
+  "reviewStatus": [
+    "observed",
+    "automated",
+    "requires-human-review",
+    "not-reproduced"
+  ],
+  "note": "這些是模擬玩家偏好的 Agent 角色，不是實際招募的人類玩家；主觀回饋必須標明證據。"
+}
