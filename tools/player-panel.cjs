@@ -73,6 +73,7 @@ async function run(browser,persona,device,url){
    return {ok:move(-v[0],-v[1]),mode,phase:S.phase};
   });
   verify('door-crossing',prep.ok&&prep.mode==='hall'&&prep.phase==='story',JSON.stringify(prep),'走到住宅門口自動進五樓','P1','整備與撤離',['教學完成','開始整備','走到大門']);
+  await page.evaluate(()=>dismissPassageCard());
   await snapshot('hall');
   const stair=await page.evaluate(()=>{
    S.px=21;S.py=9;S.lastStep=performance.now()-10000;resetMotion();
@@ -86,6 +87,7 @@ async function run(browser,persona,device,url){
    return {before,after:GameSystems.Wayfinding.arrows(S.clock).length};
   });
   verify('b1-arrow-time',b1.before===0&&b1.after>0,JSON.stringify(b1),'警報解除前不引導離開；解除後有東南出口指向','P1','B1',['進入 B1','比較解除警報前後']);
+  await page.evaluate(()=>dismissPassageCard());
   await snapshot('b1');
   if(['story','realism'].includes(persona.id)){
    const plot=await page.evaluate(()=>{
@@ -119,6 +121,24 @@ async function run(browser,persona,device,url){
      '主要觸控按鈕應有約 44×44 px 觸控區域',['進入 B1','檢查實際可見按鈕尺寸']));
    }
   }
+  // Later chapters are scenario-assisted coverage, not a claim of natural full playthrough.
+  const relief=await page.evaluate(()=>{
+   resetState();S.phase='story';S.clock=70;S.intake={water:70,meal:70};
+   S.bag=['water'];S.packed=[...S.bag];S.scenario='rain';
+   setMap('relief');renderUI();
+   return {scene:mode,phase:S.phase};
+  });
+  verify('relief-scene',relief.scene==='relief'&&relief.phase==='story',JSON.stringify(relief),
+   '救濟站場景能載入','P1','救濟站',['從 B1 依指引前往救濟站']);
+  await snapshot('relief');
+  const ending=await page.evaluate(()=>{
+   S.clock=70;S.intake={water:70,meal:70};moveScene('final',72);dismissPassageCard();
+   if(mode==='final')end(false);
+   return {scene:mode,phase:S.phase,outcome:S.outcome};
+  });
+  verify('ending-scene',ending.scene==='final'&&ending.phase==='end',JSON.stringify(ending),
+   '中庭可以觸發結局與回顧','P1','中庭與結局',['通過救濟站','前往中庭','觸發結局']);
+  await snapshot('ending');
   if(persona.id==='visual')c.notes.push({stage:'視覺評審',text:'已收集開場、教學、五樓及 B1 截圖；需人工或可觀圖的 AI 評估畫面質感、角色與場景層級。'});
   if(persona.id==='newcomer')c.notes.push({stage:'首次玩家',text:'使用程式快速設定中段場景；不是首次真人從頭完整通關，需手動補評。'});
   if(persona.id==='education')c.notes.push({stage:'國防教育',text:'現實防災知識與資料出處仍需內容 Agent 逐條核對。'});
