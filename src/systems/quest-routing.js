@@ -1,0 +1,6 @@
+'use strict';
+function questAvailable(e){if(e.id==='rumor'&&S.clock>=10)return false;return S.phase==='story'&&e.loc===mode&&S.pool.includes(e.id)&&!S.done.includes(e.id)&&(!e.after||e.after.some(id=>S.done.includes(id)))&&(!e.requiresFlag||S.flags[e.requiresFlag])&&(!e.link||e.link.some(id=>S.flags['heard_'+id])||e.linkAfter?.some(id=>S.done.includes(id)))}
+function questsFor(id){return QUESTS.filter(e=>e.npc===id&&questAvailable(e))}
+function getActive(){if(S.phase!=='story')return null;return objects.find(o=>questsFor(o.id).length)||objects.find(o=>o.kind)||null}
+function nearest(){if(S.phase==='story')return objects.filter(o=>o.npc&&near(o)&&incidentVisible(o)).sort((a,b)=>(Number(b.kind==='incident')-Number(a.kind==='incident'))||Math.abs(a.x-S.px)+Math.abs(a.y-S.py)-Math.abs(b.x-S.px)-Math.abs(b.y-S.py))[0]||null;if(S.phase==='evacuate')return atDoor()?objects.find(o=>o.id==='exit'):null;if(S.phase==='prep'&&atDoor())return objects.find(o=>o.id==='exit');if(S.phase==='tutorial'&&tutorialStep!==3)return null;return objects.filter(o=>o.items?.length&&near(o)&&(S.phase!=='tutorial'||o.id===TRAIN_ITEM)).sort((a,b)=>Math.abs(a.x-S.px)+Math.abs(a.y-S.py)-Math.abs(b.x-S.px)-Math.abs(b.y-S.py))[0]||null}
+function atDoor(){return mode==='home'&&S.py===currentHome.door.y&&S.px===currentHome.door.x}

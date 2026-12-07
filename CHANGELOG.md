@@ -1,5 +1,21 @@
 # 版本紀錄
 
+## v2.0（2026-12-08）
+
+### 深度架構重構
+- 將原本 `src/game.js`（約 393 KB）拆成約 35 個領域模組，依 `core`、`scenes`、`render`、`systems`、`audio`、`data`、`dialogue`、`minigames`、`ui`、`characters`、`world` 與 `input` 分層。
+- 將原本 `styles/game.css` 分成 7 個 CSS 檔案，維持原樣式順序，避免覆蓋規則改變外觀。
+- 建立並投入使用 `SessionStore`、`InventoryController`、`MovementController`、`VitalsController`、`SceneManager`、`SceneRenderer`、`DialogueManager`、`QuestController`、`InputController`、`GameLoop`。
+- 原本遊戲函式改成委派給對應 Controller，保留部分相容介面，以避免整個 72 小時主線一次重寫導致劇情與操作破壞。
+- 將遊戲計時器延到所有依賴載入、遊戲重設及首次畫面初始化後啟動，降低慢速網路環境的啟動競態。
+
+### 品質與版本管理
+- 新增 `src/manifest.cjs` 控制所有程式與樣式載入順序、`tools/build-standalone.cjs` 自動產生獨立可開啟的 `versions/v2.0.html` 快照。
+- 新增核心控制器測試、模組契約測試與 Playwright 瀏覽器測試，檢查手機／電腦教學、門口自動撤離、五樓開放式樓梯、B1 指引及小晴玩偶支線。
+- 歷史 v1.9 以前快照完整保留；正式網站沿用 GitHub Pages，外部使用者仍不需要安裝 npm。
+- 模組已分離、核心系統已控制器化；部分早期程式仍透過相容薄層共享狀態，完全移除全域變數／改為 ES Modules 可作後續進階重構。
+
+
 ## v1.9（2026-12-07）
 
 - 撤離改為走到住宅門口自動切換到五樓，移除額外「前往大門／離開住宅」按鈕；點門仍能自動尋路。

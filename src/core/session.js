@@ -1,0 +1,5 @@
+'use strict';
+const oldSetMap=base_setMap, oldRender=base_renderUI, oldDrawBase=base_drawBase, oldMove=base_move, oldAdvance=base_advance, oldBag=base_showBag;
+let activeQuest=null;
+function initialRunState(){return {intake:{water:0,meal:0},phase:'tutorial',bag:[],packed:[],stats:{health:100,energy:100,comm:35,trust:0},flags:{},log:[],decisions:[],seconds:60,deadline:0,px:5,py:4,dir:'down',clock:0,relations:{},used:{},gains:[],done:[],pool:[],route:[],late:false,readySec:0,steps:0,storySteps:0,lastStep:0,exhausted:false,nextRestAt:0,walkingUntil:0,lastStaminaTick:0,staminaDrainCarry:0,spent:{},brief:{},scenario:'',lastResult:'',outcome:null}}
+function resetState(){pendingConversationReceipt=null;clearTimeout(conversationReceiptTimer);$('conversationReceipt').hidden=true;stopBroadcast();resetBadgeToast();S=sessionStore.create();currentEvent=0;activeQuest=null;target=null;path=[];keys={};tutorialMoved=false;tutorialSearched=false;tutorialStep=0;lastPhaseMarker='';dismissPassageCard();setMap('home');renderUI()}

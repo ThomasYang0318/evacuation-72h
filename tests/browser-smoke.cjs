@@ -75,6 +75,51 @@ const server=http.createServer((req,res)=>{
   assert.equal(b1.before,0,'B1 should not direct escape before clearance');
   assert.ok(b1.after>0,'B1 should point to SE exit when all-clear');
   await page.screenshot({path:path.join(output,label+'-b1.png'),fullPage:false});
+  // Deep-regression checks exercise the actual controllers and an optional quest.
+  if(!mobile){
+   const story=await page.evaluate(()=>{
+    const controllerTypes={
+     session:sessionStore instanceof SessionStore,
+     inventory:inventoryController instanceof InventoryController,
+     movement:movementController instanceof MovementController,
+     vitals:vitalsController instanceof VitalsController,
+     scene:sceneManager instanceof SceneManager,
+     render:sceneRenderer instanceof SceneRenderer,
+     dialogue:dialogueManager instanceof DialogueManager,
+     quest:questController instanceof QuestController,
+     input:inputController instanceof InputController,
+     loop:gameLoop instanceof GameLoop
+    };
+    resetState();
+    const first=S,initialVersion=sessionStore.version;
+    S.phase='story';S.clock=2;S.pool=['kidToy','kidReunion'];S.done=[];S.bag=['plush','water'];
+    S.packed=[...S.bag];
+    setMap('basement');
+    showQuest(byID('kidToy'));
+    const offered=[...ongoingTalk.choices.keys()];
+    choose(0); // Give the teddy bear to the child with persistent inventory consumption.
+    const gaveBear={spent:S.spent.plush,hasBear:has('plush'),flag:S.flags.bear,done:S.done.includes('kidToy')};
+    closeDialog();
+    setMap('relief');
+    const reunion=questConversation(byID('kidReunion')).opening;
+    S.done=[];S.flags.bear=false;
+    const stranger=questConversation(byID('kidReunion')).opening;
+    resetState();
+    return {controllerTypes,offered,gaveBear,reunion,stranger,
+      sessionChanged:S!==first,sessionMatches:sessionStore.state===S,
+      versionAdvanced:sessionStore.version>initialVersion};
+   });
+   assert.ok(Object.values(story.controllerTypes).every(Boolean),'all major classes must own runtime instances');
+   assert.ok(story.offered.includes(0),'teddy bear choice must be available');
+   assert.equal(story.gaveBear.spent,1);
+   assert.equal(story.gaveBear.hasBear,false);
+   assert.equal(story.gaveBear.flag,true);
+   assert.equal(story.gaveBear.done,true);
+   assert.match(story.reunion,/熊熊/);
+   assert.match(story.stranger,/你好，我叫小晴/);
+   assert.ok(story.sessionChanged&&story.sessionMatches&&story.versionAdvanced);
+   process.stdout.write('PASS deep-controllers-and-story '+JSON.stringify(story.gaveBear)+'\n');
+  }
   assert.deepEqual(errors,[],'no console page errors or failed local resources');
   await context.close();
   process.stdout.write('PASS '+label+' '+JSON.stringify({tutorial:copy.slice(0,45),door:state.scene,stairs:stair.scene,b1:b1.after})+'\n');

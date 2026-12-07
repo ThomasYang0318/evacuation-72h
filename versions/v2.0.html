@@ -1,3 +1,1237 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>撤離倒數：72小時｜防災互動遊戲</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style data-version-source="styles/base.css">
+/* original section 1 */
+
+:root{--bg:#121b19;--panel:#1c2926;--line:#43554a;--muted:#a9b7aa;--ink:#f3eee0;--gold:#e8bf75;--green:#8ab89d;--red:#f19a80}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#2c4034 0%,#121b19 68%);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.5}button,a{touch-action:manipulation}button{font:inherit;font-weight:650;color:var(--ink);background:#32463b;border:1px solid #647b69;border-radius:6px;padding:10px 14px;cursor:pointer}button:hover:not(:disabled){background:#465f4e;border-color:var(--gold)}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--gold);color:#25251c;border-color:var(--gold)}.primary:hover:not(:disabled){background:#f7d797;color:#25251c}.ghost{background:transparent;border-color:var(--line)}.danger{color:var(--red)}.muted{color:var(--muted)}.small{font-size:12px}.eyebrow{font-size:11px;letter-spacing:.17em;font-weight:800;color:var(--gold)}.shell{max-width:1280px;margin:auto;padding:18px 20px 30px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0 14px}.brand{display:flex;gap:12px;align-items:center}.logo{display:grid;place-items:center;background:var(--gold);color:#26352b;width:42px;height:42px;font-weight:900;box-shadow:4px 4px #0b100e;border:2px solid #f5db9e;font-size:25px}.title{font-size:22px;font-weight:900;letter-spacing:.06em}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.board{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:14px;margin-top:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 20px #0002;overflow:hidden}.maphead{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px 14px;background:#23332b;border-bottom:1px solid var(--line)}.maptitle{font-weight:750}.timer{font:900 27px ui-monospace,monospace;color:var(--gold);letter-spacing:.06em}.timer.urgent{color:var(--red)}.mapwrap{position:relative;background:#101815;line-height:0;overflow:hidden;display:grid;place-items:center}canvas{display:block;width:min(100%,calc(60vh * 26 / 19));height:auto;image-rendering:pixelated;touch-action:none;aspect-ratio:26/19}.toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);max-width:90%;white-space:normal;background:#19241ff0;color:#ffe2a4;border:1px solid var(--gold);border-radius:5px;padding:9px 13px;line-height:1.4;font-size:13px;pointer-events:none;opacity:0;transition:opacity .2s;text-align:center}.toast.visible{opacity:1}.hint{min-height:58px;padding:11px 14px;border-top:1px solid var(--line);font-size:14px;color:#d8dfd0;display:flex;align-items:center;gap:10px}.hint b{color:var(--gold)}.side{display:flex;flex-direction:column;gap:12px}.section{padding:13px 15px}.section h2{margin:0 0 8px;font-size:15px;font-weight:800;letter-spacing:.04em}.stat{display:grid;grid-template-columns:65px 1fr 29px;gap:7px;align-items:center;margin:8px 0;font-size:12px}.track{height:8px;background:#0e1814;border:1px solid #43554a;overflow:hidden;border-radius:2px}.bar{height:100%;background:var(--green);transition:width .2s}.stat:nth-child(3) .bar{background:#e5b56b}.stat:nth-child(4) .bar{background:#8baacb}.stat:nth-child(5) .bar{background:#b4a6d0}.inventory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}.slot{min-height:58px;border:1px dashed #506454;border-radius:4px;background:#14211b;color:var(--muted);font-size:11px;padding:6px 3px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;word-break:break-all}.slot.filled{border:1px solid #526b58;background:#304338;color:var(--ink);cursor:pointer}.slot b{font-size:10px;line-height:1.2}.item-icon{width:25px;height:25px;image-rendering:pixelated;display:block;margin:0 auto 3px}.slot em{font-size:9px;font-style:normal;color:#cbbda2}.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#19251f;border-top:1px solid var(--line)}.dpad{display:grid;grid-template-columns:repeat(3,32px);grid-template-rows:repeat(2,30px);gap:3px}.dpad button{padding:0;font-size:16px}.dpad button:first-child{grid-column:2}.dpad button:nth-child(2){grid-column:1}.dpad button:nth-child(3){grid-column:2}.dpad button:nth-child(4){grid-column:3}.controls .actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.controls button.active{background:var(--gold);color:#25251c}.log{font-size:12px;color:var(--muted);max-height:120px;overflow:auto}.log p{margin:5px 0;border-left:2px solid #657b62;padding-left:7px}.footer{margin:14px 0 0;color:#aebcaf;font-size:12px}.footer a{color:#ddc797}.overlay{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:14px;background:#08110dbd;backdrop-filter:blur(2px)}.overlay[hidden]{display:none}.dialog{width:min(640px,100%);max-height:92dvh;overflow:auto;background:#26362e;border:2px solid #70876a;box-shadow:8px 8px #09100cd9;border-radius:9px;padding:22px}.dialog h1,.dialog h2{margin:7px 0 12px;line-height:1.25}.dialog h1{font-size:clamp(25px,4vw,37px);letter-spacing:.045em}.dialog h2{font-size:24px}.dialog p{margin:9px 0;color:#e3e8dc}.dialog .caption{font-size:12px;color:var(--muted)}.dialog .choices{display:grid;gap:8px;margin-top:17px}.choice{text-align:left;padding:12px 13px;background:#1c2b23;border-color:#526a56}.choice strong{display:block;font-size:14px}.choice span{display:block;font-size:11px;color:#b8c7b6;margin-top:3px}.dialog .foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:18px}.itemrow{display:flex;align-items:center;gap:10px;border:1px solid #526a56;background:#1b2a22;border-radius:5px;padding:9px;margin:7px 0}.itemrow .item-icon{margin:0;width:33px;height:33px;flex-shrink:0}.itemrow .detail{flex:1}.itemrow b{font-size:14px}.itemrow p{font-size:11px;margin:2px 0;color:var(--muted)}.itemrow button{font-size:12px;padding:8px 11px}.notice{background:#3d3827;border-left:3px solid var(--gold);padding:10px 12px;margin:13px 0;font-size:13px;color:#f7e1ae}.effect{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chip{font-size:12px;background:#15241b;border:1px solid #58765a;padding:4px 8px;border-radius:4px;color:#e4eadb}.chip.bad{border-color:#bc7562;color:#ffb4a2}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}.check{border:1px solid #53695a;border-radius:5px;padding:8px;font-size:12px}.check.good{border-color:#7b9c77;color:#bfe0b5}.check.miss{color:#f0c18d}.source{font-size:12px;color:#c1ccbf}.source a{color:var(--gold)}.mission{background:#15231b;border-left:3px solid var(--gold);padding:9px 10px;font-size:13px;margin:10px 0}.progress{display:flex;gap:4px;margin:10px 0}.progress span{height:4px;background:#43594a;flex:1}.progress span.done{background:var(--gold)}.visually-hidden{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}#startprep{display:none}#finishprep{display:none}#leave{display:none}@media(max-width:830px){canvas{width:100%}.shell{padding:10px}.board{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;align-items:start}.side .bag-panel{grid-column:1/-1}.inventory{grid-template-columns:repeat(6,minmax(0,1fr))}.title{font-size:18px}.top-actions button{font-size:12px;padding:7px 9px}.top{align-items:flex-start}.brand .logo{width:34px;height:34px;font-size:20px}.maphead{padding:8px 10px}.timer{font-size:22px}.controls{padding:8px}.hint{font-size:12px;min-height:42px;padding:8px 10px}.dpad{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(2,36px)}}@media(max-width:480px){.section{padding:10px}.side{grid-template-columns:1fr 1fr;gap:7px}.inventory{grid-template-columns:repeat(5,minmax(0,1fr))}.dialog{padding:15px}.top-actions{justify-content:flex-end}.logo{display:none}.title{font-size:17px}.top .small{font-size:10px}.controls .actions button{font-size:12px;padding:8px}.stat{grid-template-columns:49px 1fr 20px;gap:3px;font-size:10px}.result-grid{grid-template-columns:1fr}}
+
+/* v0.2 visual direction: warm pixel interiors, navy game chrome */
+:root{--bg:#172326;--panel:#202f32;--line:#405759;--muted:#a6bbbc;--ink:#f3e8d6;--gold:#f0c574;--green:#91c1a9;--red:#f19a80}
+body{background:radial-gradient(ellipse at 45% 0%,#304b48 0%,#182629 58%,#111b21 100%)}.panel{background:var(--panel);border-radius:8px}.maphead{background:#293e40}.controls,.hint{background:#1c2c30}.mapwrap{background:#142228}canvas{width:min(100%,calc(57vh * 26 / 19))}.top{padding-bottom:12px}.slot{background:#182629;border-color:#52686a}.slot.filled{background:#2c4143;border-color:#60787a}.dialog{background:#263b3e;border-color:#78918c}.choice,.itemrow{background:#203236;border-color:#566d70}.tutorial-bar{padding:12px 16px 13px;background:#302f27;border-bottom:1px solid #766344;line-height:1.5;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}.tutorial-bar[hidden]{display:none}.stepnum{font:900 23px ui-monospace,monospace;color:var(--gold);min-width:72px}.tutorial-title{font-size:16px;font-weight:850;color:#ffe6af}.tutorial-copy{font-size:13px;color:#e0d6c0}.tutorial-dots{display:flex;gap:4px;margin-top:7px}.tutorial-dots i{display:block;flex:1;max-width:40px;height:4px;background:#5b5547;border-radius:2px}.tutorial-dots i.on{background:var(--gold)}.focus-control{outline:2px solid #ffe2a0!important;outline-offset:3px;box-shadow:0 0 16px #f5bd6955;animation:focuspulse 1.6s ease-in-out infinite}.tutorial-dim{opacity:.40}.bag-panel.focus-control{position:relative;z-index:1}.tutorial-bag .slot.filled{border:2px solid #f1c36c;background:#524936}.tutorial-focus{border:2px solid #ffe2a0!important;background:#6d5735!important;color:#fff7de!important;box-shadow:0 0 12px #f6c16b66}.dialog .tutorial-focus{background:#a77c42!important;color:#fff!important}@keyframes focuspulse{50%{box-shadow:0 0 23px #f5bd6988}}@media(max-width:830px){canvas{width:100%}.tutorial-bar{padding:9px 10px;gap:8px}.stepnum{font-size:18px;min-width:54px}.tutorial-title{font-size:14px}.tutorial-copy{font-size:12px}}@media(prefers-reduced-motion:reduce){.focus-control{animation:none}}
+
+/* v0.3: scene ambience, motion and clear in-game feedback */
+:root{--gold:#f1ca7e;--panel:#1d2b32;--line:#40515a;--ink:#f6eddd}
+body{background:radial-gradient(ellipse at 40% 0%,#31454b 0%,#19292f 54%,#111b22 100%)}
+.mapwrap{isolation:isolate;background:radial-gradient(ellipse,#304349,#101b22 90%)}
+.maphead{background:linear-gradient(90deg,#263b41,#202d35)}
+.maphead.prep-urgent{border-bottom-color:#cf9770;background:linear-gradient(90deg,#47332d,#292d35)}
+canvas{box-shadow:0 0 0 1px #52636a,0 12px 30px #050d12a0}
+.scene-status{position:absolute;left:10px;bottom:10px;z-index:1;pointer-events:none;border:1px solid #80908a80;background:#16232cdd;padding:7px 10px;color:#e4ddd0;font-size:11px;line-height:1.3;border-radius:3px;max-width:70%}
+.scene-status[hidden]{display:none}.scene-status b{color:#f1ca7e;letter-spacing:.05em}
+.toast{z-index:3;box-shadow:0 3px 12px #0004;top:9px;max-width:83%}.toast.visible{animation:toast-in .16s ease-out}
+@keyframes toast-in{from{transform:translate(-50%,-4px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.scene-curtain{position:absolute;inset:0;z-index:2;display:grid;place-content:center;text-align:center;line-height:1.5;pointer-events:none;background:#14202de8;opacity:0;transition:opacity .22s;color:#f3e7d6;letter-spacing:.14em}
+.scene-curtain.on{opacity:1}.scene-curtain strong{font-size:clamp(18px,3vw,30px);display:block;margin:4px 12px;color:#f1ca7e}.scene-curtain small{font-size:11px;letter-spacing:.08em}
+.slot.just-picked{border-color:#f4d28d;background:#4a5143;box-shadow:inset 0 0 0 1px #f4d28d77;animation:bag-pop .28s ease-out}
+@keyframes bag-pop{from{transform:scale(.93)}to{transform:scale(1)}}
+.event-art{height:auto;width:100%;max-height:148px;aspect-ratio:3.5/1;image-rendering:pixelated;border:1px solid #657c80;border-radius:4px;display:block;object-fit:cover;background:#16262e;margin:0 0 14px}
+.event-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;border:1px solid #718083;color:#c3d1ce;border-radius:3px;padding:3px 6px;margin-bottom:6px}
+.dialog.alarm{border-color:#db9b72;background:linear-gradient(145deg,#423732,#25353e 55%)}
+.dialog .alert-line{border-left:3px solid #eca17b;background:#61433850;padding:8px 10px;font-size:12px;color:#ffdebb;margin:8px 0}
+.tutorial-bar{background:linear-gradient(90deg,#37362e,#26373b);border-bottom:1px solid #8c7854}
+.timer.urgent{color:#ffc18d;text-shadow:0 0 14px #f5a36c55}
+@media(max-width:830px){.scene-status{font-size:10px;padding:4px 6px;left:5px;bottom:5px}.event-art{max-height:110px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+/* v0.4 coaching and survival HUD */
+.coach-float{position:absolute;top:9px;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;background:#25353bf5;border:2px solid #f5d08a;box-shadow:0 4px 22px #000b;color:#fff0c8;border-radius:7px;padding:8px 14px;line-height:1.4;text-align:center;width:max-content;max-width:90%;font-size:14px}.coach-float[hidden]{display:none}.coach-float small{display:block;color:#e3d8c1;font-size:11px;margin-top:3px}.coaching .tutorial-bar{border:2px solid #f1c77b;background:#423c2d}.coaching .tutorial-title{font-size:18px}.coaching .top,.coaching .footer,.coaching .side>.panel:not(.bag-panel){opacity:.27;pointer-events:none}.coaching:not([data-coach="4"]):not([data-coach="5"]) .bag-panel{opacity:.27;pointer-events:none}.coaching[data-coach="4"] .mapwrap,.coaching[data-coach="4"] .controls,.coaching[data-coach="5"] .mapwrap,.coaching[data-coach="5"] .controls,.coaching[data-coach="7"] .mapwrap{opacity:.32}.coaching[data-coach="7"] .dpad,.coaching[data-coach="7"] #interact{opacity:.2}.coaching[data-coach="3"] .dpad{opacity:.22}.coaching[data-coach="1"] #interact,.coaching[data-coach="2"] #interact,.coaching[data-coach="6"] #interact{opacity:.22}.coach-hot,.tutorial-focus{outline:3px solid #ffdb8b!important;outline-offset:4px;box-shadow:0 0 0 5px #cba05b55,0 0 22px #ffd88f77!important}.coaching[data-coach="4"] .bag-panel{border:2px solid #ffdb8b;box-shadow:0 0 0 4px #c9ab653d}.weight-readout{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px;font-size:11px;color:#c9d7ca;margin:7px 0 0}.weight-readout strong{color:#f5d08a}.rellist{display:flex;gap:6px;flex-wrap:wrap}.relchip{font-size:11px;background:#243b3c;padding:4px 7px;border:1px solid #586e6a;border-radius:4px;color:#dce4d6}.relchip b{color:#f1ca7e}.endHeading{font-size:17px!important;border-bottom:1px solid #657773;padding:9px 0 5px;margin-top:20px!important}.timeline{display:grid;gap:9px;max-height:320px;overflow:auto}.timeline div{padding:8px 10px;border-left:3px solid #c6ad7d;background:#1e3034}.timeline small,.timeline em{display:block;font-size:12px;color:#d2ddd6;margin:3px 0}.timeline em{color:#f1ca7e;font-style:normal}.review{padding:10px 0;border-top:1px solid #607b77;margin-top:14px;font-size:13px}.review a{color:var(--gold)}.review p{font-size:12px}.dialog .choice:disabled{opacity:.4}.dialog .choice span{color:#e7c69a}.dialog .choice:hover:not(:disabled){background:#3b5150}.coaching .top-actions button{pointer-events:none}@media(max-width:830px){.coaching .tutorial-title{font-size:15px}.coach-float{font-size:12px;padding:4px 8px}.coach-float small{font-size:10px}.coaching .side>.panel:not(.bag-panel){display:none}.side{grid-template-columns:1fr 1fr}.rellist{gap:3px}}
+@media(min-width:831px) and (max-height:1000px){.coaching .shell{padding-top:9px}.coaching .top{padding-bottom:7px}.coaching .board{margin-top:9px}.coaching canvas{width:min(100%,calc((100dvh - 420px)*26/19))}.coaching .hint{min-height:44px;padding:8px 12px}.coaching .tutorial-bar{padding:8px 12px}}
+
+#wait[hidden]{display:none}.danger-choice{border-color:#bd796d!important;background:#532f3440!important}.danger-choice strong{color:#ffd3b4}.story-note{border-left:3px solid #c7af7e;padding:8px 12px;background:#263b3b;margin:10px 0;font-size:13px}.portrait-row{display:flex;align-items:center;gap:12px}.portrait-row img{width:64px;height:64px;image-rendering:pixelated;background:#20343b;border:1px solid #70867f;border-radius:6px}.dialog.death{border-color:#ad665e;background:linear-gradient(155deg,#462f36,#222b32 65%)}.dialog.death h1{color:#f2c8b9}.dialog.death .event-art{filter:saturate(.35)}
+/* v0.6 character journal */
+.character-role{font-size:12px;color:#c7c8b8;line-height:1.5;margin-top:3px}.character-card{border:1px solid #526968;border-radius:8px;padding:12px;margin:10px 0;background:#213636}.character-card p{margin:7px 0}.character-memory{border-left:2px solid #bca476;padding-left:10px;font-size:13px}.people-head{display:flex;align-items:center;justify-content:space-between;gap:6px}.people-head button{font-size:11px;padding:4px 8px}
+.world-activity{background:#1c3033;color:#e6d9ba;padding:8px 12px;font-size:12px;line-height:1.5;border-top:1px solid #506665}.world-activity[hidden]{display:none}
+.incident-hud{background:#443e30;border-top:1px solid #ad9567;padding:9px 12px;color:#f5e0ab;font-size:13px;font-weight:650;line-height:1.45}.incident-hud[hidden],#incidentFlash[hidden]{display:none}.incident-hud:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:5px}#incidentFlash{font-size:12px;padding:4px 8px;white-space:nowrap}
+
+/* v0.9 responsive refinements */
+.board>*,.side>*,.mapwrap{min-width:0}canvas#map{max-width:100%;height:auto;touch-action:none}.dpad button{min-width:44px;min-height:44px;touch-action:none;user-select:none;-webkit-user-select:none}.actions button,.top-actions button{min-height:44px}.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px)}
+@media(max-width:830px){.shell{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.controls{flex-wrap:wrap;gap:8px}.controls .actions{flex:1;min-width:0;flex-wrap:wrap}.dialog{max-width:100%;max-height:90dvh;overflow:auto}.top{flex-wrap:wrap}.top-actions{justify-content:flex-start}.mapwrap canvas{width:100%}}
+@media(max-width:480px){.side{grid-template-columns:minmax(0,1fr)}.inventory{grid-template-columns:repeat(4,minmax(0,1fr))}.controls .actions button{min-height:44px}.title{overflow-wrap:anywhere}}
+
+
+</style>
+<style data-version-source="styles/touch-layout.css">
+/* original section 2 */
+
+.touch-map-tools{display:none}
+@media (max-width:740px), (pointer:coarse) and (max-width:1100px) {
+  .mapwrap canvas#map{position:absolute;inset:0 auto auto 0;max-width:none;max-height:none;margin:0;border:0;box-shadow:none;transform-origin:0 0;touch-action:none}
+  .touch-map-tools{position:absolute;right:8px;bottom:8px;z-index:4;display:flex;gap:4px;line-height:1}
+  .touch-map-tools button{display:inline-grid;place-items:center;min-width:44px;min-height:44px;margin:0;padding:0 9px;color:#fff1cc;background:#172a30ed;border:1px solid #93a39a;border-radius:6px;font:600 13px/1.2 system-ui,sans-serif;touch-action:manipulation}
+  .touch-map-tools button[hidden]{display:none}
+  .touch-map-tools button[aria-pressed=true]{color:#142830;background:#f4d798}
+}
+
+
+/* original section 3 */
+
+/* Touch HUD. The desktop panels and mobile drawer share the same live contents. */
+.mobile-only, .touch-drawer:not([open]) { display: none; }
+@media (max-width: 740px), (pointer: coarse) and (max-width: 1100px) {
+  body { background: #121f26; }
+  .shell, .coaching .shell {
+    width: 100%; max-width: none; height: 100vh; height: 100dvh;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  }
+  .shell > .top, .shell > .footer, .board > .side { display: none; }
+  .board, .game-stage { height: 100%; min-height: 0; }
+  .board, .coaching .board { display: block; margin: 0; }
+  .game-stage {
+    display: flex; flex-direction: column;
+    border: 0; border-radius: 0; box-shadow: none;
+  }
+  .game-stage > :not(.mapwrap), .touch-rail > * { flex: 0 0 auto; }
+  .game-stage .maphead { gap: 8px; padding: 5px 10px 5px 14px; }
+  .maphead > div:first-child { flex: 1; min-width: 0; }
+  .maphead .eyebrow { font-size: 10px; letter-spacing: .08em; }
+  .maptitle { font-size: 17px; font-weight: 800; }
+  .maphead > div:nth-child(2) { padding-right: 3px; }
+  #timerLabel { font-size: 10px; line-height: 1.2; }
+  #timer { font-size: 21px; line-height: 1.15; }
+  .touch-menu {
+    display: grid; place-items: center; width: 44px; height: 44px;
+    padding: 0; border: 1px solid #597079; background: #1c3038; color: #e6dac2;
+  }
+  .menu-glyph { display: block; width: 16px; height: 12px; border-block: 2px solid currentColor; position: relative; }
+  .menu-glyph::after { content: ""; display: block; position: absolute; top: 3px; left: 0; right: 0; border-top: 2px solid; }
+  .game-stage .tutorial-bar {
+    padding: 9px 14px; gap: 12px; border: 0; border-bottom: 1px solid #70644d;
+    background: #34372f; align-items: start;
+  }
+  .tutorial-bar .stepnum {
+    margin-top: 3px; min-width: 0; font-size: 13px;
+    color: #f3cf8b; border: 1px solid #766b50; padding: 2px 5px; border-radius: 3px;
+  }
+  .tutorial-bar .tutorial-title { font-size: 15px; line-height: 1.35; }
+  .tutorial-bar .tutorial-copy { margin-top: 2px; font-size: 13px; line-height: 1.45; }
+  .tutorial-dots, .coach-float, .coaching .hint { display: none; }
+  .game-stage .mapwrap {
+    position: relative; display: block; flex: 1 1 auto;
+    width: 100%; min-width: 0; min-height: 0; overflow: hidden;
+    background: #121f26;
+  }
+  .mapwrap canvas#map { max-width: none; box-shadow: none; touch-action: none; }
+  .mapwrap .toast { line-height: 1.4; width: max-content; max-width: calc(100% - 24px); font-size: 13px; }
+  .mapwrap .scene-status { font-size: 11px; left: 8px; bottom: 8px; max-width: 54%; }
+  .game-stage .hint, .world-activity, .incident-hud { padding: 7px 12px; min-height: 0; font-size: 13px; line-height: 1.4; }
+  .game-stage .hint { display: block; }
+  .coaching .game-stage .hint { display: none; }
+  .game-stage .hint b { margin-right: 5px; }
+  .coaching[data-coach] .controls { opacity: 1; }
+  .incident-hud button, .overlay button, .touch-drawer button { min-width: 44px; min-height: 44px; }
+  .game-stage .controls {
+    display: flex; align-items: stretch; flex-wrap: nowrap; gap: 6px;
+    padding: 8px; background: #1b2b32; border-top: 1px solid #52616a;
+  }
+  .game-stage .dpad { display: none; }
+  .controls .actions { display: contents; }
+  .controls .actions button, .touch-nav button {
+    min-height: 46px; min-width: 44px; padding: 7px 8px; line-height: 1.3; font-size: 14px;
+    border-radius: 6px; flex: 1 1 0; overflow-wrap: anywhere;
+  }
+  .controls .actions button { background: #edc782; color: #242a29; border-color: #d9b578; box-shadow: inset 0 -2px #0d171c1a; }
+  .controls #wait { background: #344950; color: #f6eddd; border-color: #60757b; }
+  .controls #interact:disabled, .controls.touch-at-door #interact,
+  .controls #startprep:disabled, .controls #finishprep:disabled,
+  .coaching[data-coach="7"] #interact { display: none !important; }
+  .controls .touch-nav { display: contents; }
+  .touch-nav button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: #24383f; color: #f1e7d3; border-color: #52686f;
+  }
+  .bag-glyph, .journal-glyph { position: relative; width: 15px; height: 15px; flex-shrink: 0; }
+  .bag-glyph { margin-top: 2px; border: 1.6px solid currentColor; border-radius: 5px 5px 3px 3px; }
+  .bag-glyph::before { content: ""; position: absolute; left: 3px; top: -5px; width: 5px; height: 4px; border: 1.6px solid; border-bottom: 0; border-radius: 2px; }
+  .bag-glyph::after { content: ""; position: absolute; bottom: 2px; left: 2px; right: 2px; height: 4px; border: 1px solid; border-radius: 1px; }
+  .journal-glyph { border: 1.6px solid; border-radius: 2px; box-shadow: inset 3px 0 #738783; }
+  .journal-glyph::after { content: ""; position: absolute; left: 6px; right: 2px; top: 4px; height: 2px; border-top: 1px solid; border-bottom: 1px solid; }
+  .coaching[data-coach="4"] #touchBag, .coaching[data-coach="5"] #touchBag {
+    background: #594d35; color: #ffdea3; border: 2px solid #ffd48b;
+  }
+  .touch-drawer {
+    position: fixed; inset: auto 0 0; margin: 0 auto; width: min(100%, 550px); max-width: 100%;
+    max-height: min(90vh, 90dvh); min-height: 0; padding: 0; overflow: hidden;
+    color: var(--ink); background: #203239; border: 1px solid #789087;
+    border-bottom: 0; border-radius: 14px 14px 0 0; box-shadow: 0 -12px 42px #07121788;
+    color-scheme: dark;
+  }
+  .touch-drawer[open] { display: flex; flex-direction: column; }
+  .touch-drawer::backdrop { background: #061017b5; }
+  .drawer-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 14px; border-bottom: 1px solid #53686b; }
+  .drawer-head h2 { flex: 1; margin: 0; color: #f4d59c; font-size: 19px; }
+  #drawerTimer { color: var(--gold); font: 750 16px ui-monospace, monospace; }
+  .drawer-head button { font-size: 14px; padding: 6px 12px; }
+  .drawer-body {
+    min-height: 0; padding: 0 14px max(16px,env(safe-area-inset-bottom)); overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .drawer-body .panel { margin: 0; padding: 14px 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+  .drawer-body .panel + .panel { border-top: 1px solid #40575b; }
+  .drawer-body .bag-panel { outline: none !important; box-shadow: none !important; animation: none; }
+  .drawer-body .bag-panel h2 { font-size: 0; min-height: 20px; }
+  .drawer-body .bag-panel #capacity { color: #efdaaf; font-size: 13px; float: none !important; }
+  .drawer-body .inventory { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .drawer-body .slot { min-height: 66px; font-size: 12px; }
+  .drawer-body .slot b { font-size: 12px; }
+  .drawer-body .stat { grid-template-columns: 66px 1fr 28px; gap: 8px; font-size: 13px; }
+  .drawer-body .log { max-height: none; font-size: 13px; }
+  .drawer-body .top-actions { display: grid; gap: 8px; margin-top: 12px; }
+  .coaching .drawer-body .top-actions button { pointer-events: auto; }
+  .drawer-body .footer { margin-top: 16px; line-height: 1.65; opacity: 1; pointer-events: auto; }
+  .drawer-body .footer a { display: inline-block; padding: 12px 2px; }
+  .overlay {
+    padding: max(12px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
+  .overlay .dialog {
+    padding: 16px; max-height: 100%; overscroll-behavior: contain;
+    border-width: 1px; border-radius: 10px; box-shadow: 0 12px 40px #061216bb;
+  }
+  .dialog .foot button { flex: 1 1 auto; }
+  .dialog p { font-size: 15px; }
+  .dialog .caption, .dialog .choice span { font-size: 13px; }
+}
+/* On a landscape phone the map fills the left side; the controls have an independently scrollable column. */
+@media (max-height: 540px) and (orientation: landscape) {
+  .game-stage.touch-wide {
+    display: grid; grid-template-columns: minmax(0,1fr) clamp(210px,32vw,340px);
+  }
+  .touch-wide .mapwrap { width: 100%; height: 100%; }
+  .touch-rail {
+    display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: auto;
+    border-left: 1px solid #53666c; background: #1e3037; overscroll-behavior: contain;
+  }
+  .touch-rail .maphead { padding: 4px 6px 4px 9px; gap: 4px; }
+  .touch-rail .maptitle { font-size: 15px; }
+  .touch-rail .tutorial-bar { padding: 8px; gap: 7px; }
+  .touch-rail .controls { margin-top: auto; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .touch-rail .actions button { grid-column: 1 / -1; }
+  .touch-rail .scene-status { font-size: 11px; }
+  .touch-drawer[open] { inset: 0 0 0 auto; max-height: 100%; height: 100%; width: min(440px,75%); border-radius: 10px 0 0 10px; }
+}
+@media (max-width: 360px) {
+  .game-stage .controls { flex-wrap: wrap; }
+  .touch-nav button { gap: 4px; }
+}
+
+
+
+/* original section 4 */
+
+.mapwrap > canvas#mapSurface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  aspect-ratio: auto;
+  image-rendering: auto;
+  pointer-events: none;
+}
+
+
+/* original section 5 */
+
+@media (max-width: 740px), (pointer: coarse) and (max-width: 1100px) {
+  .coaching[data-coach] .game-stage .mapwrap { opacity: 1; }
+  .touch-map-tools #mapOverview {
+    display: flex; flex-direction: column; align-items: stretch; justify-content: center;
+    width: clamp(82px, 25vw, 108px); min-height: 44px; padding: 3px;
+    border: 1px solid #8daca8; border-radius: 6px; background: #11262b;
+    box-shadow: 0 2px 8px #0c1b24aa; color: #e3eee7; overflow: hidden;
+  }
+  .mapwrap canvas#miniMap {
+    position: static; display: block; width: 100%; height: auto; aspect-ratio: 26/19;
+    max-width: none; margin: 0; border-radius: 2px; box-shadow: none; pointer-events: none;
+    background: #102427; image-rendering: auto;
+  }
+  .mini-caption {
+    display: flex; align-items: center; justify-content: space-between; gap: 7px;
+    padding: 3px 4px 1px; font: 600 12px/1.3 system-ui, sans-serif;
+  }
+  .mini-expand {
+    position: relative; width: 12px; height: 12px; border: 0; flex: none;
+  }
+  .mini-expand::before, .mini-expand::after {
+    content: ''; position: absolute; width: 5px; height: 5px; border-color: #b1d0c9; border-style: solid;
+  }
+  .mini-expand::before { top: 1px; right: 1px; border-width: 1.5px 1.5px 0 0; }
+  .mini-expand::after { bottom: 1px; left: 1px; border-width: 0 0 1.5px 1.5px; }
+  .touch-map-tools #mapOverview[aria-pressed=true] { width: auto; padding: 0 8px; }
+  #mapOverview[aria-pressed=true] #miniMap { display: none; }
+  #mapOverview[aria-pressed=true] .mini-expand { transform: rotate(180deg); }
+  #mapOverview[aria-pressed=true] .mini-expand::before { inset: auto 0 0 auto; transform: rotate(-90deg); }
+  #mapOverview[aria-pressed=true] .mini-expand::after { inset: 0 auto auto 0; transform: rotate(-90deg); }
+  .touch-map-tools #mapRecenter { position: absolute; bottom: calc(100% + 4px); right: 0; white-space: nowrap; }
+}
+
+
+
+</style>
+<style data-version-source="styles/dialog-components.css">
+/* original section 6 */
+
+.mix-panel{display:grid;gap:12px;margin-top:14px}
+.mix-panel #mix-master{justify-self:start;min-height:44px;padding:8px 13px}
+.mix-track{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;color:#efe5d1;font-size:15px}
+.mix-track output{color:#f2cd87;font-variant-numeric:tabular-nums}
+.mix-track input{grid-column:1/-1;accent-color:#ecca88;width:100%;height:26px;margin:0;cursor:pointer;touch-action:pan-y}
+.mix-preview{border-top:1px solid #53666a;padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mix-preview span{margin-right:auto}
+.mix-preview button{min-height:44px}
+.coaching .top{opacity:1}
+.coaching .top-actions #sound{pointer-events:auto}
+@media(max-width:740px),(pointer:coarse) and (max-width:1100px){.mix-track input{height:44px}.mix-panel{gap:5px}}
+
+
+/* original section 7 */
+.coaching[data-coach] .game-stage .mapwrap{opacity:1}
+
+/* original section 8 */
+
+.resident-offer{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#273b37;border-top:2px solid #bea46b;color:#f7e9c6;padding:6px 11px;font-size:14px}
+.resident-offer[hidden],.has-resident-offer #worldActivity,.has-resident-offer #hint{display:none}
+.has-resident-offer .controls #interact[data-inviting]{display:none}
+.resident-offer>div{display:flex;gap:6px;flex-shrink:0}
+.resident-offer button{min-width:44px;min-height:44px;padding:6px 10px}
+.touch-wide .resident-offer{flex-wrap:wrap}
+
+
+/* original section 9 */
+.gallery-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.gallery-head h2{margin:0}
+.gallery-head>span{color:#f1ca7e;font-size:16px;font-weight:750;font-variant-numeric:tabular-nums}
+#dialog .gallery-instruction{font-size:14px;color:#cfdbd4;margin:6px 0 15px}
+.resident-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:420px;margin:0 auto}
+#dialog .resident-tile{position:relative;min-width:0;width:100%;margin:0;padding:3px 3px 26px;aspect-ratio:1.1;max-height:116px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border:1px solid #9a9d78;border-radius:5px;background:linear-gradient(155deg,#c3ccb1,#829e93)}
+.resident-tile .gallery-sprite{display:block;width:65%;height:100%;max-width:80px;object-fit:contain;object-position:center bottom;image-rendering:pixelated}
+.resident-tile span{position:absolute;bottom:0;left:0;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px;color:#f4ebd5;background:#304643;font-size:clamp(12px,3.4vw,15px);line-height:1.35}
+#dialog .resident-tile.is-locked{background:linear-gradient(150deg,#6c817a,#445c58);border-color:#5e746f;padding:5px 4px 12px}
+.resident-tile.is-locked .gallery-sprite{width:69%;max-height:90%}
+#dialog .resident-tile:focus-visible{outline:3px solid #f3d18d;outline-offset:-3px}
+.gallery-profile{display:grid;grid-template-columns:minmax(60px,26%) 1fr;align-items:center;gap:15px;margin:16px 0}
+.portrait-mat{display:grid;place-items:end center;aspect-ratio:1/1;max-height:120px;border:1px solid #9ba68c;border-radius:4px;background:linear-gradient(150deg,#c3ccb1,#829e93)}
+.portrait-mat img{display:block;height:90%;width:90%;object-fit:contain;object-position:center bottom;image-rendering:pixelated}
+.resident-role{font-weight:700;color:#f6db9f}
+#dialog .gallery-profile p{margin:5px 0;color:#eee6d4;font-size:14px}
+.resident-notes{margin:10px 0}
+.resident-notes>div{display:grid;grid-template-columns:5em 1fr;gap:9px;padding:7px 0;border-top:1px solid #48605d}
+.resident-notes dt{color:#bdc9c3}
+.resident-notes dd{margin:0}
+.resident-history{border-top:1px solid #48605d;padding-top:6px}
+#dialog .resident-history h3{font-size:14px;margin:6px 0;color:#f2d49c}
+.resident-history section{margin:10px 0}
+#dialog .resident-history section h3{color:var(--ink)}
+.resident-history ul{margin:4px 0;padding-inline-start:1.3em;font-size:14px}
+.inventory-empty{grid-column:1/-1;color:var(--muted);margin:0;padding:9px 0;font-size:13px}
+.coaching .side>.panel.people-panel{display:block;opacity:1;pointer-events:auto}
+.coaching .game-stage #hint,body[data-ui-phase="prep"] #sceneStatus,body[data-ui-phase="evacuate"] #sceneStatus,body[data-ui-phase="story"] #sceneStatus{display:none}
+#bagHint:empty,#weightReadout:empty,#relList:empty{display:none}
+.coaching[data-coach="4"] .bag-panel{border-color:var(--line);box-shadow:none}
+.coaching .bag-panel .slot.coach-hot,.dialog button.tutorial-focus{outline:2px solid #f3cb81!important;outline-offset:-3px;box-shadow:none!important}
+.drawer-head h2:focus{outline:0}
+body[data-ui-phase="tutorial"] .bag-panel #bagHint{display:none}
+#touchBag,#touchJournal,#touchMenu{-webkit-tap-highlight-color:transparent}
+@media(max-width:740px),(pointer:coarse) and (max-width:1100px){
+  .touch-drawer>.drawer-body{padding:0 max(15px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left))}
+  #touchDrawer .drawer-body .bag-panel{padding:14px 0 4px;border:0;outline:0;box-shadow:none}
+  #touchDrawer .drawer-body .inventory{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:8px;margin-top:12px}
+  #touchDrawer .drawer-body .slot.filled{display:grid;grid-template-columns:32px 1fr;grid-template-rows:auto auto;align-content:center;align-items:center;justify-items:start;text-align:start;gap:2px 9px;min-height:58px;padding:7px 11px}
+  #touchDrawer .slot.filled .item-icon{grid-row:span 2;width:30px;height:30px;margin:0}
+  #touchDrawer .slot.filled b{font-size:14px}
+  #touchDrawer .slot.filled em{font-size:11px}
+  #touchDrawer .slot.coach-hot{outline-offset:-3px!important}
+  #touchDrawer .bag-panel.focus-control{outline:0!important;box-shadow:none!important}
+  #closeTouchDrawer:focus-visible{outline-offset:-3px}
+  #touchDrawer .drawer-head{padding-left:max(15px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  body[data-ui-phase="story"] .game-stage #hint{display:none}
+}
+@media(max-height:510px) and (orientation:landscape){
+  .resident-grid{max-width:358px;gap:4px}
+  #dialog .resident-tile{max-height:72px;padding-bottom:20px}
+  .resident-tile span{font-size:12px}
+}
+
+.help-points{padding-inline-start:20px}.help-points li+li{margin-top:8px}
+
+/* original section 10 */
+
+#badgeToast{position:fixed;top:max(.8rem,env(safe-area-inset-top));right:max(.8rem,env(safe-area-inset-right));z-index:1300;display:flex;align-items:center;gap:.65rem;max-width:calc(100vw - 2rem);background:#203934;color:#f8f1dc;padding:.55rem .95rem .55rem .7rem;border:1px solid #cbaa72;border-left:4px solid #efca85;border-radius:.55rem;box-shadow:0 4px 16px #0007;pointer-events:none}
+#badgeToast[hidden]{display:none}#badgeToast img{width:32px;height:32px;image-rendering:pixelated}#badgeToast small,#badgeToast strong,.stamp small,.stamp strong,.stamp span{display:block}#badgeToast small{color:#efd29b;font-size:.72rem}
+.stamp-list,.run-tips,.profile-evidence{list-style:none;padding:0}.stamp-list{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.stamp{display:flex;align-items:center;gap:.65rem;border:1px solid #526366;background:#213136;padding:.6rem;border-radius:.45rem}.stamp img{width:32px;height:32px;image-rendering:pixelated}.stamp:not(.earned) img{filter:grayscale(1);opacity:.55}.stamp small,.stamp span{font-size:.78rem;color:#c0ceca}.stamp.earned{border-color:#c5ad78}.stamp.earned small{color:#eed59c}.coaching .top-actions #achievementBook{pointer-events:auto}
+.run-profile{position:relative;color:#233731;background:#e6e4cb;border:1px solid #f3e6b6;border-left:5px solid #c09a58;border-radius:.6rem;margin:1.2rem 0;padding:clamp(14px,3vw,24px);text-align:left}
+.profile-head{display:flex;align-items:center;gap:.85rem}.profile-head img{width:46px;height:46px;image-rendering:pixelated;background:#cbd2b8;padding:6px;border:1px solid #a6b495;border-radius:5px}.run-profile .profile-head h2{color:#233731;font-size:clamp(1.38rem,5vw,1.88rem);margin:0;line-height:1.25}.profile-head small{color:#555f4f;font-weight:650;letter-spacing:.08em}
+#dialog .run-profile p,#dialog .run-profile li{color:#304039}.profile-evidence{padding-left:1.2rem;list-style:disc;font-size:.87rem}.trait-list{display:grid;gap:.5rem;padding:.75rem 0;border-top:1px solid #aeb8a4}.trait{display:grid;grid-template-columns:max-content minmax(2rem,1fr) auto;align-items:center;gap:.8rem;font-size:.85rem;font-weight:650}.trait i{display:flex;gap:3px}.trait i b{display:block;flex:1;height:.48rem;background:#b9c3ad;border-radius:1px}.trait i .filled{background:#507767}.trait small{font-variant-numeric:tabular-nums;color:#465748}.trait-key{font-size:.82rem}.trait-key summary{cursor:pointer;text-decoration:underline;text-underline-offset:.2rem}.run-tips{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.run-tips li{border:1px solid #576860;border-radius:.45rem;padding:.8rem .9rem;background:#213236}.run-tips p{margin:.25rem 0;font-size:.92rem}.run-tips a{font-size:.8rem}
+@media(prefers-reduced-motion:no-preference){#badgeToast:not([hidden]){animation:badge-enter .18s ease-out}@keyframes badge-enter{from{transform:translateY(-.5rem);opacity:0}to{transform:translateY(0);opacity:1}}}
+
+
+/* original section 11 */
+.dialog:has(>.exchange){width:min(100%,510px);padding:0;background:#192b2e;border:1px solid #728985;border-radius:14px;box-shadow:0 14px 42px #06101180;overflow-y:auto;overscroll-behavior:contain}
+.exchange{padding:0 clamp(13px,3.5vw,22px) 12px;color:#f4eedf;text-align:left}
+.talk-head{display:flex;align-items:center;gap:13px;padding:15px 0 13px;border-bottom:1px solid #465c5a}
+.talk-head img{flex:none;image-rendering:pixelated;object-fit:contain;background:#647c73;border-radius:7px;border:1px solid #87988a;padding:2px}
+.talk-head small{font-size:.76rem;color:#c1d1c9}
+#dialog .talk-head h2{font-size:clamp(1.12rem,4.6vw,1.4rem);color:#ffedc4;margin:.12rem 0 0;line-height:1.32}
+.talk-flow{display:grid;gap:10px;margin:16px 0}.talk-turn{max-width:93%;justify-self:start}.turn-name,.reply-label{font-size:.78rem;letter-spacing:.035em;font-weight:700;color:#eac988}
+#dialog .talk-turn p{line-height:1.6;background:#304549;color:#f9f3e4;border:1px solid #586b66;border-radius:2px 11px 11px 11px;margin:3px 0 0;padding:9px 13px;font-size:1rem;overflow-wrap:anywhere}
+.turn-mine{justify-self:end}.turn-mine .turn-name{display:block;text-align:right;color:#a7d6b8}
+#dialog .turn-mine p{background:#324f43;border-color:#6c8770;border-radius:11px 2px 11px 11px;color:#f0f5e7}
+.talk-replies{display:grid;gap:7px;margin:9px 0 0}.talk-replies .reply-label{color:#c2d0c7;padding-left:1px}
+.talk-answer,.talk-question{min-height:44px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:left;border:1px solid #687f71;background:#263e36;color:#f7edda;border-radius:8px;padding:9px 11px;font-size:.96rem;line-height:1.4;overflow-wrap:anywhere;font-weight:600}
+.talk-answer:hover:not(:disabled),.talk-answer:focus-visible{background:#3a5445;border-color:#e9c687}
+.talk-answer.is-risk{border-color:#a57d6d}.talk-risk{flex:none;font-size:.7rem;color:#f5bba4}.talk-question{background:transparent;color:#bdd7d4;border-color:#57706e}
+.talk-foot{margin-top:12px;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;border-top:1px solid #425b57;padding-top:8px}
+.talk-foot button{min-height:44px}.talk-leave{background:transparent;border-color:transparent;color:#cfdbcf;font-size:.9rem}
+.talk-detail{font-size:.83rem;color:#c6d4ca}.talk-detail summary{cursor:pointer;padding:5px 0}.talk-detail .effect{margin-block:4px}
+@media(max-width:740px){.overlay:has(.exchange){align-items:flex-end;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}.dialog:has(>.exchange){width:min(100%,510px);max-height:100%}.talk-head{padding-top:11px}}
+@media(max-height:450px){.dialog:has(>.exchange){max-height:100%}.talk-head{padding-block:8px}.talk-head img{width:38px;height:38px}}
+#dialog .talk-setting{font-size:.84rem;color:#bdc9bc;line-height:1.5;margin:9px 0 0}
+.dialog:has(>.exchange){overflow:hidden}
+.exchange{display:flex;flex-direction:column;max-height:min(89dvh,850px)}
+.talk-head,.talk-foot{flex:none}
+.talk-sheet-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0 2px 2px}
+.talk-foot{margin-top:8px}
+@media(max-width:740px){.exchange{max-height:calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)) - 6px)}}
+@media(max-height:450px){.exchange{max-height:calc(100dvh - 34px)}}
+
+
+/* original section 12 */
+
+.dialog:has(>.paper-table){width:min(100%,440px);padding:0;overflow:hidden;background:#263934;border:1px solid #899d88;border-radius:12px;color:#f5efdd}
+.paper-table{display:flex;flex-direction:column;max-height:min(89dvh,750px);text-align:left}
+.paper-head{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #63766a}
+.paper-head img{width:46px;height:46px;object-fit:contain;image-rendering:pixelated;border-radius:5px;background:#779182}
+.paper-head small{color:#c4d1bd;font-size:.78rem}#dialog .paper-head h2{margin:0;font-size:1.25rem;line-height:1.25;color:#ffe5a7}
+.paper-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 18px}
+#dialog .paper-intro{margin:0 0 3px;color:#fff4de;font-size:.98rem;line-height:1.5}
+#dialog .paper-hint{font-size:.84rem;color:#c8d4c7;margin:0 0 8px;line-height:1.4}
+.paper-score{font-size:.9rem;font-weight:700;color:#f5d389;margin:5px 0}
+.paper-board{display:grid;margin:8px auto;background:#eadfc3;border:2px solid #ae9879;border-radius:7px;padding:6px;gap:3px;color:#243f36}
+.paper-map{grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,285px)}
+#dialog .paper-tile{background:#f5ecd4;border:1px solid #a69e87;color:#304939;border-radius:3px;margin:0;padding:0;min-height:44px;aspect-ratio:1;width:100%;font-size:1rem;line-height:1;font-weight:800;opacity:1;box-shadow:none}
+#dialog .paper-tile.star{color:#6b4516;background:#f5d58e;font-size:1.35rem}
+#dialog .paper-tile.wall{background:repeating-linear-gradient(135deg,#777d69 0 3px,#8d927a 3px 7px);border-color:#6d7563}
+#dialog .paper-tile.pawn{background:#366351;color:#fff4cf;border:2px solid #224736}
+.paper-deck{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,332px);gap:4px}
+.paper-prizes:not(:empty){display:flex;flex-wrap:wrap;gap:6px}.paper-prizes:empty{display:none}
+#dialog .paper-card{width:100%;min-width:44px;min-height:48px;aspect-ratio:1.35;margin:0;display:grid;place-content:center;justify-items:center;gap:1px;background:repeating-linear-gradient(45deg,#557c72 0 5px,#608379 5px 7px);color:#fff8e5;border:2px solid #d5ccad;border-radius:6px;padding:3px;line-height:1.1;box-shadow:none;opacity:1}
+#dialog .paper-card b{background:#354e48;border-radius:50%;height:27px;width:27px;line-height:27px;font-size:1rem}
+#dialog .paper-card.face{background:#fff4d9;border-color:#938b70;color:#273b31}#dialog .paper-card.matched{border-color:#53846c;background:#dce8c8}
+.paper-card img{width:32px;height:32px;image-rendering:pixelated;object-fit:contain}.paper-card span{font-size:.75rem;font-weight:700}
+#dialog .paper-status{color:#ffe6a5;line-height:1.4;font-size:.88rem;margin:8px 0 0;min-height:1.4em}
+.paper-foot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;flex-shrink:0;padding:8px 16px;border-top:1px solid #627565}
+#dialog .paper-foot button{min-height:44px;margin:0;font-size:.91rem}
+#dialog .paper-board button:focus-visible{outline:3px solid #5c4297;outline-offset:-4px}
+@media(max-width:740px){.overlay:has(.paper-table){align-items:flex-end;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}.paper-table{max-height:calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)) - 6px)}.dialog:has(>.paper-table){max-height:100%}}
+@media(max-height:520px){.paper-table{max-height:calc(100dvh - 34px)}.paper-head{padding-block:5px}.paper-head img{width:33px;height:33px}.paper-map{width:min(100%,252px)}.paper-body{padding-block:5px}}
+@media(min-width:590px) and (max-height:520px){
+  .dialog:has(>.paper-table){width:min(100%,620px)}
+  .paper-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(234px,254px);grid-template-rows:auto auto auto 1fr;column-gap:16px;align-content:start}
+  .paper-board{grid-column:2;grid-row:1/5;align-self:center;margin:3px auto}
+  .paper-intro,.paper-hint,.paper-score,.paper-status{grid-column:1}
+  #dialog .paper-status{align-self:start}.paper-deck{width:100%}
+}
+
+
+
+/* original section 13 */
+
+.field-bulletin,.broadcast-quote{color:#fff0c3;background:#223b3b;border-inline-start:3px solid #f2be71;padding:8px 13px;line-height:1.55}
+.field-bulletin[hidden],.broadcast-quote[hidden]{display:none}
+.field-bulletin{font-size:14px}.notice-channel{display:flex;align-items:center;gap:8px;color:#d5c7a0;font-size:.82rem;font-weight:700}
+.notice-channel i{width:.68rem;height:.68rem;border-radius:50%;background:#f2bd70;box-shadow:0 0 0 3px #675740}
+.prep-notice h2{margin:.55em 0}.prep-notice .foot{margin-top:1.2em}.mix-notices{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:.5rem 0}
+.mix-notices label{display:inline-flex;align-items:center;gap:6px;min-height:44px}.mix-notices input{width:1.12rem;height:1.12rem}
+
+
+/* original section 14 */
+.gym-card .gym-meta{color:#e3be8b;font-size:.76rem;font-weight:700;letter-spacing:.06em}
+.gym-card h2{color:#ffedc4}.gym-card .gym-art{display:block;width:100%;height:auto;max-height:156px;object-fit:cover;image-rendering:pixelated;background:#344a50;border:1px solid #73817b;border-radius:6px}
+.gym-card .gym-item{width:44px;height:44px;image-rendering:pixelated;float:right;margin:.4rem 0 8px 13px}
+.gym-actions{display:grid;gap:7px;clear:both}.gym-actions button{min-height:44px;text-align:left}
+.gym-kit{padding:11px 12px;display:flex;gap:10px;border-left:3px solid #d5ac66;background:#2e4442;margin:10px 0 15px}.gym-kit img{width:32px;height:32px;image-rendering:pixelated}.gym-kit b{color:#f0d19d}.gym-kit p{margin:.25rem 0}.gym-kit a{font-size:.84rem}.gym-wait{font-size:.85rem;color:#dbccaa}
+@media(prefers-reduced-motion:no-preference){
+  .gym-art[data-tremor]{animation:gym-tremor .45s ease-in-out 3}
+  @keyframes gym-tremor{0%,100%{transform:translateX(0)}25%{transform:translateX(2px)}60%{transform:translateX(-2px)}}
+}
+
+
+/* original section 15 */
+
+#overlay.phone-alert-open{background:rgba(9,14,22,.86)}
+@keyframes phone-arrives{
+  0%,52%,100%{transform:translateX(0)}
+  17%{transform:translateX(-2px)}
+  34%{transform:translateX(2px)}
+  69%{transform:translateX(-1px)}
+  85%{transform:translateX(1px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  #overlay.phone-alert-open.phone-alert-vibrates #dialog{animation:phone-arrives .34s ease-out 1}
+}
+#overlay.phone-alert-open #dialog{
+  width:min(100%,320px);max-height:100%;padding:0;overflow:auto;border:4px solid #414954;
+  border-radius:31px;background:#202b3b;box-shadow:0 0 0 1px #859099,0 17px 55px #03080c99;
+}
+.prep-phone{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;gap:15px;
+  min-height:425px;max-width:100%;padding:17px 15px 24px;color:#fff5e8;
+  background:linear-gradient(170deg,#202b3e 14%,#384156 55%,#826a68 86%,#31394a);
+}
+.prep-phone::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:34% 0 0;opacity:.48;
+  background:repeating-linear-gradient(90deg,transparent 0 7px,#293345 7px 13px),
+    repeating-linear-gradient(0deg,#354054 0 7px,#aa9380 7px 10px,#354054 10px 13px);
+  clip-path:polygon(0 25%,10% 25%,10% 47%,18% 47%,18% 34%,24% 34%,24% 42%,32% 42%,32% 18%,35% 18%,35% 12%,37% 12%,37% 18%,43% 18%,43% 56%,51% 56%,51% 33%,62% 33%,62% 15%,73% 15%,73% 46%,82% 46%,82% 52%,88% 52%,88% 32%,100% 32%,100% 100%,0 100%);
+}
+.prep-phone::after{
+  content:"";position:absolute;bottom:7px;left:50%;transform:translateX(-50%);
+  height:4px;width:28%;border-radius:9px;background:#d5d7dc;
+}
+.phone-status{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#e8eafa;font-size:.75rem;font-weight:750}
+.phone-hardware{position:absolute;left:50%;top:13px;transform:translateX(-50%);width:43px;height:6px;border-radius:4px;background:#111821}
+.phone-battery{position:relative;display:inline-block;width:21px;height:10px;border:1px solid #ccdae5;border-radius:3px;margin-right:3px}
+.phone-battery::before{content:"";position:absolute;inset:1px 4px 1px 1px;background:#d7e3ea;border-radius:1px}
+.phone-battery::after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:4px;background:#ccdae5}
+.phone-clock{margin:2px 0 auto;text-align:center;line-height:1.06;color:#f5e9dd}
+.phone-clock span{display:block;font-size:.83rem;line-height:1.4;letter-spacing:.1em}
+.phone-clock time{font-family:system-ui,sans-serif;font-size:clamp(3rem,12vw,4.15rem);font-weight:550;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.phone-note{padding:15px 16px 17px;border-radius:16px;border:1px solid #ffe5b0;background:#f5e4c5;color:#342b24;box-shadow:0 4px 14px #0a192d4d}
+.phone-note-meta{display:flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;line-height:1.5;color:#67513a}
+.phone-note-meta time{margin-inline-start:auto;font-weight:500}
+.phone-warning-glyph{display:inline-grid;place-content:center;width:17px;height:17px;color:#ffe7b9;background:#81472d;border-radius:4px;font:850 13px/1 system-ui,sans-serif}
+#dialog .phone-note h2{margin:8px 0 3px;color:#402d24;font-size:clamp(1.55rem,7vw,2rem);font-weight:800;line-height:1.24;letter-spacing:.04em}
+#dialog .phone-note p{margin:0;padding:0;border:0;background:transparent;color:#473a30;font-size:1rem;line-height:1.5}
+.phone-action{display:grid;gap:7px;padding:8px 10px 10px;border-radius:16px;background:#202b3bee;text-align:center}
+#dialog .phone-action p{margin:0;color:#e6e1d9;font-size:.85rem;line-height:1.45}
+#dialog .phone-action button{width:100%;min-height:44px;padding:8px 11px;color:#192c36;border:1px solid #f0e4ce;border-radius:10px;background:#e8ddc7;line-height:1.4}
+#dialog .phone-action button:hover{background:#fff0d3}
+#dialog .phone-action button:focus-visible{outline:3px solid #f9c06f;outline-offset:2px}
+@media (max-height:550px) and (min-aspect-ratio:6/5){
+  #overlay.phone-alert-open #dialog{width:min(100%,525px);border-radius:24px}
+  .prep-phone{min-height:0;display:grid;grid-template-columns:minmax(90px,.68fr) minmax(0,1.32fr);
+    grid-template-rows:auto 1fr auto;gap:8px 14px;padding:12px 16px 18px}
+  .phone-status{grid-column:1/-1}.phone-clock{grid-column:1;grid-row:2/4;align-self:center;margin:0}
+  .phone-clock time{font-size:clamp(2.4rem,8vw,3.2rem)}
+  .phone-note,.phone-action{grid-column:2}.phone-note{padding:9px 12px}
+  #dialog .phone-note h2{margin:4px 0 1px;font-size:1.5rem}.phone-action{gap:4px;padding:5px 8px 8px}
+}
+@media(max-height:480px) and (max-aspect-ratio:6/5){
+  .prep-phone{min-height:0;gap:9px;padding-top:12px;padding-bottom:18px}
+}
+
+
+</style>
+<style data-version-source="styles/games-and-notebook.css">
+/* original section 16 */
+
+.run-radar{margin:0;padding:.72rem 0 .1rem;border-top:1px solid #a8b3a0}
+.run-radar figcaption{font-size:.83rem;line-height:1.35;font-weight:750;letter-spacing:.05em;color:#455b4b}
+.run-radar svg{display:block;width:100%;max-width:23rem;height:auto;margin-inline:auto;overflow:visible}
+
+
+/* original section 17 */
+
+.result-share{margin:1rem 0 0;min-width:0}
+.result-share-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.result-share-actions>*{flex:1 1 7.5rem;min-width:0;min-height:44px;text-align:center}
+.result-share-actions [hidden],.result-share-fallback[hidden]{display:none}
+.result-share-fallback{display:flex;flex-wrap:wrap;align-items:end;gap:.5rem;margin-top:.65rem}
+.result-share-fallback label{flex:1 1 13rem;min-width:0;font-weight:700}
+.result-share-fallback input{display:block;box-sizing:border-box;width:100%;min-height:44px;font-size:1rem;margin-top:.3rem;font-family:inherit;color:#17272c;background:#fff8e5;border:1px solid #7b857d;border-radius:4px;padding:6px 8px;user-select:all}
+.result-share-fallback button{min-height:44px}
+.result-share .result-share-status{font-size:.85rem;line-height:1.45;margin:.45rem 0 0}
+.result-share .result-share-status:empty{margin:0}
+.shared-play{display:flex;margin-top:.9rem}
+.shared-play button{width:100%;min-height:44px}
+
+
+/* original section 18 */
+
+.run-profile .result-share-actions [data-share-result]{
+  color:#fff8e8;background:#304e40;border:1px solid #263f34;
+}
+.run-profile .result-share-actions [data-card-open],.run-profile .card-options [data-card-file]:not([hidden]){
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid #849581;border-radius:6px;padding:7px 12px;
+  color:#324a3a;background:#eef0de;font:inherit;font-weight:700;
+  text-decoration:none;box-sizing:border-box;
+}
+.run-profile [data-card-open]:focus-visible,.run-profile [data-card-file]:focus-visible{
+  outline:3px solid #75532b;outline-offset:2px;
+}
+
+
+/* original section 19 */
+
+.field-game{max-width:29rem;margin-inline:auto;color:#f2ead8}
+.field-game .field-instruction,.field-game .field-feedback{font-size:.92rem;line-height:1.4}
+.field-game .field-instruction{margin:.4rem 0 .95rem}
+.field-game .field-feedback{min-height:1.5em;color:#f6d492;margin:.6rem 0}
+.field-game .field-actions,.field-tools,.field-tune-buttons{display:flex;gap:.5rem}
+.field-game button{min-height:44px}
+.field-game .field-actions button,.field-tools button,.field-tune-buttons button{flex:1}
+.field-radio{padding:clamp(14px,5vw,26px);border:3px solid #597371;border-radius:13px;background:#394a4b;box-shadow:inset 0 -5px #2b3839}
+.field-radio-head,.field-signal{background:#cfdbc3;color:#223d36;border:2px solid #283c37}
+.field-radio-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:0;padding:7px 12px 0;border-radius:5px 5px 0 0;font-weight:bold}
+.field-radio-head output{font:700 clamp(1.25rem,5vw,1.8rem)/1.3 ui-monospace,monospace;letter-spacing:-.04em}
+.field-signal{display:flex;align-items:flex-end;gap:3px;padding:4px 12px 7px;border-top:0;border-radius:0 0 5px 5px}
+.field-signal i{flex:1;background:#afbea9}.field-signal i.lit{background:#375b48}
+.field-range{display:grid;gap:1px;color:#e5e6d4;margin-top:12px;font-size:.85rem;font-weight:700}
+.field-range input{width:100%;min-height:44px;accent-color:#eed89e}
+.field-pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-width:22rem;margin:auto}
+.field-pieces button{display:flex;align-items:center;justify-content:center;gap:5px;padding:4px 2px;font-size:.85rem;line-height:1.2;min-width:0}
+.field-pieces button[aria-pressed=true]{background:#f0d69c;color:#2b3831;border-color:#d9b467}
+.field-pieces img,.field-crate img{height:24px;width:24px;image-rendering:pixelated}
+.field-pieces small{display:block;font:inherit;font-size:.72rem;margin-top:2px}
+.field-crate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:5px;margin:10px auto;max-width:17.5rem;background:#786148;border:3px solid #c5a375;border-radius:.3rem}
+.field-crate button{aspect-ratio:1.15;min-width:0;display:grid;place-content:center;padding:0;border:1px dashed #977d5d;border-radius:2px;color:#35423b;background:#e8d6af}
+.field-crate button:disabled{opacity:1;color:#516054;border:1px solid #686b5a}
+.field-crate button[data-station-anchor]:not(:disabled){color:#773f31;background:#f2cfaa;font-size:1.25rem;font-weight:800;border:2px solid #995b45}
+.field-crate button[data-station-blocked]{color:#f8e4c2;background:#6d675b;box-shadow:inset 0 0 0 3px #a7987b}
+@media (max-width:360px){.field-crate{margin:7px auto}.field-game .field-instruction{margin-bottom:.55rem}}
+@media (max-height:520px) and (min-width:560px){.field-game:has(.field-crate) .field-work{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;align-items:center}.field-game .field-pieces{width:100%}.field-game .field-crate{grid-column:2;grid-row:1/3;width:100%;margin:0}}
+
+
+/* original section 20 */
+
+.card-preview{margin-top:1rem;padding-top:.75rem;border-top:1px solid #92a18a;scroll-margin-top:.5rem}
+.card-preview h3{margin:0;color:#233731;font-size:1.1rem}
+.card-preview [data-card-image]{display:block;width:100%;height:auto;margin:.6rem auto .5rem;border-radius:4px;touch-action:auto;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.card-preview [hidden],.card-preview[hidden]{display:none!important}
+#dialog .card-preview p{margin:.35rem 0;font-size:.9rem}.card-preview p:empty,.card-options:empty{display:none}
+.card-options{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}.card-options button,.card-options a,.card-preview [data-card-close]{font:inherit;font-weight:650;min-height:44px}
+@media (hover:hover) and (pointer:fine){.card-touch-hint{display:none}}
+
+
+/* original section 21 */
+
+:is(.gym-kit,.run-tips,.review,.source,.footer) a[href]{
+  color:#ffda91;
+  text-decoration:underline;
+  text-decoration-thickness:.09em;
+  text-underline-offset:.2em;
+}
+:is(.gym-kit,.run-tips,.review,.source,.footer) a[href]:visited{color:#c6e6df}
+:is(.gym-kit,.run-tips,.review,.source,.footer) a[href]:is(:hover,:active,:focus-visible){color:#fff4d8}
+:is(.gym-kit,.run-tips,.review,.source,.footer) a[href]:focus-visible{
+  outline:2px solid currentColor;
+  outline-offset:3px;
+}
+/* Knowledge cards appear on both the teal and the dark red ending panels. */
+.gym-kit a[href],.run-tips a[href]{
+  display:inline-flex;
+  align-items:center;
+  box-sizing:border-box;
+  min-height:44px;
+  max-width:100%;
+  margin-top:.2rem;
+  padding:.25rem .75rem;
+  border:1px solid #95aaa3;
+  border-radius:.45rem;
+  background-color:#192b30;
+  font-size:1rem;
+  font-weight:650;
+}
+:is(.gym-kit,.run-tips) a[href]:any-link{color:#fff4d6}
+:is(.gym-kit,.run-tips) a[href]:is(:hover,:active,:focus-visible){color:#fff;border-color:currentColor}
+
+
+/* original section 22 */
+
+.fixture-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}.fixture-controls button,.fixture-foot button{min-height:44px}
+.lamp-shift header small{color:#f5d397;font-weight:700;letter-spacing:.08em}
+.lamp-shift canvas{display:block;width:100%;height:auto;aspect-ratio:208/65;box-sizing:border-box;border:2px solid #758780;border-radius:5px;image-rendering:pixelated;touch-action:auto;box-shadow:none;margin:.5rem 0}
+.lamp-meter{position:relative;margin:.85rem .4rem .5rem;height:1.15rem;border:1px solid #92a49a;background:repeating-linear-gradient(90deg,#172d32 0 calc(10% - 1px),#526362 calc(10% - 1px) 10%);border-radius:3px}
+.lamp-meter span{position:absolute;top:-1px;bottom:-1px;background:repeating-linear-gradient(120deg,#be9b59 0 3px,#dfc284 3px 7px);border:1px solid #f5d793}
+.lamp-meter i{position:absolute;top:-.25rem;bottom:-.25rem;width:4px;transform:translateX(-50%);background:white;border:1px solid #364644;box-shadow:0 0 0 1px white}
+.lamp-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+.lamp-buttons button{min-height:44px;touch-action:manipulation}
+@media (prefers-reduced-motion:reduce){.lamp-shift .lamp-meter{display:none}}
+.lamp-shift .lamp-position{text-align:center;font-weight:600}.lamp-shift[data-aligned=yes] .lamp-position{color:#ffe2a5}
+.lamp-shift [hidden]{display:none!important}.lamp-shift .fixture-feedback:empty{min-height:0;margin:0}
+.fixture-feedback{min-height:1.5em;text-align:center}.fixture-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.fixture-controls[hidden],.fixture-foot [hidden]{display:none}
+
+
+
+/* original section 23 */
+
+#badgeToast .merit-mark{width:42px;height:auto;flex:none}
+#dialog .stamp-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr));gap:8px}
+#dialog .stamp{display:block;align-self:start;padding:0;overflow:clip}
+.stamp details{width:100%}
+.stamp summary{display:grid;justify-items:center;gap:4px;list-style:none;cursor:pointer;text-align:center;padding:10px 6px;line-height:1.35}
+.stamp summary::-webkit-details-marker{display:none}
+.stamp summary:focus-visible{outline:2px solid #ffe5af;outline-offset:-3px}
+.stamp summary strong{font-size:.94rem}.stamp summary small{font-size:.75rem}
+#dialog .stamp .merit-mark{display:block;width:56px;height:auto;max-width:100%;image-rendering:pixelated}
+.stamp:not(.earned) .merit-mark{filter:grayscale(1);opacity:.56}
+.stamp.earned{background:#30433c}
+#dialog .stamp p{font-size:.83rem;line-height:1.45;margin:0;padding:8px 10px;border-top:1px solid #61736a}
+.merit-mark,.knowledge-mark{image-rendering:pixelated}
+#dialog .merit-shelf{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:.6rem 0}
+#dialog .merit-shelf li{display:grid;justify-items:center;align-content:start;gap:3px;width:7rem;text-align:center;border:1px solid #627469;border-radius:.45rem;padding:7px 3px;font-size:.82rem;line-height:1.35}
+.merit-shelf .merit-mark{width:40px;height:auto}.merit-shelf small{color:#ffe3a3;font-size:.72rem}
+#dialog .tip-heading{display:flex;align-items:center;gap:.5rem}
+.knowledge-mark{display:inline-block;flex:none;width:29px;height:auto;vertical-align:middle}
+#dialog .gym-kit .knowledge-mark{width:32px;height:31px}
+#dialog .field-note{display:flex;align-items:flex-start;gap:.5rem}
+#dialog .field-note .knowledge-mark{margin-top:.15rem}
+@media(max-width:360px){#dialog .stamp-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* original section 24 */
+
+.origin-tag{font-size:.72rem;font-weight:600;color:#f6deb6}
+.resident-origin{margin:1rem 0;border-inline-start:3px solid #cab488;padding:.3rem .8rem;background:#23383a}
+.resident-origin h3{margin:.25rem 0;color:#ffebc9}
+.resident-origin small{color:#d4dccc}
+.resident-origin a:any-link{display:inline-block;box-sizing:border-box;min-height:44px;padding:.6rem 0;color:#fff4d6;font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+.resident-origin a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+
+</style>
+<style data-version-source="styles/scenes-and-tutorial.css">
+/* original section 25 */
+
+.scene-curtain{z-index:8;grid-template-columns:minmax(0,1fr);justify-items:center;gap:1px;letter-spacing:normal;background:#152528ed;overflow:hidden}
+.scene-curtain canvas{display:block;width:min(80%,340px,58vh);height:auto;aspect-ratio:176/58;object-fit:contain;box-shadow:none;image-rendering:pixelated;border:1px solid #758681}
+.scene-curtain small{font-variant-numeric:tabular-nums;color:#c1d1c6;margin-top:5px}
+.scene-curtain strong{margin:0 10px;line-height:1.25}
+@media(prefers-reduced-motion:reduce){.scene-curtain{transition:none}}
+
+
+/* original section 26 */
+
+#dialog .notebook-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,1.5vw,12px);list-style:none;margin:.65rem 0 1rem;padding:0}
+#dialog .notebook-slot{display:flex;min-width:0;align-items:stretch;margin:0;padding:0}
+#dialog .notebook-slot button,.notebook-locked{width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;padding:.5rem .12rem;min-height:5.1rem;border:1px solid #6b817b;border-radius:.42rem;background:#293c3d;color:#f9efdc;text-align:center;font-size:.83rem;line-height:1.3;overflow-wrap:anywhere;white-space:normal}
+#dialog .notebook-slot button img{display:block;width:32px;height:34px;object-fit:contain;image-rendering:pixelated}
+#dialog .notebook-slot button strong{font-size:inherit;line-height:inherit}
+#dialog .notebook-slot button small{color:#f4cf80;font-size:.66rem}
+#dialog .notebook-slot button[aria-expanded="true"],.notebook-tabs button[aria-pressed="true"]{border-color:#efcd83;box-shadow:inset 0 -2px #efcd83}
+#dialog .notebook-locked{align-items:center;border-style:dashed;border-color:#526564;background:#263437;color:#bcc5c0}
+.notebook-shadow{display:block;width:27px;height:30px;background:#10191b;clip-path:polygon(20% 0,80% 0,100% 18%,100% 56%,83% 71%,85% 100%,51% 85%,17% 100%,20% 71%,0 56%,0 18%)}
+[data-collection="notes"] .notebook-shadow{clip-path:polygon(8% 5%,87% 5%,87% 17%,98% 17%,98% 95%,12% 95%,0 84%,0 12%)}
+#dialog .notebook-detail{grid-column:1/-1;min-width:0;list-style:none;padding:.75rem .9rem;border-left:3px solid #e1be78;background:#1c2e31;color:#f1e8d4}
+#dialog .notebook-detail h3{font-size:1rem;margin:0}
+#dialog .notebook-detail p,#dialog .event-field-note p{font-size:.9rem;line-height:1.5;margin:.22rem 0}
+#dialog .notebook-detail article+article{margin-top:.65rem;padding-top:.65rem;border-top:1px solid #556b68}
+#dialog .notebook-tabs{display:flex;gap:.4rem;margin:.5rem 0}
+#dialog .notebook-tabs button{min-height:44px;flex:1}
+#dialog .event-field-note{width:100%;box-sizing:border-box;min-width:0;margin:.55rem 0 0;border-block:1px solid #536360;color:#edead9}
+#dialog .event-field-note>summary{box-sizing:border-box;display:flex;gap:.5rem;align-items:center;min-height:44px;padding:.35rem .3rem;list-style:none;cursor:pointer;color:#f5d697;font-size:.9rem;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
+#dialog .event-field-note>summary::-webkit-details-marker{display:none}
+#dialog .event-field-note>summary:focus-visible{outline:2px solid #efce89;outline-offset:-2px;border-radius:.25rem}
+#dialog .event-field-note>summary .knowledge-mark{width:22px;height:21px;object-fit:contain;flex:none;image-rendering:pixelated}
+.note-toggle-mark{box-sizing:border-box;position:relative;width:22px;height:22px;margin-inline-start:auto;flex:none;border:1px solid #81948d;border-radius:50%}
+.note-toggle-mark::before,.note-toggle-mark::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:2px;transform:translate(-50%,-50%);background:currentColor}
+.note-toggle-mark::after{transform:translate(-50%,-50%) rotate(90deg)}
+.event-field-note[open]>summary .note-toggle-mark::after{display:none}
+#dialog .note-copy{padding:.1rem .65rem .45rem .9rem;margin:.1rem .3rem .55rem;border-left:2px solid #ceaf70;background:#293c3b}
+#dialog .note-copy a.notebook-source{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
+#dialog .run-tips>li{margin:0;padding:0;border:0;background:none}
+#dialog .run-tips .event-field-note{margin:0}
+#dialog .run-tips li+li .event-field-note{border-top:0}
+#dialog a.notebook-source,#dialog a.notebook-source:visited,#incidentHUD a.notebook-source,#incidentHUD a.notebook-source:visited{color:#ffe29f;text-decoration:underline;text-underline-offset:.16em;font-weight:600}
+#incidentHUD .notebook-source{display:inline-block;white-space:nowrap;font-size:.82em;padding:.24em}
+#dialog .event-field-note a,#dialog .notebook-detail a{display:inline-block;padding:.2rem 0 .25rem}
+#dialog .phone-note .notebook-source,#dialog .phone-note .notebook-source:visited{color:#6b3706}
+
+
+#intakeHint{padding:4px 12px;background:#34332b;color:#f6dfa8;border-bottom:1px solid #575044;font-size:13px;line-height:1.4}
+#intakeHint[hidden]{display:none}
+.player-status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:center;min-width:0}
+.maphead>.player-status{order:-1;flex:0 1 17rem;margin-inline-end:8px}
+.maphead>div:first-child{flex:1;min-width:0}
+.player-status[hidden],.player-status [hidden]{display:none}
+.player-status .vital{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-width:0;gap:4px;line-height:1.1}
+.player-status [data-vital="health"]{--fill:#a95561;--ink:#f2a8ad}
+.player-status [data-vital="energy"]{--fill:#427767;--ink:#91d3b8}
+.player-status .vital-heading{display:flex;align-items:center;gap:4px;min-width:0;font-size:12px;color:#e1e8df;white-space:nowrap}
+.player-status .vital-icon{width:11px;height:11px;flex:none;background:var(--ink)}
+.player-status .vital-condition{margin-inline-start:auto;color:#ffc7a9;font-size:11px}
+.player-status .vital-reading{position:relative;display:grid;place-items:center;min-width:0;height:19px;box-sizing:border-box;overflow:hidden;border:1px solid #637b77;border-radius:3px;background:#172326}
+.player-status .vital-fill{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:var(--fill);transition-property:none}
+.player-status .vital-value{position:relative;z-index:1;color:#fff9ec;font-size:13px;font-weight:750;line-height:1;font-variant-numeric:tabular-nums}
+.player-status .vital[data-tone="watch"] .vital-reading{border-color:#d6b277}
+.player-status .vital[data-tone="low"] .vital-reading{border-color:#ffa992}
+[data-vital="health"] .vital-icon{clip-path:polygon(0 16%,17% 16%,17% 0,38% 0,38% 16%,62% 16%,62% 0,84% 0,84% 16%,100% 16%,100% 51%,83% 51%,83% 68%,67% 68%,67% 85%,53% 85%,53% 100%,45% 100%,45% 85%,31% 85%,31% 68%,16% 68%,16% 51%,0 51%)}
+[data-vital="energy"] .vital-icon{clip-path:polygon(50% 0,95% 0,66% 35%,92% 35%,27% 100%,40% 59%,10% 59%)}
+.talk-bond{margin-inline-start:.5rem;padding-inline-start:.5rem;border-inline-start:1px solid #748b7f;font-size:.76rem;font-weight:500;letter-spacing:0;color:#bad4c2}
+@media (max-width:740px),(pointer:coarse) and (max-width:1100px){
+ .game-stage .maphead{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 8px}
+ .maphead>.player-status{grid-column:1/-1;order:0;width:min(100%,19rem);margin:0 0 2px}
+ .player-status .vital-heading{gap:3px}
+}
+@media (max-height:540px) and (orientation:landscape){
+ .game-stage.touch-wide{grid-template-rows:auto minmax(0,1fr)}
+ .touch-wide>.player-status{grid-area:1/1;grid-template-columns:repeat(2,minmax(0,10.5rem));padding:5px 8px;background:#203238;border-bottom:1px solid #465b5b}
+ .touch-wide>.player-status .vital{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:5px}
+ .touch-wide>.mapwrap{grid-area:2/1}
+ .touch-wide>.touch-rail{grid-area:1/2/3/3}
+}
+
+
+/* original section 27 */
+
+.coaching[data-coach="0"] #playerStatus{outline:2px solid #f1ca82;outline-offset:-2px}
+.coaching[data-coach="0"] :is(#stepCopy,#stepDots,#hint){display:none}
+#tutorialVitalsGuide{grid-column:1/-1;min-width:0}
+#tutorialVitalsGuide[hidden]{display:none}
+#activityPrizeShelf{padding-top:10px;color:#f4dab0}
+#activityPrizeShelf[hidden]{display:none}
+#activityPrizeShelf>div{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+#activityPrizeShelf button{min-height:44px;padding:6px 10px;font-size:13px}
+#tutorialScale{margin:0 0 6px;color:#d3cec0;font-size:13px;line-height:1.35}
+.touch-rail #tutorialVitalsGuide dl{gap:2px;font-size:13px;line-height:1.35}
+#tutorialVitalsGuide dl{margin:0 0 9px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:4px 14px;font-size:14px;line-height:1.45}
+#tutorialVitalsGuide dl>div{display:grid;align-items:baseline;grid-template-columns:auto 1fr;gap:8px}
+#tutorialVitalsGuide dt{font-weight:750;color:#f5d798}
+#tutorialVitalsGuide dd{margin:0;color:#eee7d8}
+#practiceMovement{min-height:44px;padding:6px 15px;background:#f1d093;color:#232e30;border-color:#dfb76e;font-size:14px}
+#practiceMovement:focus-visible{outline:2px solid #ffedb5;outline-offset:2px}
+.coaching[data-coach="0"] .tutorial-bar{row-gap:6px;align-items:center}
+#dialog .wait-rations>summary {cursor:pointer;min-height:44px;align-content:center;padding:.48rem .75rem;background:#263a36;color:#f6ecd5;border:1px solid #778e80;border-radius:.5rem;}
+#dialog .wait-rations .choices {margin:.4rem 0 .4rem .75rem;}
+
+
+/* original section 28 */
+
+.device-work{max-width:26rem;margin:auto}.device-screen{display:grid;gap:.6rem;padding:1rem;background:#182b2d;border:1px solid #768b7f;border-radius:8px;min-height:5.5rem;align-content:center;margin:.7rem 0}
+.device-screen output{display:block;color:#f9dd99;font-size:1.3rem;font-weight:700;letter-spacing:.09em}.device-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+.device-controls button{min-height:44px}.device-controls.keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 auto;width:min(100%,18rem)}
+.device-controls button[aria-pressed=true]{color:#ffe6a1;background:#394b42;border-color:#edc77c}.device-controls [data-lit]{background:#f4d99b;color:#263435}
+
+/* Keep the conversation and the two optional sources readable at phone widths. */
+.phone-title-row,.dialog-note-row {display:flex;align-items:center;justify-content:space-between;gap:.65rem;}
+.phone-title-row .notebook-source {margin:0 0 0 auto;text-align:end;white-space:nowrap;flex-shrink:0;}
+#dialog .dialog-note-row h2 {min-width:0;}
+#dialog .talk-head {gap:.65rem;}
+#dialog .talk-head > div {min-width:0;}
+#dialog .talk-head > img {width:42px;height:42px;}
+#dialog .dialog-note-button {align-self:center;flex:0 0 auto;margin-inline-start:auto;min-height:44px;display:inline-flex;align-items:center;gap:.3em;padding:.3rem .45rem;border:1px solid #778e80;border-radius:.5rem;background:#263a36;color:#ffe3a5;font-size:.81rem;font-weight:650;white-space:nowrap;line-height:1.3;}
+#dialog .dialog-note-button img.knowledge-mark {width:18px;height:18px;padding:0;border:0;background:none;border-radius:0;image-rendering:pixelated;}
+#dialog .dialog-note-button::after {content:'＋';font-size:1rem;line-height:1;}
+#dialog .dialog-note-button[aria-expanded=true]::after {content:'−';}
+#dialog .dialog-note-button:focus-visible {outline:2px solid #ffe3a5;outline-offset:2px;}
+#dialog .dialog-note-copy {margin:.55rem 0 .7rem;padding:.55rem .8rem;border-inline-start:3px solid #d6ba81;background:#2a3c3a;color:#f5efdc;line-height:1.5;text-align:start;}
+#dialog .dialog-note-copy p {font-size:.94rem;margin:0 0 .22em;}
+#dialog .dialog-note-copy[hidden],#conversationReceipt[hidden] {display:none;}
+#mapNoticeAnchor {position:absolute;z-index:9;inset:10px 0 auto;display:grid;gap:.4rem;pointer-events:none;}
+#mapNoticeAnchor > #toast {position:static;justify-self:center;transform:none;animation:none;}
+#mapNoticeAnchor > #toast:not(.visible) {display:none;}
+#mapNotices {display:grid;align-content:start;gap:.4rem;padding-inline:.6rem;line-height:1.5;pointer-events:none;}
+body > #mapNotices {position:fixed;z-index:1301;}
+#mapNotices > #badgeToast {position:static;justify-self:end;grid-row:1;max-width:100%;}
+#mapNotices > #conversationReceipt {justify-self:center;width:max-content;max-width:min(28rem,100%);padding:.55rem .85rem;border:1px solid #8aa99a;border-inline-start:4px solid #edca84;border-radius:.55rem;box-shadow:0 3px 12px #0008;background:#1d302d;color:#fbf4dd;pointer-events:none;line-height:1.45;overflow-wrap:anywhere;box-sizing:border-box;}
+
+#conversationReceipt strong,#conversationReceipt span,#conversationReceipt small {display:block;}
+#conversationReceipt strong {color:#ffe3a5;font-size:.84rem;}
+#conversationReceipt span {font-size:.93rem;}
+#conversationReceipt small {font-size:.78rem;color:#d3e2d7;}
+
+
+</style>
+<style data-version-source="styles/hud-and-map.css">
+/* original section 29 */
+
+/* Minimal scene HUD: heart + red bar above lightning + green bar. */
+.mapwrap > #playerStatus {
+  position:absolute; left:11px; bottom:11px; z-index:11;
+  display:grid; grid-template-columns:minmax(0,1fr); gap:4px;
+  width:138px; max-width:calc(100% - 22px);
+  margin:0; padding:0; box-sizing:border-box;
+  background:transparent; border:none; border-radius:0; box-shadow:none;
+  pointer-events:none; backdrop-filter:none;
+}
+.mapwrap > #playerStatus[hidden] { display:none!important; }
+.mapwrap > #playerStatus .vital {
+  display:grid; grid-template-columns:12px minmax(0,1fr); gap:5px;
+  align-items:center; align-content:center; min-width:0; position:relative;
+}
+.mapwrap > #playerStatus .vital-heading {
+  display:flex; justify-content:center; align-items:center;
+  width:12px; min-width:0; line-height:1;
+}
+.mapwrap > #playerStatus .vital-icon {
+  width:10px; height:10px; flex:none;
+}
+/* Keep descriptive names and condition alerts accessible without rendering labels. */
+.mapwrap > #playerStatus :is(.vital-label,.vital-condition) {
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); clip-path:inset(50%);
+  white-space:nowrap; border:0;
+}
+.mapwrap > #playerStatus .vital-reading {
+  height:14px; min-width:0; border-radius:2px;
+  border:1px solid #698780a8; background:rgba(9,22,25,.65);
+}
+.mapwrap > #playerStatus .vital-fill { transition:width .12s linear; }
+.mapwrap > #playerStatus .vital-value {
+  color:#fff9ed; font-size:10px; line-height:1;
+  font-variant-numeric:tabular-nums; text-shadow:0 1px 3px #05100f;
+}
+/* The old scene-status footer must not cover the new meters. */
+.mapwrap .scene-status { left:auto; right:10px; bottom:10px; max-width:min(42%,16rem); }
+/* Make the floating subtitle, feedback and all dialogue reflow inside the viewport. */
+#mapNoticeAnchor, #mapNotices { min-width:0; max-width:100%; box-sizing:border-box; }
+#mapNoticeAnchor { width:100%; }
+#mapNotices { grid-template-columns:minmax(0,1fr); }
+#mapNotices > #conversationReceipt {
+  width:min(28rem,calc(100% - 12px)); max-width:calc(100% - 12px); min-width:0;
+  white-space:normal; overflow-wrap:anywhere; word-break:break-word;
+}
+#mapNotices > #conversationReceipt :is(strong,span,small) {
+  min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; word-break:break-word;
+}
+#badgeToast { box-sizing:border-box; min-width:0; max-width:calc(100vw - 24px); white-space:normal; }
+#badgeToast > * { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+.mapwrap .toast { box-sizing:border-box; min-width:0; max-width:calc(100% - 24px); white-space:normal; overflow-wrap:anywhere; word-break:break-word; }
+#dialog, #dialog :is(.exchange,.talk-head,.talk-sheet-body,.talk-flow,.talk-turn,.talk-turn p,.talk-replies,.talk-answer,.talk-question,.choice,.choice strong,.choice span,.dialog-note-copy,.notice,.talk-setting),
+.field-bulletin, .broadcast-quote {
+  box-sizing:border-box; min-width:0; max-width:100%;
+  white-space:normal; overflow-wrap:anywhere; word-break:break-word;
+}
+#dialog .talk-answer, #dialog .talk-question { height:auto; flex-wrap:wrap; }
+@media (max-width:740px), (pointer:coarse) and (max-width:1100px) {
+  .mapwrap > #playerStatus {
+    left:max(9px,env(safe-area-inset-left,0px));
+    bottom:max(9px,env(safe-area-inset-bottom,0px));
+    width:138px; max-width:calc(100% - 18px);
+    gap:4px; padding:0;
+  }
+  .mapwrap .scene-status { right:8px; left:auto; bottom:8px; max-width:calc(100% - 154px); }
+  #dialog :is(.talk-answer,.talk-question,.choice) { height:auto; min-height:44px; }
+}
+@media (max-width:350px) {
+  .mapwrap > #playerStatus { width:128px; padding:0; }
+  .mapwrap .scene-status { max-width:calc(100% - 146px); }
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .game-stage.touch-wide { grid-template-rows:minmax(0,1fr); }
+  .touch-wide > .mapwrap { grid-area:1/1; }
+  .touch-wide > .touch-rail { grid-area:1/2; }
+  .touch-wide .mapwrap > #playerStatus { bottom:8px; left:8px; }
+}
+
+
+/* original section 30 */
+
+/* Full-size landscape players now use the same follow-camera and map controls. */
+@media (min-width:741px) and (pointer:fine) {
+  .game-stage > .mapwrap {
+    height:clamp(420px,67vh,810px);
+    min-height:0; width:100%; overflow:hidden; display:block; position:relative;
+  }
+}
+.mapwrap > canvas#map {
+  position:absolute; left:0; top:0; max-width:none; max-height:none;
+  margin:0; border:0; box-shadow:none; transform-origin:0 0;
+  touch-action:none; cursor:crosshair;
+}
+.mapwrap > .touch-map-tools {
+  display:flex; position:absolute; top:10px; right:10px;
+  left:auto; bottom:auto; z-index:11; gap:5px; line-height:1;
+}
+.mapwrap > .touch-map-tools button {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:44px; min-height:44px; margin:0; padding:0 7px;
+  color:#fff1cc; background:#172a30ed;
+  border:1px solid #93a39a; border-radius:6px;
+  font:600 13px/1.2 system-ui,sans-serif;
+}
+.mapwrap > .touch-map-tools button[hidden]{display:none}
+.mapwrap > .touch-map-tools button[aria-pressed=true]{color:#142830;background:#f4d798}
+.mapwrap > .touch-map-tools #mapOverview{
+  display:flex; flex-direction:column; align-items:stretch;
+  justify-content:center; width:clamp(88px,12vw,114px);
+  min-height:44px; padding:3px;
+  overflow:hidden; border-color:#8daca8; background:#11262b;
+}
+.mapwrap > .touch-map-tools canvas#miniMap{
+  position:static; display:block; width:100%; height:auto;
+  aspect-ratio:26/19; max-width:none; max-height:none;
+  border:0; margin:0; box-shadow:none;
+  pointer-events:none; image-rendering:auto;
+}
+.mapwrap > .touch-map-tools .mini-caption{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:6px; padding:3px 4px 1px; font:600 12px/1.3 system-ui,sans-serif;
+}
+.mapwrap > .touch-map-tools #mapOverview[aria-pressed=true]{
+  width:auto; padding:0 10px;
+}
+.mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] #miniMap{display:none}
+.mapwrap > .touch-map-tools #mapRecenter{
+  position:absolute; top:calc(100% + 5px); right:0;
+  bottom:auto; white-space:nowrap;
+}
+/* Status bars stay lower-left and pop-up subtitles clear the mini-map. */
+.mapwrap > #playerStatus{z-index:11}
+.mapwrap > #mapNoticeAnchor{top:clamp(100px,12vw,128px)}
+@media (max-width:740px), (pointer:coarse) and (max-width:1100px){
+  .game-stage > .mapwrap{height:auto;min-height:0}
+  .mapwrap > .touch-map-tools{top:8px;right:8px;bottom:auto}
+  .mapwrap > .touch-map-tools #mapOverview{width:clamp(82px,25vw,108px)}
+  .mapwrap > #mapNoticeAnchor{top:clamp(94px,25vw,120px)}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .touch-wide > .mapwrap{height:100%;min-height:0}
+  .touch-wide .mapwrap > #mapNoticeAnchor{top:98px}
+}
+
+
+/* original section 31 */
+
+@media (min-width:741px) and (pointer:fine) {
+  /* The desktop uses point-and-click navigation; keyboard shortcuts still work. */
+  .game-stage .dpad { display:none; }
+  .game-stage .controls { justify-content:flex-end; }
+}
+
+
+/* original section 32 */
+
+/* Slightly larger clean mini-map, bottom-right; no expand icon or visible label. */
+.mapwrap > .touch-map-tools {
+  position:absolute; inset:auto 9px 9px auto;
+  display:flex; align-items:flex-end; gap:4px; z-index:14;
+}
+.mapwrap > .touch-map-tools #mapOverview {
+  position:relative; display:flex; flex-direction:column; justify-content:center;
+  align-items:stretch; width:92px; min-width:0; min-height:44px;
+  padding:3px; margin:0; border:1px solid #91aaa7;
+  border-radius:7px; background:#132a2ee8; overflow:hidden;
+  box-shadow:0 2px 8px #08171bbb; touch-action:manipulation;
+}
+.mapwrap > .touch-map-tools canvas#miniMap {
+  display:block; position:static; width:100%; max-width:none; height:auto;
+  aspect-ratio:26 / 19; margin:0; padding:0; border:0;
+  border-radius:3px; box-shadow:none; pointer-events:none;
+}
+.mapwrap > .touch-map-tools #miniMapCaption {display:none!important;}
+/* The map itself remains visible and tappable even while viewing the full floor. */
+.mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] {
+  width:92px; min-width:0; min-height:44px; padding:3px;
+  border-color:#e3ca93; background:#142d30ee;
+}
+.mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] #miniMap {display:block;}
+.mapwrap > .touch-map-tools #mapRecenter {
+  position:absolute; right:0; top:auto; bottom:calc(100% + 5px);
+  white-space:nowrap;
+}
+/* The map no longer occupies the top of the playfield; messages return there. */
+.mapwrap > #mapNoticeAnchor {top:10px;}
+.mapwrap .scene-status {bottom:87px;}
+/* Badge notification uses the scene's top-left, below any active message. */
+#badgeToast {
+  position:absolute; top:11px; left:11px; right:auto; bottom:auto;
+  width:max-content; max-width:min(238px,calc(100% - 22px));
+  z-index:1302; box-sizing:border-box; margin:0;
+}
+.mapwrap > #badgeToast {position:absolute;}
+#touchDrawer > #badgeToast {position:absolute; top:70px; left:10px;}
+body > #badgeToast {
+  position:fixed; top:max(12px,env(safe-area-inset-top)); left:max(12px,env(safe-area-inset-left));
+}
+@media (max-width:740px), (pointer:coarse) and (max-width:1100px) {
+  .mapwrap > .touch-map-tools {
+    inset:auto max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) auto;
+  }
+  .mapwrap > .touch-map-tools #mapOverview,
+  .mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] { width:88px; }
+  .mapwrap > #mapNoticeAnchor {top:10px;}
+  .mapwrap .scene-status {bottom:84px;}
+  #touchDrawer .drawer-body > .top-actions {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:6px; width:100%; margin:12px 0 0; align-items:stretch;
+  }
+  #touchDrawer .drawer-body > .top-actions > button {
+    min-width:0; width:100%; min-height:62px;
+    padding:10px 3px; font-size:clamp(11px,3.1vw,13px);
+    line-height:1.25; text-align:center; white-space:normal;
+    overflow-wrap:anywhere; word-break:normal;
+  }
+  #badgeToast {max-width:min(220px,calc(100% - 20px));}
+}
+@media (max-width:350px) {
+  .mapwrap > .touch-map-tools #mapOverview,
+  .mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] {width:82px;}
+  #touchDrawer .drawer-body > .top-actions {gap:4px;}
+  #touchDrawer .drawer-body > .top-actions > button {font-size:11px;padding-inline:2px;}
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .touch-wide .mapwrap > .touch-map-tools {
+    top:auto; right:7px; bottom:7px; left:auto;
+  }
+  .touch-wide .mapwrap > #mapNoticeAnchor {top:8px;}
+}
+
+
+</style>
+<style data-version-source="styles/overrides.css">
+/* original section 33 */
+
+/* The map has line-height:0 for canvas rendering; the badge must override it. */
+#badgeToast {
+  line-height:1.4;
+  text-align:left;
+  align-items:center;
+  gap:10px;
+  min-height:66px;
+  overflow:visible;
+}
+#badgeToast > img.merit-mark {
+  display:block;
+  flex:0 0 42px;
+  width:42px;
+  height:auto;
+  max-width:42px;
+  object-fit:contain;
+}
+#badgeToast > .badge-copy {
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:3px;
+  min-width:0;
+  max-width:100%;
+  line-height:1.4;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+#badgeToast > .badge-copy > small {
+  display:block;
+  font-size:12px;
+  line-height:1.35;
+  font-weight:500;
+  color:#efd29b;
+  margin:0;
+}
+#badgeToast > .badge-copy > strong {
+  display:block;
+  font-size:16px;
+  line-height:1.4;
+  font-weight:750;
+  color:#f8f1dc;
+  margin:0;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+@media(max-width:350px) {
+  #badgeToast {gap:8px; padding:8px 10px;}
+  #badgeToast > img.merit-mark {flex-basis:36px;width:36px;max-width:36px;}
+  #badgeToast > .badge-copy > strong {font-size:15px;}
+}
+
+
+/* original section 34 */
+
+#tutorialVitalsGuide .tutorial-energy-rate{margin:8px 0 6px;padding:7px 10px;border-left:3px solid #f0cb82;background:#192b2bc7;color:#ffe3a5;font-size:14px;font-weight:750;line-height:1.45;overflow-wrap:anywhere}
+#tutorialVitalsGuide .tutorial-energy-rules{margin:0 0 10px;font-size:12px;color:#d7e4d7;line-height:1.6;overflow-wrap:anywhere}
+@media(max-width:740px){#tutorialVitalsGuide .tutorial-energy-rate{font-size:13px;padding:6px 8px}#tutorialVitalsGuide .tutorial-energy-rules{font-size:12px}}
+
+
+/* original section 35 */
+
+/* Countdown follows the user into every timed dialog, even on narrow screens. */
+#dialog > .modal-countdown { position:sticky;top:0;z-index:25;display:block;margin:-22px -22px 13px;padding:9px 14px;background:#24453f;color:#fff3cd;border-bottom:2px solid #e6be72;text-align:center;font:750 15px/1.4 ui-monospace,system-ui,sans-serif;font-variant-numeric:tabular-nums; }
+#dialog > .modal-countdown[hidden] {display:none!important}
+#dialog > .modal-countdown.critical {color:#fff;background:#6e3930;border-bottom-color:#f2b48a;}
+.mapwrap > .movement-state {position:absolute;left:10px;bottom:52px;z-index:14;max-width:min(190px,calc(100% - 120px));box-sizing:border-box;padding:3px 7px;border-radius:4px;background:#253939ed;border:1px solid #d6ae72;color:#ffe4b1;font:650 11px/1.35 system-ui,sans-serif;pointer-events:none;white-space:normal;}
+.mapwrap > .movement-state[hidden] {display:none!important}
+@media (max-width:740px),(pointer:coarse) and (max-width:1100px) {
+  #dialog {--v18-dialog-pad:16px}
+  #dialog > .modal-countdown {top:0;margin:-16px -16px 12px;padding:8px 12px;font-size:14px}
+  .mapwrap > .movement-state {left:max(9px,env(safe-area-inset-left,0px));bottom:52px;font-size:10px;}
+}
+
+
+/* original section 36 */
+
+/* v1.9: only direct map or keyboard pickup, no extra exit buttons. */
+body[data-ui-phase="tutorial"] .game-stage #interact,body[data-ui-phase="prep"] .game-stage #interact,body[data-ui-phase="evacuate"] .game-stage #interact{display:none!important}
+@media (min-width:741px) and (pointer:fine){.game-stage #interact{display:none!important}.game-stage .controls{justify-content:flex-end}}
+
+</style></head><body><main class="shell"><header class="top"><div class="brand"><div class="logo" aria-hidden="true">72</div><div><div class="title">撤離倒數：72小時</div></div></div><span id="stairWords" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span><div id="badgeToast" role="status" aria-live="polite" hidden></div><div class="top-actions"><button class="ghost" id="achievementBook" aria-haspopup="dialog">成就</button><button class="ghost" id="sound" aria-haspopup="dialog">聲音設定</button><button class="ghost" id="help">操作說明</button><button class="ghost" id="reset">重新開始</button></div></header><div class="board"><section class="panel game-stage"><div class="maphead"><div><div class="eyebrow" id="chapter">序章 · 操作教學</div><div class="maptitle" id="location">自家公寓</div></div><div style="text-align:right"><div class="small muted" id="timerLabel">準備演練</div><div class="timer" id="timer">--:--</div></div><button type="button" class="mobile-only touch-menu" id="touchMenu" aria-label="遊戲選單" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="menu-glyph" aria-hidden="true"></span></button></div><div id="intakeHint" role="status" aria-live="polite" hidden></div><div class="field-bulletin" id="fieldBulletin" hidden role="status" aria-live="polite"></div><div id="tutorialBar" class="tutorial-bar" hidden aria-live="polite"><div class="stepnum" id="stepnum"></div><div><div class="tutorial-title" id="stepTitle"></div><div class="tutorial-copy" id="stepCopy"></div><div class="tutorial-dots" id="stepDots"></div></div><div id="tutorialVitalsGuide" hidden>
+<p id="tutorialScale">每項滿分 100。</p>
+<p id="tutorialEnergyRate" class="tutorial-energy-rate">背包 0／14 格 · 行走每秒 −1 體力（教學不扣體力）</p>
+<p class="tutorial-energy-rules">空包 1 點／秒；1–5 格 2 點／秒；6–10 格 3 點／秒；11–14 格 4 點／秒。體力歸零還是能慢慢走；停下休息可以恢復。</p>
+<dl id="tutorialMeanings" aria-label="健康與體力說明">
+  <div><dt>健康</dt><dd>受傷或太久沒吃喝都會下降。體力不足時硬撐著搬重物也會受傷。</dd></div>
+  <div><dt>體力</dt><dd>行走依負重每秒消耗體力；歸零仍可慢走，但速度較慢，停下約一秒後開始恢復。</dd></div>
+</dl>
+<button type="button" id="practiceMovement" aria-describedby="tutorialScale tutorialMeanings">練習移動</button></div></div><div class="mapwrap"><canvas id="map" width="832" height="608" aria-label="俯視遊戲地圖。點地板移動，點物資拾取，點人物交談。"></canvas><canvas id="mapSurface" width="1" height="1" aria-hidden="true"></canvas><div id="playerStatus" class="player-status" role="group" aria-label="角色的健康與體力" hidden>
+<span class="vital" data-vital="health"><span class="vital-heading"><i class="vital-icon" aria-hidden="true"></i><span class="vital-label" id="vitalLabel-health">健康</span><small class="vital-condition" id="vitalHealthNote" role="status" hidden></small></span><span class="vital-reading" role="meter" aria-labelledby="vitalLabel-health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-describedby="vitalHealthNote"><span class="vital-fill" aria-hidden="true"></span><strong class="vital-value" aria-hidden="true">0</strong></span></span>
+<span class="vital" data-vital="energy"><span class="vital-heading"><i class="vital-icon" aria-hidden="true"></i><span class="vital-label" id="vitalLabel-energy">體力</span><small class="vital-condition" id="vitalEnergyNote" role="status" hidden></small></span><span class="vital-reading" role="meter" aria-labelledby="vitalLabel-energy" aria-describedby="vitalEnergyNote" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vital-fill" aria-hidden="true"></span><strong class="vital-value" aria-hidden="true">0</strong></span></span>
+</div><span id="movementState" class="movement-state" role="status" aria-live="polite" hidden></span><div class="touch-map-tools" role="group" aria-label="地圖視野"><button id="mapRecenter" type="button" hidden>回到角色</button><button id="mapOverview" type="button" aria-label="小地圖，展開全圖" aria-controls="map" aria-pressed="false"><canvas id="miniMap" width="104" height="76" aria-hidden="true"></canvas><span class="visually-hidden" id="miniMapCaption" aria-hidden="true">小地圖</span></button></div><div id="mapNoticeAnchor"><div class="toast" id="toast" aria-live="polite"></div><div id="mapNotices"><div id="conversationReceipt" role="status" aria-live="polite" aria-atomic="true" hidden></div></div></div><div class="scene-status" id="sceneStatus" hidden></div><div class="scene-curtain" id="sceneCurtain" aria-hidden="true"></div></div><div id="residentOffer" class="resident-offer" hidden><span id="residentCall" aria-live="polite"></span><div><button id="residentAnswer" class="primary" type="button">接話</button><button id="residentPass" class="ghost" type="button">略過</button></div></div><div class="world-activity" id="worldActivity" hidden></div><div class="incident-hud" id="incidentHUD" hidden><span id="incidentText" aria-live="polite"></span></div><div class="hint" id="hint" aria-live="polite">點地板移動，點人物或道具互動。</div><div class="controls"><div class="dpad" aria-label="方向控制"><button data-dir="up" aria-label="向上">↑</button><button data-dir="left" aria-label="向左">←</button><button data-dir="down" aria-label="向下">↓</button><button data-dir="right" aria-label="向右">→</button></div><div class="actions"><button id="interact">互動</button><button id="wait" hidden>休息／等候</button><button class="primary" id="startprep">開始倒數</button></div><div class="mobile-only touch-nav"><button type="button" id="touchBag" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="bag-glyph" aria-hidden="true"></span>背包</button><button type="button" id="touchJournal" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="journal-glyph" aria-hidden="true"></span>手帳</button></div></div></section><aside class="side"><section class="panel section bag-panel"><h2>緊急避難包 <span id="capacity" class="small muted" style="float:right"></span></h2><div class="track"><div class="bar" id="bagBar"></div></div><div id="weightReadout" class="weight-readout"></div><div class="inventory" id="inventory"></div><section id="activityPrizeShelf" aria-label="待領獎品" hidden><strong>待領獎品</strong><p id="activityRoomHint" class="small muted" hidden>點選背包物品可將它留在現場，空出格數。</p><div></div></section><div class="small muted" id="bagHint" style="margin-top:8px">點擊背包物品可以查看或丟棄（整備階段）。</div></section><section class="panel section people-panel"><div class="people-head"><h2>人物關係</h2><button class="ghost" id="peopleJournal">人物圖鑑</button></div><div id="relList" class="rellist"></div></section><section class="panel section"><h2>任務日誌</h2><div class="log" id="log"></div></section></aside></div><footer class="footer">防災資料　<a href="https://prepare.mnd.gov.tw/emergency-responses" target="_blank" rel="noopener">國防部災害應對</a> · <a href="https://prepare.mnd.gov.tw/emergency-supplies/go-bag" target="_blank" rel="noopener">緊急避難包</a> · <a href="https://www.nfa.gov.tw/cht/index.php?article_id=18936&code=list&flag=detail&ids=1468" target="_blank" rel="noopener">消防署清單</a></footer></main><dialog id="touchDrawer" class="touch-drawer" aria-labelledby="drawerTitle"><header class="drawer-head"><h2 id="drawerTitle" tabindex="-1" autofocus></h2><span id="drawerTimer" aria-label="整備倒數" hidden></span><button type="button" id="closeTouchDrawer" class="ghost">關閉</button></header><div class="drawer-body" id="drawerBody"></div></dialog><div class="overlay" id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" id="dialog" tabindex="-1"></section></div><script data-version-source="src/game-systems.js">
+'use strict';
+// v1.9: Small, independently testable domain objects.
+const GameSystems=(()=>{
+ class InventoryModel{
+  static capacity(bag,items){return bag.reduce((sum,k)=>sum+(items[k]?.w||0),0)}
+  static energyPerSecond(load){return 1+Math.ceil(Math.max(0,load)/5)}
+  static stepDelay({phase,load,energy,exhausted}){if(phase==='tutorial')return 115;const fatigue=exhausted||energy===0?520:energy<20?160:energy<30?55:0;return (phase==='prep'||phase==='evacuate'?175+load*35:125+load*9)+fatigue}
+ }
+ class PassageZones{
+  static isStairTile(x,y){return x>=20&&x<=22&&(y===7||y===8)}
+  static isStairTap(x,y){return x>=20&&x<=22&&y>=6&&y<=8}
+  static stairTargets(){return [[20,8],[21,8],[22,8],[20,7],[21,7],[22,7]]}
+ }
+ class ControlScheme{
+  static tutorial(step,mobile){
+   const phone=[
+    '觀察左下體力條，背包越重每秒耗體力越多；點「練習移動」。','點亮起的地板，角色會自動移動。','點金框內的行動電源，角色會走到旁邊。','再點金框內的行動電源直接拾取。','打開背包查看負重與耗體力。','點「丟棄物品」騰出負重。','點地板走到大門；走到門口會自動完成。','背包將清空，限時內自己走到大門。'
+   ],desktop=[
+    '先認識健康、體力條，按「練習移動」。','用 WASD 或方向鍵移動到金色格子；也可點地板。','用 WASD／方向鍵走近行動電源。','站在物品旁按 E 拾取；滑鼠點道具也可以。','點右側背包查看負重與每秒耗力。','點「丟棄物品」減輕背包。','用 WASD 或方向鍵走到大門，抵達會自動撤離。','按「開始 60 秒挑戰」。對話用 Tab 切換、Enter 確認。'
+   ];
+   return (mobile?phone:desktop)[step]||'';
+  }
+  static intro(mobile){return mobile?'點地板移動，點物品拾取；走到門口自動撤離。':'WASD／方向鍵移動、E 拾取或交談；可用滑鼠點物品。走到門口自動撤離。'}
+ }
+ class Wayfinding{
+  static arrows(hour){return hour<10?[]:[[5,6,'→'],[10,6,'→'],[16,6,'→'],[22,6,'→'],[24,9,'↓'],[24,13,'↓'],[23,16,'↙']]}
+  static isExitOpen(hour){return hour>=10}
+ }
+ return Object.freeze({InventoryModel,PassageZones,ControlScheme,Wayfinding});
+})();
+
+</script>
+<script data-version-source="src/core/bootstrap.js">
+'use strict';
 
 'use strict';
 
@@ -29,6 +1263,43 @@ return cv.toDataURL()}
 
 const ICONS=Object.fromEntries(Object.keys(ITEMS).map(k=>[k,iconData(k)]));const SPRITES=Object.fromEntries(Object.entries(ICONS).map(([k,url])=>{let im=new Image();im.src=url;return [k,im]}));
 const TRAIN_ITEM = 'item0';
+
+</script>
+<script data-version-source="src/core/services.js">
+'use strict';
+/**
+ * Domain controllers have injected state factories, so reset never leaves them
+ * holding stale references. No DOM ownership and no background side effects.
+ */
+class SessionStore {
+ constructor(makeInitial){this.makeInitial=makeInitial;this.current=null;this.version=0;}
+ create(){const next=this.makeInitial();this.current=next;this.version++;return next;}
+ get state(){return this.current;}
+}
+class InventoryController {
+ constructor(readState,catalog,model,limit){this.readState=readState;this.catalog=catalog;this.model=model;this.limit=limit;}
+ get state(){return this.readState();}
+ has(id){return this.state.bag.includes(id);}
+ capacity(){return this.model.capacity(this.state.bag,this.catalog);}
+ canAdd(id){return !!this.catalog[id]&&this.capacity()+this.catalog[id].w<=this.limit;}
+ add(id){if(!this.canAdd(id))return false;this.state.bag.push(id);return true;}
+ record(id,where,consume=false,slot=this.state.bag.indexOf(id)){
+  const state=this.state;
+  if(slot<0||state.bag[slot]!==id)return;
+  state.used[id]??=[];
+  state.used[id].push(where);
+  if(consume){
+   state.bag.splice(slot,1);
+   state.spent[id]=(state.spent[id]||0)+1;
+  }
+ }
+}
+const sessionStore=new SessionStore(()=>initialRunState());
+const inventoryController=new InventoryController(()=>S,ITEMS,GameSystems.InventoryModel,CAP);
+
+</script>
+<script data-version-source="src/scenes/home.js">
+'use strict';
 let rooms = [], currentHome = null;
 const homeNames = ['長廊端景', '轉角側廊', '折角短廊', '中央環廊', '雙徑客廳', '內核迴廊', '開放客餐廳', '橫向連廳', '錯位連廳'];
 let remainingHomes = [], lastHome = -1;
@@ -299,6 +1570,10 @@ function drawHomeDetails() {
 }
 
 
+
+</script>
+<script data-version-source="src/core/runtime.js">
+'use strict';
 const visibleStats=[{n:'健康',k:'health'},{n:'體力',k:'energy'}];
 const sourceDanas='https://den.ncdr.nat.gov.tw/special/2025%E5%A4%A9%E7%84%B6%E7%81%BD%E5%AE%B3%E7%B4%80%E5%AF%A6/events/2025-TW-07_danas/', sourceMnd='https://prepare.mnd.gov.tw/emergency-responses', sourceBag='https://prepare.mnd.gov.tw/emergency-supplies/go-bag';
 const E=[
@@ -418,6 +1693,10 @@ function pass(x,y){return x>=0&&x<W&&y>=0&&y<H&&map[y][x]!=='wall'&&!furniture.s
 function near(o){return Math.abs(o.x-S.px)+Math.abs(o.y-S.py)<=1}
 function getActive(){if(S.phase==='story'){let e=E[currentEvent];return objects.find(o=>o.n===e.npc)}return null}
 function nearest(){if(S.phase==='story'){let a=getActive();return a&&near(a)?a:null}if(S.phase==='tutorial'&&tutorialStep!==3)return null;return objects.filter(o=>o.items?.length&&near(o)&&(S.phase!=='tutorial'||o.id===TRAIN_ITEM)).sort((a,b)=>(Math.abs(a.x-S.px)+Math.abs(a.y-S.py))-(Math.abs(b.x-S.px)+Math.abs(b.y-S.py)))[0]||null}
+
+</script>
+<script data-version-source="src/render/primitives.js">
+'use strict';
 function r(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
 function label(text,x,y,color='#e9e9d7',size=12){ctx.font=`bold ${size}px system-ui,sans-serif`;ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(text,x,y)}
 function tileRect(x,y,w,h,base,edge='#58483d'){r(x,y,w,h,edge);r(x+2,y+2,w-4,h-4,base);r(x+3,y+3,w-6,2,'#fff1c34c');r(x+3,y+h-5,w-6,2,'#312b2f40')}
@@ -573,6 +1852,10 @@ $('practiceMovement').addEventListener('click',()=>{
 });
 function tutorialFocus(){const [tx,ty]=homeTutorialGoal(tutorialStep);let k=[S.px,S.py,tutorialStep].join(':');if(k!==tutorialRouteKey){tutorialRouteKey=k;tutorialRoute=bfs(tx,ty)||[];}
  if(tutorialStep!==3){for(const p of tutorialRoute){if(p.x===tx&&p.y===ty)continue;r(p.x*T+13,p.y*T+13,6,6,'#f0d18b99')}}targetTile(tx,ty,tutorialStep===1?'走到這裡':tutorialStep===6?'前往出口':tutorialStep===2?'靠近行動電源':'拾取行動電源');let a=tx*T,b=ty*T,pulse=(Math.sin(performance.now()/180)+1)/2;ctx.strokeStyle=`rgba(255,224,135,${0.5+pulse*0.5})`;ctx.lineWidth=3;ctx.strokeRect(a-3,b-3,T+6,T+6);ctx.fillStyle='#ffefac';ctx.beginPath();ctx.moveTo(a+16,b-2);ctx.lineTo(a+9,b-12);ctx.lineTo(a+23,b-12);ctx.closePath();ctx.fill();}
+
+</script>
+<script data-version-source="src/scenes/stairwell.js">
+'use strict';
 const TREE_TILES=[[1,4],[24,4],[1,13],[24,13],[7,8],[19,8],[7,17],[19,17]];
 function drawTree(x,y){let a=x*T+16,b=y*T+16;r(a-20,b+11,43,13,'#59765b70');r(a-3,b-8,6,28,'#775f47');r(a-19,b-24,38,31,'#3f7258');r(a-14,b-29,28,35,'#528865');r(a-18,b-17,33,15,'#619a6b');r(a-11,b-25,20,9,'#8eb17c');r(a+7,b-11,8,5,'#a4bd7c')}
 // Residents descend the upper flight, turn on the landing, then disperse at B1.
@@ -722,6 +2005,10 @@ function drawStairwell(){
 }
 // The hit-testing canvas follows the camera in CSS pixels. Paint the visible world
 // onto a separate viewport surface so text is rasterized at the current display density.
+
+</script>
+<script data-version-source="src/render/canvas.js">
+'use strict';
 let desktopMapBounds = null;
 const terrainSurface = document.createElement('canvas');
 
@@ -799,7 +2086,9 @@ function beginSceneFrame() {
   return true;
 }
 
-function draw(now){worldTick(now);incidentTick(now);frame++;updateMapCamera(now);
+class SceneRenderer {
+ constructor(surface){this.surface=surface;}
+ render(now){worldTick(now);incidentTick(now);frame++;updateMapCamera(now);
  if(!beginSceneFrame()){requestAnimationFrame(draw);return}
 
  incidentFloor();paintB1Directions();const pos=positionAt(now),nearId=nearest()?.id,depth=[];
@@ -811,16 +2100,26 @@ function draw(now){worldTick(now);incidentTick(now);frame++;updateMapCamera(now)
  // labels and interaction prompts are screen overlays, never mixed into sprite depth.
  for(const o of objects){if(o.npc){if(o.kind==='incident'&&!incidentVisible(o))continue;let np=worldPos(o,now),a=np.x*T,b=np.y*T;if(o.kind!=='communitySupply'&&(o.kind||questsFor(o.id).length)){let bx=a+16,by=b+3+(frame%60<30?0:2);r(bx-7,by-7,14,14,'#3c3528');r(bx-5,by-5,10,10,o.kind==='incident'?'#eec98a':o.kind?'#b8d8b0':'#f5d081');label(o.kind==='station'?'+':o.kind==='incident'?'!':o.kind?'➜':'·',bx,by+3,'#594627',11)}if(mode==='stairs'&&o.kind==='down')continue;let tw=o.n.length*12+10,x=Math.max(1,Math.min(W*T-tw-1,a+16-tw/2));r(x,b+33,tw,15,'#23383be0');label(o.n,x+tw/2,b+44,'#e9ebd3',11)}else if(o.items?.length&&S.phase==='prep'&&(hoverId===o.id||(!hoverId&&nearId===o.id))){let k=o.items[0],a=o.x*T,b=o.y*T,t=ITEMS[k].n+' · '+ITEMS[k].w+'格',tw=t.length*10+14,xx=Math.max(2,Math.min(W*T-tw-2,a+16-tw/2));r(xx,b-20,tw,18,'#273a3cf8');label(t,xx+tw/2,b-7,'#fff0ce',11)}}
  if(path.length){const last=path[path.length-1];ctx.strokeStyle='#f8e1a6';ctx.lineWidth=2;ctx.strokeRect(last.x*T+4,last.y*T+4,T-8,T-8)}drawCollect(now);worldBubble(now);if(mode==='stairs')paintStairWords(now);if(S.phase==='tutorial'&&$('overlay').hidden){if(homeTutorialGoal(tutorialStep)) tutorialFocus()}if(['prep','evacuate'].includes(S.phase)&&S.seconds<=10){ctx.strokeStyle='#dca076';ctx.lineWidth=6;ctx.strokeRect(3,3,W*T-6,H*T-6)}drawTouchMarks(now);sceneContext.restore();requestAnimationFrame(draw)}
+}
+const sceneRenderer=new SceneRenderer(sceneSurface);
+function draw(now){return sceneRenderer.render(now);}
 
-function has(k){return S.bag.includes(k)}function capacity(){return GameSystems.InventoryModel.capacity(S.bag,ITEMS)}function clamp(n){return Math.max(0,Math.min(100,n))}
+</script>
+<script data-version-source="src/core/legacy-ui.js">
+'use strict';
+function has(k){return inventoryController.has(k)}function capacity(){return inventoryController.capacity()}function clamp(n){return Math.max(0,Math.min(100,n))}
 const STEPS=[['健康與體力','注意：行走每秒扣體力，背包越重消耗越快。歸零仍可慢走；點「練習移動」。'],['移動角色','使用 WASD、方向鍵或點亮起的地板移動。'],['靠近道具','點行動電源，或走到它旁邊。'],['拾取物品','再點行動電源或按 E 拾取。'],['查看背包','點行動電源，留意背包裡的「行走每秒體力消耗」。'],['練習丟棄','按「丟棄物品」。'],['前往出口','沿走廊走到大門，抵達時自動撤離。'],['準備正式挑戰','按亮起的「開始60秒挑戰」。']];
 function base_advance(n){tutorialStep=n;tutorialRouteKey='';playCue('step');path=[];target=null;keys={};renderUI();}
 function tutorMove(){if(S.phase!=='tutorial')return;if(tutorialStep===1&&S.px===currentHome.first.x&&S.py===currentHome.first.y)advance(2);else if(tutorialStep===2&&near(objects.find(o=>o.id===TRAIN_ITEM)))advance(3);else if(tutorialStep===6&&atDoor())advance(7);}
-function pickup(o){if(!o?.items?.length||!['prep','tutorial'].includes(S.phase))return;if(S.phase==='tutorial'&&(tutorialStep!==3||o.id!==TRAIN_ITEM)){toast('先完成目前教學步驟。');return}if(!near(o)){toast('請先靠近物品。');return}let k=o.items[0];if(capacity()+ITEMS[k].w>CAP){toast('背包空間不足，請先丟棄物品。');return}S.bag.push(k);pickupAnimation(k,o);o.items.shift();hoverId=null;playCue('pickup');log(`拾取 ${ITEMS[k].n}`);toast(`取得 ${ITEMS[k].n} · 現在行走每秒 −${walkingEnergyCost()} 體力`);if(S.phase==='tutorial')advance(4);else renderUI()}
+function pickup(o){if(!o?.items?.length||!['prep','tutorial'].includes(S.phase))return;if(S.phase==='tutorial'&&(tutorialStep!==3||o.id!==TRAIN_ITEM)){toast('先完成目前教學步驟。');return}if(!near(o)){toast('請先靠近物品。');return}let k=o.items[0];if(capacity()+ITEMS[k].w>CAP){toast('背包空間不足，請先丟棄物品。');return}inventoryController.add(k);pickupAnimation(k,o);o.items.shift();hoverId=null;playCue('pickup');log(`拾取 ${ITEMS[k].n}`);toast(`取得 ${ITEMS[k].n} · 現在行走每秒 −${walkingEnergyCost()} 體力`);if(S.phase==='tutorial')advance(4);else renderUI()}
 function base_renderUI(){const phase=S.phase, chapter=$('chapter');chapter.textContent=phase==='tutorial'?'序章 · 操作教學':phase==='prep'?'第一章 · 緊急整備':phase==='end'?'終章 · 防災回顧':mode==='home'?'第二章 · 警報響起':mode==='basement'?'第二章 · 地下避難':'第三章 · 臨時安置';$('location').textContent=mode==='home'?'自家公寓・三房兩廳':mode==='basement'?'地下避難空間':'社區救濟站';$('timerLabel').textContent=phase==='prep'?'整備剩餘時間':phase==='story'?'模擬生存時間':'整備演練';$('timer').textContent=phase==='prep'?`${String(Math.floor(S.seconds/60)).padStart(2,'0')}:${String(S.seconds%60).padStart(2,'0')}`:phase==='story'?`H + ${String(E[currentEvent]?.hour||0).padStart(2,'0')}`:phase==='end'?'72 H':'--:--';$('timer').classList.toggle('urgent',phase==='prep'&&S.seconds<=10);document.querySelector('.maphead').classList.toggle('prep-urgent',phase==='prep'&&S.seconds<=15);const status=$('sceneStatus');status.hidden=!(phase==='prep'||phase==='story'&&mode!=='home');const marker=phase==='prep'?(S.seconds>45?'整備中｜21:21':S.seconds>30?'緊急消息｜21:22':S.seconds>15?'家人來訊｜21:22':S.seconds>5?'剩餘 15 秒':'整備即將結束'):mode==='basement'?'地下避難｜等候指示':'救濟站｜依指示安置';if(marker!==lastPhaseMarker){status.innerHTML=`<b>${marker}</b>`;lastPhaseMarker=marker;}$('capacity').textContent=`${capacity()} / ${CAP} 格`;$('bagBar').style.width=`${capacity()/CAP*100}%`;$('inventory').innerHTML=S.bag.map((k,i)=>`<button class="slot filled ${recentPickup?.k===k&&i===S.bag.length-1&&performance.now()-recentPickup.time<480?'just-picked':''}" data-bag="${i}" aria-label="${ITEMS[k].n}"><img class="item-icon" src="${ICONS[k]}" alt=""><b>${ITEMS[k].n}</b><em>重量 ${ITEMS[k].w}</em></button>`).join('')+(S.bag.length?'':'<p class="inventory-empty">背包是空的。</p>');$('bagHint').textContent=phase==='tutorial'||phase==='prep'?'點物品查看。':'避難後不能返回住宅搜集物資。';$('log').innerHTML=S.log.length?S.log.map(t=>`<p>${t}</p>`).join(''):'<p>尚無紀錄。</p>';$('startprep').style.display=phase==='tutorial'?'inline-block':'none';$('startprep').disabled=phase==='tutorial'&&tutorialStep!==7;$('startprep').textContent='開始60秒挑戰';let o=nearest();let a=getActive();$('interact').disabled=!o||!['tutorial','prep','story'].includes(phase);$('interact').classList.toggle('active',!!o);$('hint').innerHTML=phase==='tutorial'?(!tutorialMoved?' <b>01</b> 移動：方向鍵／WASD／點擊地圖。':!tutorialSearched?' <b>02</b> 靠近黃色驚嘆號，再按 E 或點擊家具搜尋。':' <b>03</b> 教學完成！按「開始倒數」進入正式整備。'):phase==='prep'?(o?.items?.length?`<b>E</b> 拾取：${ITEMS[o.items[0]].n} · ${ITEMS[o.items[0]].w} 格`:'<b>任務</b> 搜集適當物資；背包容量有限，選好可提前完成。'):phase==='story'?(o?`<b>E</b> 與 ${o.n} 互動，繼續故事。`:`<b>前往</b> ${a?.n||'任務地點'}（黃色驚嘆號）｜${E[currentEvent]?.title||''}`):'本局結束，查看回顧或重新挑戰。';const isT=phase==='tutorial';$('tutorialBar').hidden=!isT;$('tutorialVitalsGuide').hidden=!isT||tutorialStep!==0;if(isT){$('stepnum').textContent=`${String(tutorialStep+1).padStart(2,'0')}/${String(STEPS.length).padStart(2,'0')}`;$('stepTitle').textContent=STEPS[tutorialStep][0];$('stepCopy').textContent=STEPS[tutorialStep][1];$('stepDots').innerHTML=STEPS.map((_,i)=>`<i class="${i<=tutorialStep?'on':''}"></i>`).join('');$('hint').innerHTML=`<b>練習</b> ${STEPS[tutorialStep][1]} · 不計時`;$('startprep').style.display=tutorialStep===7?'inline-block':'none'}$('interact').textContent=phase==='story'?'E｜對話':'E｜拾取';$('interact').classList.toggle('focus-control',isT&&tutorialStep===3);$('startprep').classList.toggle('focus-control',isT&&tutorialStep===7);document.querySelector('.dpad').classList.toggle('focus-control',isT&&[1,2,6].includes(tutorialStep));const bagPanel=document.querySelector('.bag-panel');bagPanel.classList.toggle('tutorial-bag',isT&&[4,5].includes(tutorialStep));document.querySelectorAll('[data-dir]').forEach(b=>b.disabled=isT&&![1,2,6].includes(tutorialStep));document.querySelectorAll('[data-bag]').forEach(b=>b.disabled=isT&&![4,5].includes(tutorialStep));}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2400)}
 // Original four-part chip arrangements. Each row is one 4/4 bar in MML:
 // melody / answering voice / triangle bass / noise. Rests leave room for game cues.
+
+</script>
+<script data-version-source="src/audio/audio.js">
+'use strict';
 const CHIP_SCORES = {
   home: chipScore(84, 'soft', [
     ['o4 r8 a8 b4 f#4 e8 r8', 'o4 d2 r2',                 'o3 d2 a4 r4'],
@@ -1478,6 +2777,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopBroadca
 function playCue(name){gameAudio.cue(name)}
 
 // Narrow pulse, mellow triangle and short vowel glides give each resident a recognizable voice.
+
+</script>
+<script data-version-source="src/ui/dialog-shell.js">
+'use strict';
 const chipSpeakers = {
   stairLow:   {wave:'soft',pitch:53,pace:.12,glide:-1.4},
   stairMid:   {wave:'triangle',pitch:66,pace:.10,glide:1.1},
@@ -1634,6 +2937,10 @@ function syncModalCountdown(now=performance.now()){
 function openDialog(html,type='general',speaker=null,questId=null){flushConversationReceipt();gameAudio.tuneReceiver(null);clearResultCardUrl();stopBroadcast();gameAudio.stopTalk();modalType=type;$('dialog').classList.remove('death');$('overlay').classList.toggle('phone-alert-open',type==='prepNotice');$('overlay').classList.toggle('phone-alert-vibrates',type==='prepNotice'&&gameAudio.prefs.vibration);$('dialog').classList.toggle('alarm',type==='event'&&currentEvent===0);keys={};path=[];$('dialog').innerHTML=html;if(S&&(S.phase==='prep'||S.phase==='evacuate')){const timer=document.createElement('div');timer.id='modalCountdown';timer.className='modal-countdown';timer.setAttribute('role','timer');timer.setAttribute('aria-live','off');$('dialog').prepend(timer);}mountDialogNote();$('overlay').hidden=false;syncModalCountdown();placeMapNotices();$('dialog').focus();if(speaker)playQuotedDialogue(speaker,questId,$('dialog').querySelector(':scope > p')?.textContent||'')}
 function closeDialog(){flushConversationReceipt();gameAudio.tuneReceiver(null);clearResultCardUrl();if(!$('overlay').hidden)stopBroadcast();gameAudio.stopTalk();modalType='';$('overlay').hidden=true;placeMapNotices();$('dialog').innerHTML='';$('overlay').classList.remove('phone-alert-open','phone-alert-vibrates')}
 function help(){openDialog(`<div class="eyebrow">操作指南</div><h2 id="dialogTitle">如何遊玩</h2><p>① 使用 WASD、方向鍵、下方方向控制或點擊地圖移動。</p><p>② 靠近地上的可視化物品，按 E 或點擊物品即可拾取；黃色驚嘆號用於劇情 NPC。</p><p>③ 物資占用不同背包格數；整備時可點選背包物品丟棄。</p><p>④ 警報後，依官方指引避難，前往地圖標記的 NPC 觸發故事。</p><p>⑤ 物品會解鎖特定行動，缺少道具仍可求助。</p><div class="notice">倒數期間開啟說明或背包不會暫停時間。</div><div class="foot"><button data-action="close">返回遊戲</button></div>`,'help')}
+
+</script>
+<script data-version-source="src/core/legacy-flow.js">
+'use strict';
 function startPrep(){if(S.phase!=='tutorial'||tutorialStep!==7)return;closeDialog();S.bag=[];S.stats={health:100,energy:100,comm:35,trust:0};S.log=[];S.flags={};S.decisions=[];setMap('home');S.phase='prep';S.seconds=60;S.deadline=performance.now()+60000;renderUI();log('21:21｜虛構緊急整備通知，開始60秒挑戰。');toast('緊急整備通知｜做好準備，留意後續官方消息');playCue('notify')}
 function finishPrep(){if(S.phase!=='prep')return;S.packed=[...S.bag];S.phase='story';currentEvent=0;log('整備結束｜防空警報響起。');renderUI();playCue('airRaidSiren');showEvent()}
 function search(o){pickup(o)}
@@ -1655,6 +2962,10 @@ function interact(){if(!$('overlay').hidden)return;let o=nearest();if(!o){toast(
 function base_move(dx,dy){if(!$('overlay').hidden||S.phase==='end'||S.phase==='tutorial'&&![1,2,6].includes(tutorialStep))return false;let nx=S.px+dx,ny=S.py+dy;if(pass(nx,ny)){let now=performance.now(),p=positionAt(now);S.dir=dx<0?'left':dx>0?'right':dy<0?'up':'down';anim={fromX:reduced?nx:p.x,fromY:reduced?ny:p.y,x:nx,y:ny,start:now,end:now+(reduced?0:100)};S.px=nx;S.py=ny;tutorialMoved=true;tutorMove();return true}return false}
 function bfs(gx,gy){let q=[{x:S.px,y:S.py}],seen=new Set([`${S.px},${S.py}`]),parent={};let found=false;while(q.length){let p=q.shift();if(p.x===gx&&p.y===gy){found=true;break}for(const [dx,dy] of [[0,1],[0,-1],[1,0],[-1,0]]){let x=p.x+dx,y=p.y+dy,k=`${x},${y}`;if(pass(x,y)&&!seen.has(k)){seen.add(k);parent[k]=p;q.push({x,y})}}}if(!found)return null;let p={x:gx,y:gy},out=[];while(p.x!==S.px||p.y!==S.py){out.unshift(p);p=parent[`${p.x},${p.y}`]}return out}
 function goObject(o){if(near(o)){if(S.phase==='story')showEvent();else search(o);return}let opts=[[o.x,o.y],[o.x+1,o.y],[o.x-1,o.y],[o.x,o.y+1],[o.x,o.y-1]].map(([x,y])=>pass(x,y)?bfs(x,y):null).filter(p=>p!==null).sort((a,b)=>a.length-b.length);if(opts.length){path=opts[0];target=o.id}else toast('無法前往，請改走其他通道。')}
+
+</script>
+<script data-version-source="src/data/quest-catalog.js">
+'use strict';
 // v0.4 survival sandbox. Keep v0.3 renderer and assets; replace forced linear script with a branching world.
 const LOC={home:'自家公寓・三房兩廳',hall:'五樓・電梯大廳',stairs:'公寓樓梯間',basement:'B1・地下避難空間',relief:'國小體育館・救濟站',final:'校園中庭・下一站'};
 const PERSON={manager:['周管理員','#c3aa76'],uncle:['陳伯','#9a9d89'],aunt:['林阿姨','#bf8b91'],kid:['小晴','#e8b870'],gamer:['阿哲','#78a7c2'],volunteer:['許志工','#d3a95b'],nurse:['小周護理師','#c5d9d1'],reg:['登記志工','#d7af62'],supply:['補給站阿姨','#93b598'],notice:['廣播與公告','#87aab4'],rest:['休息區','#a8a0bc'],family:['家人','#c7ad83']};
@@ -1738,21 +3049,38 @@ const byID=id=>QUESTS.find(e=>e.id===id);
 function hasSharedConversation(npc){return Array.isArray(S?.done)&&S.done.some(id=>byID(id)?.npc===npc);}
 function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function sampleIDs(loc,n,always=[]){let ids=QUESTS.filter(e=>e.loc===loc&&e.optional&&!always.includes(e.id)).map(e=>e.id);return [...always,...shuffle(ids).slice(0,Math.max(0,n-always.length))]}
+
+</script>
+<script data-version-source="src/core/session.js">
+'use strict';
 const oldSetMap=base_setMap, oldRender=base_renderUI, oldDrawBase=base_drawBase, oldMove=base_move, oldAdvance=base_advance, oldBag=base_showBag;
 let activeQuest=null;
 function initialRunState(){return {intake:{water:0,meal:0},phase:'tutorial',bag:[],packed:[],stats:{health:100,energy:100,comm:35,trust:0},flags:{},log:[],decisions:[],seconds:60,deadline:0,px:5,py:4,dir:'down',clock:0,relations:{},used:{},gains:[],done:[],pool:[],route:[],late:false,readySec:0,steps:0,storySteps:0,lastStep:0,exhausted:false,nextRestAt:0,walkingUntil:0,lastStaminaTick:0,staminaDrainCarry:0,spent:{},brief:{},scenario:'',lastResult:'',outcome:null}}
-function resetState(){pendingConversationReceipt=null;clearTimeout(conversationReceiptTimer);$('conversationReceipt').hidden=true;stopBroadcast();resetBadgeToast();S=initialRunState();currentEvent=0;activeQuest=null;target=null;path=[];keys={};tutorialMoved=false;tutorialSearched=false;tutorialStep=0;lastPhaseMarker='';dismissPassageCard();setMap('home');renderUI()}
+function resetState(){pendingConversationReceipt=null;clearTimeout(conversationReceiptTimer);$('conversationReceipt').hidden=true;stopBroadcast();resetBadgeToast();S=sessionStore.create();currentEvent=0;activeQuest=null;target=null;path=[];keys={};tutorialMoved=false;tutorialSearched=false;tutorialStep=0;lastPhaseMarker='';dismissPassageCard();setMap('home');renderUI()}
+
+</script>
+<script data-version-source="src/scenes/manager.js">
+'use strict';
 function addNPCs(arr){for(const n of arr)if(!objects.some(o=>o.id===n.id))objects.push(n)}
-function setMap(m){gameAudio.tuneReceiver(null);gameAudio.stopTalk();$('stairWords').textContent='';if(['home','basement','relief'].includes(m)){oldSetMap(m);if(m==='home'&&S.phase==='prep'){addNPCs([portal('exit',currentHome.door.x,currentHome.door.y,'住宅大門','door')]);}if(m==='basement'){objects= [person('volunteer',12,5),person('aunt',5,11),person('notice',21,8),person('uncle',3,7),person('kid',11,11),person('gamer',19,12),portal('toRelief',23,16,'東南集合點','transfer')];mountStation('tuningBench',10,8);mountStation('intercom',19,4);furniture=[...furniture,{x:3,y:5,w:2,h:1,t:'bench',col:'#789384'},{x:21,y:10,w:3,h:1,t:'bench',col:'#789384'},{x:11,y:14,w:3,h:1,t:'table',col:'#a08c6a'}];S.px=2;S.py=6;}if(m==='relief'){objects=[person('reg',5,5),person('supply',21,5),person('aunt',8,10),person('nurse',21,12),person('rest',5,15),person('notice',13,5),person('kid',8,15),person('gamer',15,8),person('volunteer',17,15),person('uncle',3,11),portal('toFinal',23,5,'東側連廊','transfer')];furniture=[...furniture,{x:15,y:2,w:3,h:2,t:'books',col:'#b29a78'},{x:8,y:7,w:2,h:2,t:'bed',col:'#a6b6a5'},{x:15,y:10,w:3,h:2,t:'table',col:'#94b0a0'},{x:19,y:15,w:4,h:2,t:'bench',col:'#849c8a'}];S.px=3;S.py=16;addReachablePerson('manager',[[11,7],[12,7],[12,11],[10,13],[18,13]]);for(const [id,lamp] of Object.entries(gymLanterns))mountStation(id,lamp.x,lamp.y);mountStation('portionScale',17,5);}resetMotion();bgCache=null;lightCache=null;return}
- mode=m;hoverId=null;map=Array.from({length:H},(_,y)=>Array.from({length:W},(_,x)=>x===0||y===0||x===W-1||y===H-1?'wall':'floor'));furniture=[];objects=[];if(m==='hall'){for(let y=1;y<9;y++){map[y][9]='wall';map[y][17]='wall'}for(let x=1;x<25;x++)if(![5,13,21].includes(x))map[9][x]='wall';furniture=[{x:2,y:1,w:5,h:2,t:'bench',col:'#8a9684'},{x:11,y:2,w:5,h:2,t:'table',col:'#8c8575'},{x:22,y:1,w:2,h:2,t:'cabinet',col:'#899b97'},{x:2,y:13,w:4,h:2,t:'bench',col:'#9e947f'},{x:20,y:13,w:4,h:2,t:'bench',col:'#9e947f'}];objects=[person('manager',13,6),portal('elevator',5,7,'電梯','lift'),portal('stairsDoor',21,7,'樓梯入口','stairs')];S.px=13;S.py=16;for(let y=4;y<=6;y++){for(const x of [4,5,20,21,22])map[y][x]='wall'}}
+class SceneManager {
+ constructor(readState){this.readState=readState;}
+ get state(){return this.readState();}
+ setMap(m){gameAudio.tuneReceiver(null);gameAudio.stopTalk();$('stairWords').textContent='';if(['home','basement','relief'].includes(m)){oldSetMap(m);if(m==='home'&&this.state.phase==='prep'){addNPCs([portal('exit',currentHome.door.x,currentHome.door.y,'住宅大門','door')]);}if(m==='basement'){objects= [person('volunteer',12,5),person('aunt',5,11),person('notice',21,8),person('uncle',3,7),person('kid',11,11),person('gamer',19,12),portal('toRelief',23,16,'東南集合點','transfer')];mountStation('tuningBench',10,8);mountStation('intercom',19,4);furniture=[...furniture,{x:3,y:5,w:2,h:1,t:'bench',col:'#789384'},{x:21,y:10,w:3,h:1,t:'bench',col:'#789384'},{x:11,y:14,w:3,h:1,t:'table',col:'#a08c6a'}];this.state.px=2;this.state.py=6;}if(m==='relief'){objects=[person('reg',5,5),person('supply',21,5),person('aunt',8,10),person('nurse',21,12),person('rest',5,15),person('notice',13,5),person('kid',8,15),person('gamer',15,8),person('volunteer',17,15),person('uncle',3,11),portal('toFinal',23,5,'東側連廊','transfer')];furniture=[...furniture,{x:15,y:2,w:3,h:2,t:'books',col:'#b29a78'},{x:8,y:7,w:2,h:2,t:'bed',col:'#a6b6a5'},{x:15,y:10,w:3,h:2,t:'table',col:'#94b0a0'},{x:19,y:15,w:4,h:2,t:'bench',col:'#849c8a'}];this.state.px=3;this.state.py=16;addReachablePerson('manager',[[11,7],[12,7],[12,11],[10,13],[18,13]]);for(const [id,lamp] of Object.entries(gymLanterns))mountStation(id,lamp.x,lamp.y);mountStation('portionScale',17,5);}resetMotion();bgCache=null;lightCache=null;return}
+ mode=m;hoverId=null;map=Array.from({length:H},(_,y)=>Array.from({length:W},(_,x)=>x===0||y===0||x===W-1||y===H-1?'wall':'floor'));furniture=[];objects=[];if(m==='hall'){for(let y=1;y<9;y++){map[y][9]='wall';map[y][17]='wall'}for(let x=1;x<25;x++)if(![5,13,21].includes(x))map[9][x]='wall';furniture=[{x:2,y:1,w:5,h:2,t:'bench',col:'#8a9684'},{x:11,y:2,w:5,h:2,t:'table',col:'#8c8575'},{x:22,y:1,w:2,h:2,t:'cabinet',col:'#899b97'},{x:2,y:13,w:4,h:2,t:'bench',col:'#9e947f'},{x:20,y:13,w:4,h:2,t:'bench',col:'#9e947f'}];objects=[person('manager',13,6),portal('elevator',5,7,'電梯','lift'),portal('stairsDoor',21,7,'樓梯入口','stairs')];this.state.px=13;this.state.py=16;for(let y=4;y<=6;y++){for(const x of [4,5,20,21,22])map[y][x]='wall'}}
  else if(m==='stairs'){
   landingState();
   // Two real flights joined by an upper landing, central stairwell is impassable.
   map=Array.from({length:H},(_,y)=>Array.from({length:W},(_,x)=>((y>=2&&y<=4&&x>=4&&x<=21)||(y>=5&&y<=14&&((x>=5&&x<=10)||(x>=15&&x<=20)))||(y>=15&&y<=17&&((x>=4&&x<=10)||(x>=15&&x<=21))))?'floor':'wall'));
-  furniture=[];objects=[person('uncle',8,12),portal('downstairs',18,16,'B1 避難入口','down')];S.px=7;S.py=16;
+  furniture=[];objects=[person('uncle',8,12),portal('downstairs',18,16,'B1 避難入口','down')];this.state.px=7;this.state.py=16;
  }
- else{furniture=[{x:2,y:3,w:6,h:1,t:'bench',col:'#8aa393'},{x:18,y:3,w:6,h:1,t:'bench',col:'#8aa393'},{x:10,y:3,w:6,h:1,t:'table',col:'#b49e79'},{x:2,y:12,w:5,h:2,t:'bench',col:'#8aa393'},{x:19,y:12,w:5,h:2,t:'bench',col:'#8aa393'},{x:11,y:8,w:4,h:2,t:'table',col:'#a88b62'}];objects=[{...person('family',13,5),n:S.flags.family?'家人':'聯絡服務桌'},person('aunt',5,6),person('kid',8,11),person('gamer',18,11),person('uncle',4,15),person('volunteer',21,6),person('manager',9,5),person('nurse',16,15),portal('ending',22,16,'點名桌・結局手帳','ending')];S.px=13;S.py=4;for(let y=1;y<=2;y++)for(let x=1;x<25;x++)map[y][x]='wall';for(const [x,y] of [[1,4],[24,4],[1,13],[24,13],[7,8],[19,8],[7,17],[19,17]])map[y][x]='wall';addReachablePerson('reg',[[4,10],[5,10],[6,10],[8,7]]);addReachablePerson('supply',[[21,10],[22,10],[23,10],[20,7]]);mountStation('packingBench',14,11);mountStation('tapeDesk',6,15);}path=[];target=null;resetMotion();bgCache=null;lightCache=null}
+ else{furniture=[{x:2,y:3,w:6,h:1,t:'bench',col:'#8aa393'},{x:18,y:3,w:6,h:1,t:'bench',col:'#8aa393'},{x:10,y:3,w:6,h:1,t:'table',col:'#b49e79'},{x:2,y:12,w:5,h:2,t:'bench',col:'#8aa393'},{x:19,y:12,w:5,h:2,t:'bench',col:'#8aa393'},{x:11,y:8,w:4,h:2,t:'table',col:'#a88b62'}];objects=[{...person('family',13,5),n:this.state.flags.family?'家人':'聯絡服務桌'},person('aunt',5,6),person('kid',8,11),person('gamer',18,11),person('uncle',4,15),person('volunteer',21,6),person('manager',9,5),person('nurse',16,15),portal('ending',22,16,'點名桌・結局手帳','ending')];this.state.px=13;this.state.py=4;for(let y=1;y<=2;y++)for(let x=1;x<25;x++)map[y][x]='wall';for(const [x,y] of [[1,4],[24,4],[1,13],[24,13],[7,8],[19,8],[7,17],[19,17]])map[y][x]='wall';addReachablePerson('reg',[[4,10],[5,10],[6,10],[8,7]]);addReachablePerson('supply',[[21,10],[22,10],[23,10],[20,7]]);mountStation('packingBench',14,11);mountStation('tapeDesk',6,15);}path=[];target=null;resetMotion();bgCache=null;lightCache=null}
 
+
+ transition(m,clock){incidentLeave();closeDialog();$('toast').classList.remove('visible');clearTimeout(toastTimer);advanceStoryTime(clock);if(this.state.stats.health<=0){end(true);return}this.state.route.push(LOC[m]);setMap(m);placeCommunitySupply(m);renderUI();sceneTransition(LOC[m],`H + ${String(this.state.clock).padStart(2,'0')}`);playCue('arrival');log(`抵達｜${LOC[m]}`);if(m==='relief'){log('體育館只開著入口的備用燈。三座提燈分別掛在登記桌、休息區和東側連廊。');toast('入口有燈。登記桌、床位和連廊還暗著。');}if(m==='basement'){incidentState().next=performance.now()+3200;if(this.state.landingDelay?.signal){const line=this.state.landingDelay.signal==='whistle'?'陳伯把哨聲聽得很清楚。「剛才我數了兩次，這下三個人都到了。」':this.state.landingDelay.signal==='flash'?'許志工指著樓層牌。「剛才那束光一照，我就知道你們在哪了。」':'值班員在三個名字旁畫了勾。「剛才回喊的，就是你吧？」';log(line);toast(line);}else{log('H + '+String(this.state.clock).padStart(2,'0')+'｜B1 頂燈仍未恢復。許志工已點亮營燈，在長椅旁引導居民就座。');toast('長椅旁亮著幾盞營燈。許志工招呼居民坐下。')}}}
+}
+const sceneManager=new SceneManager(()=>S);
+function setMap(m){return sceneManager.setMap(m);}
+function moveScene(m,clock){return sceneManager.transition(m,clock);}
 function paintOpenStairs(){
  r(20*T-6,6*T-8,3*T+12,2*T+14,'#263b40');
  r(20*T-2,6*T-3,3*T+4,2*T+5,'#567574');
@@ -1788,11 +3116,19 @@ function drawBase(){oldDrawBase();if(mode==='hall'){rug(10*T+3,11*T+3,6*T-6,3*T-
 
  sceneEntryMark(13,4,'↓');rug(21*T+3,16*T+2,3*T-6,T-4,'#8aa78b');for(const [x,y] of [[2,4],[22,4],[2,16]]){let a=x*T+6,b=y*T+8;for(let i=0;i<3;i++){r(a+i*8,b+4,7,5,'#6d825b');r(a+i*8+2,b,3,6,i%2?'#e1b37f':'#d1c98d')}}r(0,18*T,W*T,T,'#576e62');label('雨 過 之 後 · 仍 然 在 路 上',13*T,18*T+21,'#f5e8c8',13);}
 }
+
+</script>
+<script data-version-source="src/systems/quest-routing.js">
+'use strict';
 function questAvailable(e){if(e.id==='rumor'&&S.clock>=10)return false;return S.phase==='story'&&e.loc===mode&&S.pool.includes(e.id)&&!S.done.includes(e.id)&&(!e.after||e.after.some(id=>S.done.includes(id)))&&(!e.requiresFlag||S.flags[e.requiresFlag])&&(!e.link||e.link.some(id=>S.flags['heard_'+id])||e.linkAfter?.some(id=>S.done.includes(id)))}
 function questsFor(id){return QUESTS.filter(e=>e.npc===id&&questAvailable(e))}
 function getActive(){if(S.phase!=='story')return null;return objects.find(o=>questsFor(o.id).length)||objects.find(o=>o.kind)||null}
 function nearest(){if(S.phase==='story')return objects.filter(o=>o.npc&&near(o)&&incidentVisible(o)).sort((a,b)=>(Number(b.kind==='incident')-Number(a.kind==='incident'))||Math.abs(a.x-S.px)+Math.abs(a.y-S.py)-Math.abs(b.x-S.px)-Math.abs(b.y-S.py))[0]||null;if(S.phase==='evacuate')return atDoor()?objects.find(o=>o.id==='exit'):null;if(S.phase==='prep'&&atDoor())return objects.find(o=>o.id==='exit');if(S.phase==='tutorial'&&tutorialStep!==3)return null;return objects.filter(o=>o.items?.length&&near(o)&&(S.phase!=='tutorial'||o.id===TRAIN_ITEM)).sort((a,b)=>Math.abs(a.x-S.px)+Math.abs(a.y-S.py)-Math.abs(b.x-S.px)-Math.abs(b.y-S.py))[0]||null}
 function atDoor(){return mode==='home'&&S.py===currentHome.door.y&&S.px===currentHome.door.x}
+
+</script>
+<script data-version-source="src/systems/movement.js">
+'use strict';
 function stepDelay(){return GameSystems.InventoryModel.stepDelay({phase:S.phase,load:capacity(),energy:S.stats.energy,exhausted:S.exhausted});}
 function doorDistance(){if(mode!=='home')return 0;return bfs(currentHome.door.x,currentHome.door.y)?.length??99}
 const REST_DELAY_MS = 1000, REST_INTERVAL_MS = 500, REST_GAIN = 4, WALK_AGAIN_AT = 12;
@@ -1805,75 +3141,95 @@ function clearMovementInput() {
   path = [];
   target = null;
 }
-function move(dx, dy) {
+class MovementController {
+ constructor(readState){this.readState=readState;}
+ get state(){return this.readState();}
+ move(dx, dy) {
   const now = performance.now();
-  if (now - S.lastStep < stepDelay() || Math.abs(dx) + Math.abs(dy) !== 1) return false;
+  if (now - this.state.lastStep < stepDelay() || Math.abs(dx) + Math.abs(dy) !== 1) return false;
   if (!oldMove(dx, dy)) return false;
-  S.lastStep = now;
-  S.steps++;
-  if(['prep','evacuate'].includes(S.phase)&&atDoor()){S.walkingUntil=0;finishPrep();return true;}
-  if(S.phase==='story'&&mode==='hall'&&GameSystems.PassageZones.isStairTile(S.px,S.py)){S.flags.stairs=true;moveScene('stairs',1+Number(!!S.flags.liftTried));return true;}
-  if (S.phase !== 'tutorial') {
-    S.walkingUntil = now + stepDelay();
-    S.nextRestAt = S.walkingUntil + REST_DELAY_MS;
+  this.state.lastStep = now;
+  this.state.steps++;
+  if(['prep','evacuate'].includes(this.state.phase)&&atDoor()){this.state.walkingUntil=0;finishPrep();return true;}
+  if(this.state.phase==='story'&&mode==='hall'&&GameSystems.PassageZones.isStairTile(this.state.px,this.state.py)){this.state.flags.stairs=true;moveScene('stairs',1+Number(!!this.state.flags.liftTried));return true;}
+  if (this.state.phase !== 'tutorial') {
+    this.state.walkingUntil = now + stepDelay();
+    this.state.nextRestAt = this.state.walkingUntil + REST_DELAY_MS;
   }
-  if (S.phase === 'story') {
-    S.storySteps++;
-    if (mode === 'stairs' && S.px >= 15 && S.py >= 11) playStairBlackout();
+  if (this.state.phase === 'story') {
+    this.state.storySteps++;
+    if (mode === 'stairs' && this.state.px >= 15 && this.state.py >= 11) playStairBlackout();
     incidentStep();
   }
   anim.end = anim.start + (reduced ? 0 : Math.min(stepDelay() - 8, 170));
   renderUI();
   return true;
 }
-function updateWalkingRest(now) {
-  const previous = S.lastStaminaTick || now;
-  S.lastStaminaTick = now;
-  if (S.phase === 'tutorial' || S.phase === 'end') return;
+
+ tick(now) {
+  const previous = this.state.lastStaminaTick || now;
+  this.state.lastStaminaTick = now;
+  if (this.state.phase === 'tutorial' || this.state.phase === 'end') return;
   if (document.hidden || !$('overlay').hidden || $('touchDrawer').open) {
-    S.walkingUntil = 0;
-    S.nextRestAt = now + REST_DELAY_MS;
+    this.state.walkingUntil = 0;
+    this.state.nextRestAt = now + REST_DELAY_MS;
     return;
   }
   const elapsedMs = Math.max(0, Math.min(250, now - previous));
-  const walkedMs = Math.max(0, Math.min(now, S.walkingUntil) - (now - elapsedMs));
+  const walkedMs = Math.max(0, Math.min(now, this.state.walkingUntil) - (now - elapsedMs));
   const movementRequested = path.length || target || Object.values(keys).some(Boolean);
   if (walkedMs > 0) {
-    S.nextRestAt = now + REST_DELAY_MS;
-    if (S.stats.energy > 0) {
-      S.staminaDrainCarry += walkedMs / 1000 * walkingEnergyCost();
-      const spent = Math.floor(S.staminaDrainCarry);
+    this.state.nextRestAt = now + REST_DELAY_MS;
+    if (this.state.stats.energy > 0) {
+      this.state.staminaDrainCarry += walkedMs / 1000 * walkingEnergyCost();
+      const spent = Math.floor(this.state.staminaDrainCarry);
       if (spent > 0) {
-        S.staminaDrainCarry -= spent;
+        this.state.staminaDrainCarry -= spent;
         changeStats({energy:-spent});
         renderPlayerStatus();
       }
-    } else S.staminaDrainCarry = 0;
+    } else this.state.staminaDrainCarry = 0;
     return;
   }
-  if (movementRequested || now < S.nextRestAt || S.stats.energy >= 100) return;
-  S.nextRestAt = now + REST_INTERVAL_MS;
-  S.staminaDrainCarry = 0;
+  if (movementRequested || now < this.state.nextRestAt || this.state.stats.energy >= 100) return;
+  this.state.nextRestAt = now + REST_INTERVAL_MS;
+  this.state.staminaDrainCarry = 0;
   changeStats({energy:REST_GAIN});
   renderPlayerStatus();
 }
-function recordItem(k,where,consume=false,slot=S.bag.indexOf(k)){if(slot<0||S.bag[slot]!==k)return;S.used[k]??=[];S.used[k].push(where);if(consume){S.bag.splice(slot,1);S.spent[k]=(S.spent[k]||0)+1}}
-function changeStats(d) {
-  const beforeEnergy = S.stats.energy;
+
+}
+const movementController=new MovementController(()=>S);
+function move(dx,dy){return movementController.move(dx,dy);}
+function updateWalkingRest(now){return movementController.tick(now);}
+function recordItem(k,where,consume=false,slot=S.bag.indexOf(k)){return inventoryController.record(k,where,consume,slot)}
+class VitalsController {
+ constructor(readState){this.readState=readState;}
+ get state(){return this.readState();}
+ change(d) {
+  const beforeEnergy = this.state.stats.energy;
   for (const [key, delta] of Object.entries(d || {})) {
-    if (key in S.stats) S.stats[key] = clamp(S.stats[key] + delta);
+    if (key in this.state.stats) this.state.stats[key] = clamp(this.state.stats[key] + delta);
   }
   if (d?.energy < 0) {
-    S.nextRestAt = Math.max(S.nextRestAt, performance.now() + REST_DELAY_MS);
-    if (S.stats.energy === 0) {
-      S.exhausted = true;
-      S.staminaDrainCarry = 0;
+    this.state.nextRestAt = Math.max(this.state.nextRestAt, performance.now() + REST_DELAY_MS);
+    if (this.state.stats.energy === 0) {
+      this.state.exhausted = true;
+      this.state.staminaDrainCarry = 0;
       if (beforeEnergy > 0) toast('體力耗盡：還能慢慢走，停下休息可恢復體力。');
     }
   }
-  if (S.exhausted && S.stats.energy >= WALK_AGAIN_AT) S.exhausted = false;
+  if (this.state.exhausted && this.state.stats.energy >= WALK_AGAIN_AT) this.state.exhausted = false;
 }
+
+}
+const vitalsController=new VitalsController(()=>S);
+function changeStats(delta){return vitalsController.change(delta);}
 function changeRel(d){for(let [k,v] of Object.entries(d||{}))S.relations[k]=Math.max(-2,Math.min(8,(S.relations[k]||0)+v))}
+
+</script>
+<script data-version-source="src/systems/quest-options.js">
+'use strict';
 function hasChoiceGear(o) {
   if (o.once && S.flags['used_'+o.once]) return false;
   if ((o.requires==='managerCard' || o.requires==='bear') && !S.flags[o.requires]) return false;
@@ -1897,6 +3253,10 @@ function waitGear() {
 
 function condition(o){if(o.fatal&&mode==='basement'&&S.clock>=10)return '已解除警報，這個事件不再適用';if(o.requires&&!S.flags[o.requires])return '尚未觸發前置劇情';if(o.relation&&Object.entries(o.relation).some(([k,v])=>(S.relations[k]||0)<v))return '需要先建立人物關係';if(o.min&&Object.entries(o.min).some(([k,v])=>S.stats[k]<v))return '目前狀態不足';if(o.max&&Object.entries(o.max).some(([k,v])=>S.stats[k]>v))return '目前不需要這項安排';return ''}
 function optionOK(o){return hasChoiceGear(o) && !condition(o)}
+
+</script>
+<script data-version-source="src/ui/hud.js">
+'use strict';
 function advance(n){oldAdvance(n);requestAnimationFrame(updateCoach)}
 function updateCoach(){const active=S.phase==='tutorial'&&$('overlay').hidden;document.body.classList.toggle('coaching',active);document.body.dataset.coach=active?String(tutorialStep):'';}
 const statusStrip=$('playerStatus');
@@ -1993,11 +3353,15 @@ function renderUI(){checkMilestones();oldRender();renderPlayerStatus();renderAct
  if($('tutorialEnergyRate'))$('tutorialEnergyRate').textContent=`目前背包 ${capacity()}／${CAP} 格 · 行走每秒 −${walkingEnergyCost()} 體力（教學練習不扣體力）`;
  if($('relList')){$('relList').innerHTML=p==='story'||p==='end'?Object.keys(PERSON).filter(k=>!['notice','rest','family'].includes(k)&&(S.relations[k]||S.done.some(id=>byID(id)?.npc===k))).map(k=>`<span class="relchip">${PERSON[k][0]} <b>${relationLabel(k)}</b></span>`).join('')||'':''}
  $('wait').hidden=!(p==='story'&&['basement','relief'].includes(mode)&&S.clock<(mode==='basement'?10:70));updateCoach();renderTouchCopy();gameAudio.sync()}
+
+</script>
+<script data-version-source="src/scenes/preparation.js">
+'use strict';
 function startPrep(){
   if(S.phase!=='tutorial'||tutorialStep!==7)return;
   closeDialog();
   const homeIndex=S.homeIndex,alarmSeen=S.seenNotes?.includes('phone_alarm');
-  S=initialRunState();
+  S=sessionStore.create();
   if(alarmSeen)S.seenNotes=['phone_alarm'];
   S.homeIndex=homeIndex;
   S.phase='prep';
@@ -2011,6 +3375,10 @@ function startPrep(){
 }
 function timeUp(){if(S.phase!=='prep')return;S.seconds=0;S.phase='evacuate';S.late=true;S.flags.late=true;S.readySec=0;S.bagAtAlarm=[...S.bag];changeStats({energy:-12});keys={};path=[];target=null;closeDialog();playEvacuationAlert();log('21:22｜防空警報響起，立即撤離。');toast('超時！不能再撿道具，立即撤離。');renderUI()}
 function finishPrep(){if(!['prep','evacuate'].includes(S.phase))return;if(!atDoor()){toast('必須先走到大門前。');return}if(S.phase==='prep'&&performance.now()>=S.deadline)timeUp();S.readySec=S.late?0:Math.max(0,Math.ceil((S.deadline-performance.now())/1000));S.packed=[...S.bag];S.phase='story';S.clock=0;S.route.push('住宅');addPackedQuests();closeDialog();changeStats({energy:S.late?-5:0});setMap('hall');log('H + 00｜家裡和五樓大廳都還亮著。對講機通報地下層公共照明不穩，管理處已停用電梯。');log(S.late?'超時後撤離｜住宅整備挑戰未達成。':`準時撤離｜剩餘 ${S.readySec} 秒，負重 ${capacity()}。`);sceneTransition(S.late?'五樓 · 沿樓梯撤離':'五樓 · 警報響起',S.late?'警報仍在持續':'21:22 · 防空警報');playEvacuationAlert();renderUI();toast('對講機響起：「五樓正常，B1 照明不穩。請走樓梯。」')}
+
+</script>
+<script data-version-source="src/systems/supplies.js">
+'use strict';
 const communitySupplyAreas = {
   basement: {label:'共享箱', items:['battery','water','snack'], spots:[[10,14],[14,14],[12,13],[13,15]]},
   relief: {label:'配發架', items:['food','hygiene','water'], spots:[[19,4],[22,4],[18,5],[20,4]]}
@@ -2054,7 +3422,9 @@ function paintCommunitySupply(o){
   if(sprite.complete&&sprite.naturalWidth)ctx.drawImage(sprite,x+4,y-2,24,24);
 }
 
-function moveScene(m,clock){incidentLeave();closeDialog();$('toast').classList.remove('visible');clearTimeout(toastTimer);advanceStoryTime(clock);if(S.stats.health<=0){end(true);return}S.route.push(LOC[m]);setMap(m);placeCommunitySupply(m);renderUI();sceneTransition(LOC[m],`H + ${String(S.clock).padStart(2,'0')}`);playCue('arrival');log(`抵達｜${LOC[m]}`);if(m==='relief'){log('體育館只開著入口的備用燈。三座提燈分別掛在登記桌、休息區和東側連廊。');toast('入口有燈。登記桌、床位和連廊還暗著。');}if(m==='basement'){incidentState().next=performance.now()+3200;if(S.landingDelay?.signal){const line=S.landingDelay.signal==='whistle'?'陳伯把哨聲聽得很清楚。「剛才我數了兩次，這下三個人都到了。」':S.landingDelay.signal==='flash'?'許志工指著樓層牌。「剛才那束光一照，我就知道你們在哪了。」':'值班員在三個名字旁畫了勾。「剛才回喊的，就是你吧？」';log(line);toast(line);}else{log('H + '+String(S.clock).padStart(2,'0')+'｜B1 頂燈仍未恢復。許志工已點亮營燈，在長椅旁引導居民就座。');toast('長椅旁亮著幾盞營燈。許志工招呼居民坐下。')}}}
+</script>
+<script data-version-source="src/scenes/portals.js">
+'use strict';
 function remainingHomeCopies(k){
   return Math.max(0,S.packed.filter(item=>item===k).length-(S.spent[k]||0)-(S.setAsideHome?.[k]||0));
 }
@@ -2194,6 +3564,10 @@ function interactObject(o,ordinary=false){if(!o)return;if(handleRequestObject(o,
 
 function interact(){if(!$('overlay').hidden)return;let o=nearest();if(!o){toast('靠近道具、居民或出口，再按 E。');return}interactObject(o)}
 function goObject(o){if(!o||!incidentVisible(o))return;if(o.kind==='door'){if(atDoor()){finishPrep();return}path=bfs(currentHome.door.x,currentHome.door.y)||[];target=o.id;return}if(near(o)){interactObject(o);return}let opts=[[o.x,o.y],[o.x+1,o.y],[o.x-1,o.y],[o.x,o.y+1],[o.x,o.y-1]].map(([x,y])=>pass(x,y)?bfs(x,y):null).filter(p=>p!==null).sort((a,b)=>a.length-b.length);if(opts.length){path=opts[0];target=o.id}else toast('無法前往，請走其他通道。')}
+
+</script>
+<script data-version-source="src/data/dialogues.js">
+'use strict';
 // One exchange per option, in the same order as the quest. An exchange may
 // specify another resident who is present and answers the player's line.
 const QUEST_DIALOGUE = {
@@ -2601,13 +3975,21 @@ const QUEST_DIALOGUE = {
   }
 };
 
-function questConversation(quest) {
+
+</script>
+<script data-version-source="src/dialogue/conversations.js">
+'use strict';
+class DialogueManager {
+ constructor(readState){this.readState=readState;}
+ get state(){return this.readState();}
+ opening(quest) {
   const scene = QUEST_DIALOGUE[quest.id];
   const opening = typeof scene.opening === 'function' ? scene.opening() : scene.opening;
   return {speaker: scene.speaker || quest.npc, opening};
 }
 
-function questExchange(quest, index) {
+
+ exchange(quest, index) {
   if(quest.id==='sharedGame'&&index===2&&nextPaperChallenge('pairs')==='expert'){
     return {speaker:'kid',player:'小晴，這次我想試試十對。',reply:'最後那兩張我也差點記錯。謝謝你陪我翻！'};
   }
@@ -2616,6 +3998,11 @@ function questExchange(quest, index) {
   return {speaker: speaker || scene.speaker || quest.npc, player, reply};
 }
 
+
+}
+const dialogueManager=new DialogueManager(()=>S);
+function questConversation(quest){return dialogueManager.opening(quest);}
+function questExchange(quest,index){return dialogueManager.exchange(quest,index);}
 let ongoingTalk=null;
 const talkPlaces={hall:'五樓走廊',stairs:'樓梯間',basement:'地下避難處',relief:'體育館',final:'中庭'};
 const residentPrompts={
@@ -2793,32 +4180,43 @@ function spendPhysicalEffort(cost){
   const detail='體力 −'+spent+(injury?' · 健康 −'+injury:'');
   return {spent,injury,detail};
 }
-function choose(i,paperFinished=false){let e=activeQuest,o=e?.options[i];if(!e||!questAvailable(e)||!o||!optionOK(o)||modalType!=='quest'||ongoingTalk?.quest!==e.id)return;const exchange=ongoingTalk.choices.get(i),before={...S.stats};if(!exchange)return;
+class QuestController {
+ constructor(readState){this.readState=readState;}
+ get state(){return this.readState();}
+ choose(i,paperFinished=false){let e=activeQuest,o=e?.options[i];if(!e||!questAvailable(e)||!o||!optionOK(o)||modalType!=='quest'||ongoingTalk?.quest!==e.id)return;const exchange=ongoingTalk.choices.get(i),before={...this.state.stats};if(!exchange)return;
 if(!paperFinished && e.id==='sharedGame' && (i===0||i===2)){
   startPaperGame(i===0?'route':'pairs',e,i);return;
 }
 if(o.effort&&!physicalWorkReady())return;
 const effort=o.effort?spendPhysicalEffort(o.effort):null;
 const result=effort?.injury?o.strainResult:o.r;
-playCue('decision');if(o.intake)markIntake(...o.intake);changeStats(o.d);changeRel(o.rel);let keysUsed=[...(o.need||[]),...(o.use||[])];if(o.any){let k=o.any.find(has);if(k)keysUsed.push(k)}if(o.useAny){let k=o.useAny.find(has);if(k)keysUsed.push(k)}for(let k of new Set(keysUsed))recordItem(k,e.title,(o.use||[]).includes(k)||(o.useAny||[]).includes(k));if(o.once)S.flags['used_'+o.once]=true;if(o.flag)S.flags[o.flag]=true;if(o.extraFlag)S.flags[o.extraFlag]=true;
-if(e.id==='medical'||e.id==='nurseShift'){S.flags.stairInjury=false;S.flags.effortInjury=false;}
-S.done.push(e.id);recordResidentMemory(e,i);if(o.risky){S.flags.riskCount=(S.flags.riskCount||0)+1;}if(o.fatal){S.flags.deathCause=o.fatal;S.stats.health=0;}
+playCue('decision');if(o.intake)markIntake(...o.intake);changeStats(o.d);changeRel(o.rel);let keysUsed=[...(o.need||[]),...(o.use||[])];if(o.any){let k=o.any.find(has);if(k)keysUsed.push(k)}if(o.useAny){let k=o.useAny.find(has);if(k)keysUsed.push(k)}for(let k of new Set(keysUsed))recordItem(k,e.title,(o.use||[]).includes(k)||(o.useAny||[]).includes(k));if(o.once)this.state.flags['used_'+o.once]=true;if(o.flag)this.state.flags[o.flag]=true;if(o.extraFlag)this.state.flags[o.extraFlag]=true;
+if(e.id==='medical'||e.id==='nurseShift'){this.state.flags.stairInjury=false;this.state.flags.effortInjury=false;}
+this.state.done.push(e.id);recordResidentMemory(e,i);if(o.risky){this.state.flags.riskCount=(this.state.flags.riskCount||0)+1;}if(o.fatal){this.state.flags.deathCause=o.fatal;this.state.stats.health=0;}
 const delta=e.loc==='hall'||e.loc==='stairs'?0:e.loc==='basement'?2:5;
 if(delta){
-  const elapsedCost=(e.loc==='basement'?3:6)+(capacity()>=10?2:0)+(S.scenario==='rain'&&e.loc==='relief'?1:0);
-  changeStats({energy:effort?0:-elapsedCost,comm:-(e.loc==='basement'&&S.scenario==='network'?6:2)});
+  const elapsedCost=(e.loc==='basement'?3:6)+(capacity()>=10?2:0)+(this.state.scenario==='rain'&&e.loc==='relief'?1:0);
+  changeStats({energy:effort?0:-elapsedCost,comm:-(e.loc==='basement'&&this.state.scenario==='network'?6:2)});
 }
-const intakeDamage=advanceStoryTime(Math.min(e.loc==='basement'?10:e.loc==='relief'?70:5,S.clock+delta));
+const intakeDamage=advanceStoryTime(Math.min(e.loc==='basement'?10:e.loc==='relief'?70:5,this.state.clock+delta));
 const effects=effort?{...o.d,energy:-effort.spent,health:-effort.injury}:o.d;
-S.decisions.push({id:e.id,title:e.title,choice:o.t,result,fact:e.fact,source:e.source||sourceMnd,history:e.history,items:[...new Set(keysUsed)],effects,rel:o.rel});
-log(e.title+'｜'+(effort?result+' '+effort.detail:o.t));S.lastResult=result;activeQuest=null;
-if((effort?.injury||intakeDamage)&&S.stats.health<=0){end(true);return}
-const receipt=visibleStats.map(({n,k})=>({n,delta:S.stats[k]-before[k]})).filter(s=>s.delta).map(({n,delta})=>n+' '+(delta>0?'+':'−')+Math.abs(delta)).join(' · ');
+this.state.decisions.push({id:e.id,title:e.title,choice:o.t,result,fact:e.fact,source:e.source||sourceMnd,history:e.history,items:[...new Set(keysUsed)],effects,rel:o.rel});
+log(e.title+'｜'+(effort?result+' '+effort.detail:o.t));this.state.lastResult=result;activeQuest=null;
+if((effort?.injury||intakeDamage)&&this.state.stats.health<=0){end(true);return}
+const receipt=visibleStats.map(({n,k})=>({n,delta:this.state.stats[k]-before[k]})).filter(s=>s.delta).map(({n,delta})=>n+' '+(delta>0?'+':'−')+Math.abs(delta)).join(' · ');
 finishQuestTalk(e,effort?.injury?{...exchange,reply:o.strainReply}:exchange,receipt);renderUI()}
 
+
+}
+const questController=new QuestController(()=>S);
+function choose(i,paperFinished=false){return questController.choose(i,paperFinished);}
 function showBag(i){if(!phoneLayout.matches && S.bag[i])playCue('bag');if(S.phase==='tutorial'){oldBag(i);return}let k=S.bag[i];if(!k)return;let use=['water','food','snack','power','hygiene'].includes(k)&&S.phase==='story'&&(k!=='power'||hasChoiceGear({need:['power','cable'],once:'charge'}));openDialog(`<div class="eyebrow">${S.phase==='prep'?'緊急避難包':'物資手帳'}</div><h2 id="dialogTitle">${ITEMS[k].n}</h2><div class="itemrow"><img class="item-icon" src="${ICONS[k]}" alt=""><div>${ITEMS[k].desc}<p>${ITEMS[k].w} 格 · 目前負重 ${capacity()}／${CAP}</p><p>行走每秒 −${walkingEnergyCost()} 體力</p>${S.phase==='prep'?`<p>丟棄後每秒 −${walkingEnergyCostFor(capacity()-ITEMS[k].w)} 體力</p>`:''}</div></div>${use?noteAtEvent({title:'自主使用物品',fact:'依自身需求合理使用物資。',source:sourceBag}):''}<div class="foot">${S.phase==='prep'?`<button data-drop="${i}">丟棄物品</button>`:''}${needsPrizeRoom()?`<button type="button" data-prize-set-aside="${i}" data-item="${k}">放下這件物品</button>`:''}${use?`<button class="primary" data-use="${i}" data-item="${k}">${rationAction[k]||(k==='power'?'充電':'使用')}</button>`:''}<button data-action="close">返回</button></div>`,'bag')}
 function useItem(i){if(S.phase!=='story')return;let k=S.bag[i];if(!['water','food','snack','power','hygiene'].includes(k))return;if(k==='power'){if(!hasChoiceGear({need:['power','cable'],once:'charge'}))return;S.flags.used_charge=true;recordItem('power','背包充電');recordItem('cable','背包充電');changeStats({comm:32})}else{recordItem(k,'自主使用',true,i);if(k==='water')markIntake('water');else if(k==='food'||k==='snack')markIntake('meal');changeStats(k==='water'?{health:7,energy:8}:k==='hygiene'?{health:7}:{energy:k==='food'?17:11})}S.decisions.push({title:'自主使用物品',choice:ITEMS[k].n,result:'在安全位置使用道具。',items:[k],fact:'依自身需求合理使用物資。'});log('使用 '+ITEMS[k].n);closeDialog();renderUI();toast(`已使用 ${ITEMS[k].n}`)}
 function epilogue(o){let line=characterAftermath(o.id);visitResident(o,line,true);if(!S.gains.includes(o.id)){S.gains.push(o.id);S.decisions.push({title:'最後的道別｜'+o.n,choice:'與居民道別',result:line,items:[]});renderUI()}}
+
+</script>
+<script data-version-source="src/minigames/paper.js">
+'use strict';
 // The paper games pause the world in the ordinary dialogue overlay.
 const paperLayouts = [
   {rows:['S..#K', '.#...', 'T..#.', '.#...', '..#.G'], steps:12},
@@ -3158,6 +4556,10 @@ window.addEventListener('keydown',event=>{
   }
 },true);
 
+
+</script>
+<script data-version-source="src/minigames/stations.js">
+'use strict';
 const stationNames={tuningBench:'收音機調頻台',packingBench:'物資裝箱桌',intercom:'內線電話',portionScale:'配餐秤',tapeDesk:'留言播放機',crankLamp:'休息區提燈',rosterLamp:'登記桌提燈',corridorLamp:'連廊提燈'};
 const boxPieces=[
   {id:'water',name:'飲水箱',icon:'water',w:2,h:2,shade:'#a9cdd1'},
@@ -3667,6 +5069,10 @@ window.addEventListener('keydown',event=>{
   if(modalType==='fieldGame'&&event.key==='Escape'){event.preventDefault();leaveFieldGame()}
 });
 
+
+</script>
+<script data-version-source="src/ui/notebook.js">
+'use strict';
 const meritArt={"stationTune": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAAB2UlEQVR42mNgGOmAkZACFQPj/+QYfOfCWUaKHACzOG32JLJ8Nis1jyiHMOKyHNniUjVOOFsnpo+g5fF1mUQ7hBGf5TCLdWL6GATkpYj2/YeHz7A6BJsjGPH5fGHTdJIsxuYQQo5gwqWZUssZGBgYriwpYljYNB1vombC5ntqWH6kNYLBpnoFg4C8FNwR2BI0Ey0thwF0RyCHAhO1gx0XQHYEclSw4NP08shesixTtUfoE7dxxquWhZBhtw/OJsLCVKxqYeIUOQBeGC3ZjlW8O8aToqgh2gGUWkS2A/a1Ea4LZrrrEq2W7BBI33mZoANM3TjgYqd3/aCuA8qmFWAV78qaQJ80QKlFFDuAGEBssON0QHxdJs7SEBbP1KoZMapjbPUBuSUhMhC3cUaxHNZAgTVScLYHqFUv4LMcb3sgvi4T3rKhdrAjN0qY0CWQXQlzBLpD/OP98bJherC1DYlulKI3INBbNsQ2SnEFPdHNcmo0zfH1FfA6gF1Wk+Hn4+sUJ0R8fQMmQprTZk9iYJfVJMtiYvQRLAkXNk1n+Pn4OophPx9fR/EVLLRgcqQ4mGAIwKKAmKggRS1RDoD5FOZbfAaTopboKEAOZhhbhYHhP6VqKQakdNkJqQUA6mUSJT9c+VcAAAAASUVORK5CYII=", "stationPack": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACdElEQVR42s1Yv2vbQBT+ZGkxeOumwUNpBw/GxSWtJzXgwX9C6VqoDQUPxTWlm6ZmcEOhgVLLtGta+hdkSLA8pTEJMRlMUciQwVu30EwmXfou0vnudPrRpgeG0/H0fd979+7dk4EbHkaeYHfu3b+i+enxoRa2FQekA0j2M6/J1mptXOm8b4jAwkDXgLtSL2ZeE113zJ633HXp+7wQQ0VOoJ+2P7K1Xz++RIDJplIusrX5+aVQjEiEJfOq644Z8dtXL1aAaYSJRWskUBQVqYCuO0alXGTEKrK4USkXhcJpFNJm/HD/IpeTY6UlDvwR7j56xtY7jdLfE0Ck/Qe3Efjv2Hrgj9g8rRgrjjjwR3j559nrb8DrbwAA2oPXEduwmLCgODGxEdh78x6dnRME/oiRhoXwYoj4aHMN9d40py1oVZkQ3ltezNHmWqIcSHQKhq0qE0OeDg7OMDg4+3engI8Kebz99WcqnAJueFh5AT15fOv/jMD8/FJ6D0gFbLnrrH53dk5Y9mcZsuvc4puGWhvsSqYiMty/iIgYtqpKsnpvik6jBMc2V7zn+wHpFkSi0Cixnyoq9d4Uw2/zleqnamYKotZL9QIvhIjJa9Xei9oyQ9bj0TZQb6C6L3iPw+RhZ7QF8I2mqO3Syfo4cq06UGvvgo/G86cP8eHzdwBgcxlxpjrg2CZmXpMBUmISOQAluWObcGwzeyV0bJMB8y14uOHkyQFgslgqvym0S7Fjm5gslpEtkR2zOK9T3wUELNtjUXQy3wVdd4zJYqklTtc2kQAC5IFPjw8N+sXZphZACUQkKuAktto5EPbuer765ZzUNtf/AbLa/ga8GGOfvj/uRgAAAABJRU5ErkJggg==", "paperRoute": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACAElEQVR42sVXv2vCQBT+LnHpEJA4mq0KHQUtHToUXLt3KdipDk4pQgr+ARkCAacMdmqm4t61e7EWF6c66qikZBY7XYiXX3dJqA8OjtxLvu+9++69C3BiI3learTaB/bZajEn/0Kg0WofDEePPLcG41wkiGjUhqPDNt3I+nDUy0WCy/nw+x2k/OL+GUq9FvHxN9uAhMiWEB7gl+USAGCbbiw4S0JkS6S0xebNIzc4AMyezoPtMRw9VqzcBKjYbNPlAqem1GtCJEiW2HiBP+6qwbw79eBvtlziJElHTAScJcDa29l1ojhJXvA0wLDRbCSJU8obeXfqcWcnTRdHIhRNexaJ8HqYRFhr0qmbUWkElE4f3akntDUAUBEFmlnGcfX7mkDp9COp5xWpVEbkRURaYTsarxAvDUuIaPgoRjKwWswJLRTDUQ/+Zgvv8ycy8hpbB2K3gCVBzywdZYPTYiSx1yqWYZoAi4LHijCLRJngqReSuDZavWqWCs59DA1Hh6yppYNnEpA1FYajwxqMg9MBAP2H28CHnSepvVAhkjX1iMTk9T1Yo3NKjgXPyhx3JWRJsCMucllTsV/vUi+nQr2AkkiqCyKR525GlESWT2nt2DZd7Ne7090HKDhLYrWYEzrYqEUIS1ngYZC0D4v4cmsgrF46byD+R0PEt7Dx/HLx+v4BpnJumboe+1UAAAAASUVORK5CYII=", "paperPairs": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAAB4klEQVR42mNgGOmAkZACFQPj/+QYfOfCWUaKHACzeH9dL1k+c2wqJsohjLgsR7ZYxpkPzg7ybCJo+aSSAqIdwojPcpjFQZ5NDPoyckT7/uKTR1gdgs0RjPh8ntczgSSLsTmEkCNYcGnO65nAcPnbY4bLtx4TtChGzRqruL6MHENezwQUR6gYGP9HdgQjNt/DfL7k1lGGrNJqvJZP627F6QBsIYEeCky4LEcGhT4KcEwOgIUELFchZ20W9GAnJs6ndbei8JfcOkowatCjAxYVLOQmsNsHZ+OVV7VPJcocohzQv+UBzYpiJmoYsq9tElY21UKAGMtJtZiqITDgUTCgDnCqysPLpzgNoOd5XI7Y1zaJZMsJOgBXEYut4CHHcowomFRSAK9KqQ3Qa0YUB9y5cJYR1nCghSPQKyOi2gP46gVcZT+2KMRlOaxGZMHXrMLlCELVL6Fgx6iOkSWQXQmLDvQoSY4IwsuG6cHWNiS6UYreIobV58QAdF9jC3qim+XUaJrj6yvgdYAulyzD5W+PKc4F+PoGBIvi/XW9DLpcsmRZTIw+gkUxrHWMbNjlb49RfAULLZgcKQ4mGAKwKCAmKkhRS5QDYD6F+RafwaSoJToKkIMZzjZg+E+pWooBKV12QmoByRQh3ivACygAAAAASUVORK5CYII=", "packed": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACNklEQVR42sVYPUhCURQ+TxSaHFwaW3IUomgpIsqgodHFpTGQCImChng4iDgERTiY4ehQi1M0BL0iwpYwDKHFFkcXB6fAoaZzve927p8/eEC4777zvvOdc+6793sCTNmccYLNLyz94vi7UTfCDuqATADRv1VIsrloGn5NnncoMB5oAHgrzaJVSELKrbLrUi4hfV4k4qiCI2jprjhw+vR8wOizOhdhc7V2lyRDkQjKskq5VRa4cuD+A0bjA1NzLAmiKlICKbcKq3MRFpgHzjY7vjmPu87EZkkyFHFtBXT2cb7MxovH70O/OYFp7wNWFeDLT2WdbXbINoyFQLbZgdfTLaXPWv7RmsTUWxAwzf56O6b1Qx/xTRmJgA3YxBfhV92MzEnxEH4AYObqZnwENk/TZo4Pe5OrAABAdJ0O0HopT7YFT/kCG98frfju7Vy8+e7zVmt3peeAdBGWcgnl/j2MyY7zgCgaVOe+rVHZi3pA2oJSLuETGWLJVXa2f+nbDVVJOTKJhSqHOoJNLB4Osexlaki7EeFasNnbM7FZMri1KuaFJiW7TPrOBzcWpZQyRp2ILdnd24BK+RkAgI1lgXUEAro+tgpJBogtweAAoAweD4cgHg6NvhHFwyEGLEpwXnCKwQEAvF5f+U0RtFnVXq8P0fQtiN8NYsl1WQ99FiCwbGVT1RlZD6TcKni9vhE5U18rAggoAn836g7+dL5DE8AFhEFUwDa+xmuAz46NiS9nW9+x/g8wqu8fhCwuk1NI4LEAAAAASUVORK5CYII=", "pantry": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACDUlEQVR42uVXv0tCURQ+7+piGO0S0lDEmwoycjLFfyEhaUvySfCGQGh1FQoHJ21usn9BfDm5GDo55BThX2A0iU2nrq/749xrWweEh+/c833nO5d3vwvw38PRJeweHi1tCk9HQ4eSF9UBj9t5q84OyrCkEHFk4Dzwxv7593OpWNGCN2tZjkhXqYijAkfgUrECbjJG7n7y9ikkIiLhqDr3awG4yRhU6w0AALi7vQGv4EKrMyET0ZFgssUIjsA24SZj4NcC5aZmou55cD6q9Qa0OhPwCq4VCdGGZlRwWxVEJHgVmEx2WeB+WHccSIKZFEEVTMegCmazyFYFoy9hazCH1+cH6cLNVBmqKT3A3ukVeOm4uQKqRX8ZUR17AICen7UqnmsG2kaUBLx0HFqDOeSaAfT8LGyfXZCA358eIdcM1ldAVNgkKGNk1CLUjkxzmelMde8xh7qJWfgcx6M0rIJOCf5/EXj4ZFwhMB0NHTQOMhJ84a2dj1+/l/tjEjjiaP0A5Vww9QQ8OPoCprJVMiVswGWGlYVf8CyRRJjI9eWJ8hnXiLwh2ZSGDUTY2VBNqUx67b2ANw321ryrvSsoCWQSEejPFmtvRNXdQPshGrfzkElErIAp67RngV8LoD9brBTrzxYrXaFa+M6EsFYBHAFlFCa5JALYKXarKmySSx4BL/PPs/i2bJK7dphc2XW5X+O0LWOLqCcqAAAAAElFTkSuQmCC", "early": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACJklEQVR42tVYv2vCUBC+NFmFEkczqrMgxbFbl7i6xqkOToLUwT9AqCI4Oeik0Klrs2Tr6FDoIpTaUUdFcBY7XThf7j3zq0hvio/Lfd+7u3fviwBXNi3NYPlS+YTPP58fWmwCNFCYgOjfGbf8tX5zFOp9jQtGA8kCUuuMWzDszf3f7a4jfV8koqnAMejXy7O/Nl0uzwKjTyaX9dcOmy1LhiNhyHY17M194LtOPxAYjQJza0iQy4qUwLA3h0wu6wOrwC5ZJpdliaPdXPsYGmEd94sVu35bKSQi8D8ysF+swH16CKzbAy8xgcQZkJUmNQIygGK1lkoJQmVATH+xWoPvt1e2LH9eAgRHW71PE5UhMgEKTsnsF6tYRIy4zCk4lsIeeAESl+aEEbfDaSZkvWIPPDhsttJ7QFqCdtdRzu8odlzvlNe5IYqGfnMU0ANxj5zLDCtRD0ibsN11QLfMRLu3Bx50xi2lmDE46UWzcFspQOH+MZVycLJM2YTtrgPD3vyskxt1OxKoavdKVUyFJie7ZEa7noKHFqWcMsZyoFJq1G2YzFw/I5OZKwW+REA5CXXLPGsiPJ4IDgBKcN0yLzZyqEmoW6YfWJTgVHCK4DgHVN8UoUexbplwXO+g3xyBOCfElEc5vpHuAgws62wuO7G/DfOl8ommke4KxytHjvNNVAIEEwPToHhiZL6x9QCyRzBu53F8Q2eA7hKf8xD8co7qm+r/AEl9fwExbjY1jIw5eAAAAABJRU5ErkJggg==", "neighbor": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACPElEQVR42sVXMUvDQBR+kRZ06eDgoKCLGQVBnDqIFNzEQkGyFFyKoUhxcsoYHJwkiFS7CF26BFwdqjh0s1JxTBf9AQV1cOhQh3rp5XKXe3ep+KBwuVzu+9677957BfhnM3Q+Wl3fGLFz/V5Xa6+MDnjgWbF5swYjHRIZVa8DzwLb8WPvA8/SIoFaPPp4DkNu71YhvzIfW9N5G0DdLYFZaykdiYECfmmPwR2fC86SGB9JC0ViJumluVVBgwMA5Ffmw+MJPIsrVjQBIjbb8SPg5Qt3qiQMmdhor2nw5pGTSKTzNgAACHUhOg5DdMWSwEUkigfLcHvzriROQxecJVE8WA7nRCR44jTSgBP7erqOzWFJREQ4LXA2Iqw4aa0JMyEBvz/1hOCbO7OJ5HiaQKdicrZLiwuJ4K25vHBz67sjJYGuBYd3r5HnK1gbD/bE38i816qGIjurnkeeTy6PUd9FRFh3S2EC0bHgsQHBY0NaJ2IE+r2uQRJFWhKYIsWNwDRImFuVcQFDgJM8kGHbKrMGo8CzoO6WwHZ82BfcAtZ4Zy4DF/YDJDOy4dLSBbOPsBZgGs+0xquIGawXmIYEG3Z0R1TIZcMQ0sIsV7YnKZsZi9Su1ZLRRGgSzcbDJGX/julbQ4MXctnpZEJCQtSW8zwv5LLQ/hwmNqdKqZgmwc0DCp5r1wJCQrYGa1IN2I4P7c/hn/05lRIg4CyJfq9rkB/rtQrhGRk4DZK0scpatAZo9YZjQYZUWZvaVNK0bO0PHJtxYFRKZycAAAAASUVORK5CYII=", "visitor": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACFklEQVR42sVXIWjDQBT9Fwqx1YVQk4nARKF2MDlZWzGoSqAMImYHFYGqwURgBBIVmJitnBzUdlQMClvNKExvakxl6sLlcpf7d2m7D4U0+c17//93//8C/LMRkx+5g2HB39uuV+QoBNzBsAiyuHY/9UMjEh3dqIMshjxKas+DLIbUDwtdEijn4vulTPnp5R10+72az9fHJ0xmU0j9UKskBAN8+/YDAAB5lAjBeRI6JbGaHp6c+2hwAIBuv1eWJ8hioVjRGaBioy9UgZtmgsjE9v6caan57OaxRgIASl3ISHQwR8zEaMbyKClPiEicRASeRwm8PlwDAMBV9iQFufcvpBnAloSIwLv9Hizn41YlwJKolECkdFEG2Mh1SpJHSUnCHQyL7XpFlJ3QBOwgrZg32h+ojSYjod8iX5g3omNYByMqVpD0Po2Y9n7RcMJYJQOT2bRsICZKx54CVB9gT8NyPq6By2ou0gB/BNklxmK/0Id8JvYVOQ8unQWyTJhkgN2YROubJdrtZJkwNRm4chyzKxh2HPOZaQJH9YHUD7Uywe6LKnAlAdvx6CitkGCj5K9FgmvdCW3Hq5Bg2yu9ZjPEgtuOt59ZQEnI1nJR5Lbjwe9u07iSaQ0jloRK7arIjachJaHywZqFUfXvbnOwaagkQMF5Etv1itAPH7UOYUsFzoI0vVjHF60BVr302gUo2vq2NsxfLqzvH2J3YaytVxCvAAAAAElFTkSuQmCC", "tool": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACHUlEQVR42sVYPWvCQBh+Iu6ZsmZRx4DgD3B0dZKuDhkKkkncnNzESYQOGdydpNAhY6B0C1gyRhdXJ3+Bnd7jvN5XPkoPhOS8ez7euyRPAvxzc5oE6/YHDzo+nzKnsgAeyAaQxu+3CeubRiOr+Y4MjAdSAfJtv02wWM7Z+Xq1Uc4XhTg6cgL9eo9Y3+e3/wRMY3y/w/qu14tUjExEW+VqsZwz4pfZxy9gajyxrI8EyqqiFLBYzuH7HUasIwOALD/+6hsEYzZHJtxYAduW5UcUaczOe8OQkdu0dh1iALXIAaBVxz1PbhL6JwL4JnNvIm9UQJHGT4Q25JUFqMBJhGx/NCbABE79RRqjNwybFWDrjP/fdFW0y5ZcJOddiq5tLsl2HddiicuSGwXYkuvIrteL8jmg3APr1Ybdv4s0xmR3wGR3qOVU9ThviaFB99znyQfB2Egucy/mAeUSrFcbTKMResOQLQFPXqbpTLVk0Us2oSy5jXvjfWC/TeC5AcsFVchNS2oVNGWxqyy5dSiVJWPKiZSUZuErdvEbALBjk2uVAO0SeG6A/TZhgHR5EjkALbnnBvDcoP6t2HMDBixGcD5wiuQAcLvn2ncK60jmuQFu9xzTaATxvUEsucl15UxIwKqdLatO5XfDbn/w4MvIu7rdc6U42VjdEhjzAJGJpOdT5tDPNLZyICH1RKIDLjPWeg/w7thxH4+6Yxv9DlB37A+ZzltFlYO9EwAAAABJRU5ErkJggg==", "incident": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACHklEQVR42t1YMUvDQBR+KZ3yCxyauqjgEFpwcHCQ4j9wcnARKYhCKbQ4OATs4CAphA4uIjo4OHUTp1IcOjiUtkQo1C62AZ0dutbpHdfr3eVyUYo+KFxeX773vXfv8l4CsGAxfhJsJbsxxfWw2za0CdBAKoBo33SqRJerlJTuN3hgNJAIkJamU4WC65HrWrkovJ8lYsicI2j9ySG6oPE1A4w2mVSa6HrBiEuGRyIpiqrgesTxef5uDhiFdszTIUFeVoQECq4HmVSaOKaB7wetGZ0/GJP1/toWlwyPeGgGZPL2fD2nW93Oa52cpO6Rox3yCKlKYtEPImkG2P0WpRuvefa8uoi0BS8XB9rRbZ7d/vEtAADotLpc/c7pMVk3Lq/+aRGGRc7qdDKx8Az8OoFeMBL2AeEW1MrFmfZKC6Y5ahGK2nmCHRpkfV9H2OjZeSApuxHJ9N8/5/7vnzhSx+vLS0rDTJI3euUqJTKYHD129EJ//QCVsU56DHHU4g0dqoUXtqVKgyZv7IrqXHko5U3GuB2YjcO9Xbh5qAMAkHVY1CIC0ueAbVrQdKoEsFYuQi8YEecAIHVumxbYphX/UWybFgFmR3D6qLHOAQD8yVj6TqHcC2zTAn8yhlylBOx7A5vysKi1mxECiyqbl53YvaDgeuBPxkrkVG0jEUBAFnjYbRv4C7PVJoAFhE5kwFFslWuAjo6sszCNa/uj3wHi2n4DLbIc9qDy0r0AAAAASUVORK5CYII=", "faces": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAABwElEQVR42mNgGOmAkZACFQPj/+QYfOfCWUaKHACzeP6knWT5LDHPnSiHMOKyHNliG/1HcLaV3ySClnc19xDtEEZ8lsMstvKbxCAnp0y07x89uovVIdgcwYjP52W1JSRZjM0hhBzBhEszPstXTPGGY3xATk6Zoay2BG+iZsLme0p9jssR2BI0EyHLZyc8hWNCwDlTAY7xOQI5FFiIDXZkEJGzleyQgKUJFQPj/3cunGVkIdUgbPFOjoOwhgA2kLpAmmjD9k5/QF0HEBPvyPFPjoOYBroyGnoOQE9wlCTAQRECLIRyAHJChOUIbL7eO/0BSkIkNkcMrhDoau7BKA2pVQ6g14wY1TG2+iBb/yvFPpx6kRvFclgDBdZIwdkeoFaNiM9yvGmgq7kH3rKhVoMEW4OVCV0C2ZUwR6A7JCc1Ey8bpgdb25DoRil6AwK9ZUNsoxRX0BPdLKdG0xxfXwGvA0T5dRlef7xMcULE1zcgWBDNn7STQZRflyyLidFHsEFSVlvC8PrjZRTDXn+8jOIrWGjB5EhxMMEQgEUBMVFBilqiHADzKcy3+AwmRS3RUYAczHC2AcN/StVSDEjpshNSCwBx1RpsMi6vOQAAAABJRU5ErkJggg==", "homeward": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAAB30lEQVR42uVXPWsCQRCdOxRMY2GVSpukskggpVW4WhBstBBshFOCfyBXXv6ABBTTCCm8RvAPWKYzkMbKNLFKlUIbwcI0Wdn72Jm5uyUEstXCzcx783G7bwH++zIog4vrm2OSwO9vrwbHLkMBrweNRJld9uHIIWKowH3AV9Zpa1d7JPjIrUtEPLQiBgr+A2xXe1ApFdjZv3x8RRKJImFgmdvOTAncenQBAOD5zkGJUCRMlTMGzl2VUgFsZ4YOtRmVPQd8txzDbjmGWrvIJhE10EZccAxwPtmw2iG3wtRddm47RCsymJOc7XyyIctdaxdDdlhV0CH8rYVWgGKvw8/UGTgJYTaBfbepxYbdgqhg+24TPADIDae+QfPOKqhfbjhNNgMYOU/TEP7tvwAAoFMuk0GeVis9BEZuPXQapgmO3Yyh65hzH3z279mA54MH5T0gyzalHtB1L2Dg6BCO3PpJ2eguuyxKzOAHmaUgESTS6tyie+ETpQ3ZojQoIILKhitKVaUn3wWydEouzT3yrYASsPJZWGwPqQcRexuQJ+F60AArn00EzPEjT0LbmcFie/AFW2wPvqxEtcS3OITJCogWcFoRx5ZFQGQqssUCx7Flt0Au82mveC3HsU294jzZKdtvk+8gDPY+iTEAAAAASUVORK5CYII=", "lightKeeper": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAACFElEQVR42s1XPUvDQBh+0nap6B/I0KkgnVpQ0akU8id0cFGoInYQBNesQsWhIhjBxcU/UagOomhLMhUxk0PXIopOEod68XK5S+6ulXpQOO7e3vO832+AKS9D50/FykLAnvluV+utnA6451ix83IdgQ6JnKrWnmOhYXdi955jaZGQEg5ee6HJN9e2USrkYzL9l0+07BrK9baSSwwZ4I+nKwBAw+5wwVkSI5e0pUgYsv4m4PuHx0L55sGeMgkjDZz4Ow1cl4SRFmzE5DR482Av9hB733/5BIAwLkQkMjytWXBWQ5Hm9CoV8igV8mjYHXiOhWJlIeDVj1ySvyexaBK8emHIgJ/dvSsDb63MSmVIxAVJmp+sF6WARXLEEmysZabdjJR6Qe9oCQAwt1iPnL89OuH+1h0qEZi6Bf4XgZZdCwvIpBedBTECvts1SBf7CxJsCnKDcEQCgedYaNk1bkreukPsXvoAHqRTUARO6kCOHavSSMjWAxlwYTekK+PM/Kq26ckcIQJPbccA8Hx9PhaBJHApArzWPK7ZpetA1cz+DJvtSHbsbCyHMuxeFO1jFaKqmY2QOL24D+/Ink5dGrxqZifTCwgJ0VjO07xqZnEz+EocyZSaEU2Ct1Q01/4yIiTSZCbWjBp2BzeDr+l1QwLOkvDdrkF+rNYqhDNp4DRI0sMqstIxQEfv7z4+WqvKjr14872u7Del8mkdbJwlUgAAAABJRU5ErkJggg=="};
 const notebookArt={"bag": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABMUlEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK4AF/jz6j1OTIxlTKS6+FyvKRyT4jMWBiqC8uIkFH5n7zwGTQ1VBqItQg4eo+LTWOU7e+fhNYOFGEsOV7ngVWPbtofhz6v3DCxigjjVMDHQCTAR8s1Md12ChsDUYEuBBC3Cp4kcQFRiuHb2JVGGlU0rYGBgYGDoa1hIukVOVXnEOXlnKuU+YmBgYFC1x27Q7YOzqRN0+9omwdlbi6xQ5Lz7jqHIk53q6Ja86Z7qkIMKH+jKmoCzdMBpEYuYIMOfV+8Z0ndexms4IXmigg5f2YVNLT71LMQYQNXEAKs3qAmQzWRCbrVQ0zKYWTCzGanZpsPXxgMANM+ItEOv1OEAAAAASUVORK5CYII=", "alarm": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAAA8UlEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AKMNWdzFcX91FkmVMDDQC6JaxUNPw8uIkFH5n7zwGTQ1VBrIt0gwtwxDr7J2HErToalhwxQE2w06Vq2CImXXeIUovEy4Xo0c2NkvQxXFZgjcxIFsGM4zXJI2B1yQNp2W4LCGY6vBpJCZYibaImoCJUpcSC0hK3p/PzKKdj6gFWAiVaSQVO6sZSE/edE8MdAk6UvLRoPER/S2C1RvUBMhmMiG3WqhpGcwsmNmM1GzT4WvjAQCd3WaFYvuhVQAAAABJRU5ErkJggg==", "radio": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABCklEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AVpYxMdAAXF/dhWEZVS0qL05iuL66i2HBiRsQNlIosVDLks7eeQzXV3cxaIaWYZWnSdBhA1h99OfVe7IMU7VPRRgsJkjYIgYGBobbB2cTbTC6WmQLiY6j0iXbsYp3x3hSHnSUGEiyRfvaJhHUPNNdl2i1BH2UvvMyQYtM3TjgYqd3/SDPorJpBVjFu7ImUDeOSDWQbIuIAbiCiySLYPFAMx/hSwRUswi9+KAGoFuhCrdIU0OV6oYjm8mE3GqhpmUws2BmM1KzTYevjQcAD+tnBv1r93YAAAAASUVORK5CYII=", "contact": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABAUlEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AVpYxEgq2P6/ek2QJi5ggnK2poQqPMxZCGsumFTAwMDAwpGprE7RE1T6Vobw4Cc7v7J0Ht4yFgcqgs3cedp/i0nCqXAXC+H4UKqLNENW8GKvaZbWxBB3AxEAngNNHZp13GBgYGBiKGuIhcUQri8gNIqpYtK9tElZxp6o86lpEjIEkW4Qt1dEtjrAFHbG+JCnVURJ0dMtHA59hYaArawKEprVFyMX+kAg6JvRKipoA2Uwm5FYLNS1Drl2xNreo6SPkZhcAvMJdt2TMuDoAAAAASUVORK5CYII=", "meeting": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABG0lEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AVpaxENJ0qlyFoMFmnXewWqapocoQmJf5f/2k6Yws1PDBqXIVhrV/IAkCGXT2zmPQ1FAl7CNsvjEqPg1nn+s1hbODWQ5h9RlGHBEDkC3BxscXzCykWlI2rQAu1pU1gcGo+DSKz6jiI0oA3SwiOujO9ZoyGBWfZujKmoAhTrGP0FMRuqHofHypjoWYzIicmnD5AJ8lRMcRIUMIyQ/OVIfL1cT4hmQfoRtKrCUEE8P11V34q4PVmGKaoWWkW4RL06AuGeAWweoNagJkM5mQWy3UtAxmFsxsRmq26fC18QAG/HQ+B9nkCwAAAABJRU5ErkJggg==", "water": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAAA4UlEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AGJDU2kiyZUykuhhmCamWsVASTEmtjQzzqutREgQy6Oydx6CpocpAskX4fNHZOw+vXiZKLSEUhGTHEbmWMVHLIEJqmKhhCd2CjhhHMRGrsVSNk6FUjZNsy6jqI7oF3eC3CLl4QY4rUvUQ5SOYxu5b3xm6b30nyxKigw7ZAFyW4bOEpEKVkEGDLzHA6g1qAmQzmZBbLdS0DGYWzGxGarbp8LXxAP1vYoBYkX3AAAAAAElFTkSuQmCC", "light": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABDElEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGgq4ApwGru3DKaYaWYVimqaHKEJiX+R8WjExEuRKPJbjk0X3GQool6C5Hlk+w0GBgKE5CkevsncegqaHKQJRF+CyBicMs6+ydh1M/EwOdAF4f/Xn1nkHVPpWgIchqWMQEyfPRlFgVolxMSN3gCDoYONdrysDAwMDAa5KGIv75zCw4+9iF94PDR6MW0TYxHLvwniFn8R0GBobTZGcBoosgYvMTyRYRKrGxgdspuMvFgY8jXKU1xakOVm9QEyCbyYTcaqGmZTCzYGYzUrNNh6+NBwBmhGY1tNR9lwAAAABJRU5ErkJggg==", "medical": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABBklEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK4AF/jz6j1OTIxlLKS49vbB2RhiqvapOH2mqaHKEJiX+X/9pOmMLKQGDbLB6BaXFyeh8Dt75zFoaqiS7iN8oLN3Hl55FlzxQcg3yHxs6lnEBAlbxMDAwHCyLZFs35lXzWfAmY9oDXD66PzRC1jFncuy4Oy9XdOItmjgfYTPJ+hixPiMbj4afEEHC56hnRiuP3yBKZZdh9dATXkJ0izK2HqePKdfeU68Rejl1JBKdXCLYPUGNQGymUzIrRZqWgYzC2Y2IzXbdPjaeAB5mXaf5zVXTgAAAABJRU5ErkJggg==", "warm": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABQklEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AVpYxkWzI6i6yLGMhxwIYWzO0DCNBIIPO3nkMmhqqDERbhGzJ2a0fGYy9+TEs7Oydh9cMFlIswMY29uZHUYfuS7wW4bIAG4DJY/MlUT4iZAE+9TBLibIIWTGxlmKzgGDynt2+C8UAfIYgyyPrIzoxIGtKrXTD8CUyH1kttgRBdD6CGZRa6YYSTLh8QLRFMAPRDcNnMExPX+ge4i36fGYWAwMDAwOvSRrcAFyWIDuKJB9phpYxnCpXwbA0tTINxWfoFuDKrEQVqsiakdmkWEJSYsBm4PXVXQQtIGiRWecdkiwl2yJSLSUE4HEEqzeoCZDNZEJutVDTMphZMLMZqdmmw9fGAwBUMZ/F2zTZhgAAAABJRU5ErkJggg==", "food": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABVklEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK4ARdPqLobrq7sYGBgYGE6Vq1BkGRM+DZqhZVTzGQtRmlZ3MWiGljGcKldhMOu8gzdBIIPO3nkMmhqqDERZpBlaBg8+fKCzdx5eeSaig4IIyyi2CBZXZp13SEoUZPmIUl9hxNGfV+8Zbh+cjVMDr0kaw/XVhA1WtU9lYBETxO0jZElqAhZcrmFgYGDYn+tAlqGOkw9gOBirRSxiggx/Xr1ncJx8gGF/rgODTEg0URY8WbOUwXHyAeJ9hM0AkoIJS/AzEVKMy4W4goyi5E3IMsfJB+BqcCUmJkJBQMhnyOL4UiwTKWHOr/AVA5/rNSUqW7CQEsG4Sm5i8h4TA50A3CJYvUFNgGwmE3KrhZqWwcyCmc1IzTYdvjYeAB/rfz8o3zP/AAAAAElFTkSuQmCC", "route": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAABG0lEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AVpYxMdAIoFvGQkjDn1fvsYqziAliTRDIoLN3HoOmhioDURYRCzp75+GVZyHkm62lbhji3t27SHYI2XGEK0hJtgiXQWo+oWQ5DK+P0INNzSeU4daW1ViDk2pBB7MEBm4fnE1S8BFtEbIlyJb+efWeKAtJTt7IlsCC0Lt7F4Zl6PmMhdQUhewzXHGJLfnTrAjC8CGhYCIHbMXiKyZiyzFSgHf3LuLiCGaZqn0q1YISb9Ahu6qoIZ4kg/saFpKXvNE1kl0ywOoNagJkM5mQWy3UtAxmFsxsRmq26fC18QDqkX/UXX7LIwAAAABJRU5ErkJggg==", "quake": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAAA3klEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AVpYxMdAIoFvGQk3Dy4uTUPidvfMYNDVUGXBadH11F8WWaoaWYU91tAZ0s4gFl7dPlaswMDAwMJh13iHKIELqSU4MRQ3xcHZfw0L6BB2ypTSPI2ItY6LUUGKDj4mSuKFJHKEbToolZPmIlARAkY9glsEwTVIdqcFFVIbFlcNxWUaoBKF/oQqrN6gJkM1kQm61UNMymFkwsxmp2abD18YDAP9JYopacMC5AAAAAElFTkSuQmCC", "community": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAAA60lEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AVpYxkWTA6i44JtUyFgYqgvLiJBR+Z+88Bk0NVQa8Fp0qV4GzzTrv4LWgqCGe4TfDXwYGBgaGvoaFWNWQ5CPN0DKyfctCSvxQYjFOiwgFFzLAFVwELUKOH0KgqCGeKIuZGOgEBp9F6BFPagocWB+hpzgYXzO0DI5xRTyuFEg3Hw1sPprlZkKxD9J2nSFsEbqioZmPYPUGNQGymUzIrRZqWgYzC2Y2IzXbdPjaeADJGWS12ME4VQAAAABJRU5ErkJggg==", "hygiene": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAAA+UlEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK4AHzhVrsJwqlyFLMuYqOKL1V0MCRYaDNdXd+G0jIUUA8067xCVKGCgs3ceg6aGKgPJFhEDOnvnYRUnyqKk1ka88pqhZQTNYKLUEpgaQupYiLGkVI0TryHdt77D1c+rrifNR8RaQqzvcPoI2QKYiykBTISCgxqW4LQI5nVqWUK1koFsi3ClHGIBNv0shBQTk4+IcSATJZpJUcdCDUMGf2KgqUWweoOaANlMJuRWCzUtg5kFM5uRmm06fG08AF/ebTlKj3yYAAAAAElFTkSuQmCC", "general": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAAAzUlEQVR42mNkQAOBeZn/GSgA6ydNZ8QmzohuyfUbt8myoLw4iWHT1sM4LWOihiUwANOPLVSYqBFcxFjGhK6AVpYx4gu2P6/ek2wJi5ggnK2poQqPMxZCGm8fnE20Jar2qQzlxUlwfmfvPLhlLMQa8vnMLJxyvCZpKIZjA0wMdAJE+wjZ1eSAweWj0gX7CKrpTnAaQj4i5Fq6BR0xDhkNOrItp5uPBk8cqdqn0t4i5LqFakEHqzeoCZDNZEJutVDTMuTaFWtzi5o+Qm52AQDewVKQ/6hSMQAAAABJRU5ErkJggg=="};
 
@@ -3788,6 +5194,10 @@ $('dialog').addEventListener('click',event=>{
 });
 function earnedMerits(newIds){return notebookGrid('merits',newIds)}
 
+
+</script>
+<script data-version-source="src/ui/achievements.js">
+'use strict';
 const BADGES = [
   {id:'lightKeeper',name:'留一盞燈',icon:'flash',task:'在體育館把三盞電池提燈掛好。',when:()=>S.flags.lightKeeper},
   {id:'stationTune',name:'雜訊裡的頻道',icon:'radio',task:'在地下室鎖定調頻台的試播訊號。',when:()=>S.flags.stationTune},
@@ -3904,6 +5314,10 @@ function badgeCollection(view){
 }
 $('achievementBook').onclick=badgeCollection;
 document.addEventListener('residentmeeting',checkMilestones);
+
+</script>
+<script data-version-source="src/ui/endings.js">
+'use strict';
 const profileStyles=[
   {id:'supplies',axis:'物資運用',name:'物資調度員',icon:'food',copy:'你會先看手上有什麼，再決定下一步。'},
   {id:'people',axis:'街坊互助',name:'街坊連結者',icon:'plush',copy:'你願意停下腳步，聽聽身邊的人需要什麼。'},
@@ -4192,6 +5606,10 @@ function intro() {
 function help(){openDialog(`<h2 id="dialogTitle">操作說明</h2><ul class="help-points"><li>${phoneLayout.matches?'手機：點地板移動、點物品拾取。':'電腦：WASD／方向鍵移動、E 拾取或交談，滑鼠也能點物品。'}</li><li>走到住宅大門自動撤離，進入五樓的開放式樓梯口會自動下樓。</li><li>拖曳查看附近，右下角小地圖可展開全圖；青色是你，金色是目標。</li><li>電腦可按 WASD／方向鍵移動、E 互動，Tab／Shift+Tab 切換對話選項、Enter 確認。</li><li>整備限時 60 秒，開啟選單仍會倒數。行走時依負重每秒消耗體力：空包 1 點／秒、1–5 格 2 點／秒、6–10 格 3 點／秒、11–14 格 4 點／秒。</li><li>停下約 1 秒後會開始恢復體力。體力歸零仍能緩慢移動，恢復至 ${WALK_AGAIN_AT} 點以前都會慢走。搬運等重活也會耗力，體力不足時硬撐可能受傷。</li><li>警報響起即停止搜集，前往大門。到避難處後，可與居民交談或休息。</li><li>缺水或肚子餓時，狀態列會提醒你。打開背包可喝一瓶水，或吃一份食物。</li><li>和居民交談時，可按右上角的「小知識」查看出處。</li></ul><div class="foot"><button class="primary" data-action="close">返回遊戲</button></div>`,'help')}
 
 
+
+</script>
+<script data-version-source="src/characters/residents.js">
+'use strict';
 const NPC_IDLE={manager:'「我以前送信，現在送包裹。怎麼退休了還是在幫大家找東西。」',uncle:'「這棟樓我住了三十年，閉著眼睛都知道哪扇門是誰家。今天可不能閉著眼走。」',aunt:'「我兒子總說我想太多。其實我只是想知道他吃飯了沒有。」',kid:'「我把今天的事都畫下來，媽媽看到就會知道我在這裡。」',gamer:'「現實副本沒有存檔點。希望下一關可以有熱水。」',volunteer:'「先照顧好自己。等我換班，也想打個電話回家。」',nurse:'「你不用忍著不舒服。有需要就告訴我，這不是比誰能撐。」',supply:'「每一批物資都在登記。先說你的需求，不用不好意思。」',reg:'「我先記下聯絡方式；不必因為證件沒帶就不敢來。」',notice:'公告上的時間正在更新。',rest:'休息區有居民坐著等候。'};
 function deathArt(){let cv=document.createElement('canvas');cv.width=280;cv.height=80;let c=cv.getContext('2d'),p=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(x,y,w,h)};p(0,0,280,80,'#17232d');for(let i=0;i<8;i++){p(i*35,0,2,80,'#25333b')}p(110,4,60,72,'#35444a');p(114,8,52,64,'#0e1a23');p(119,12,42,3,'#ab9e80');p(119,15,42,3,'#526367');p(140,18,1,42,'#35444a');p(133,37,3,4,'#b5a88a');p(174,61,60,3,'#30414a');p(34,62,72,3,'#30414a');p(22,13,42,20,'#303d45');p(25,16,36,14,'#121c25');c.fillStyle='#ab9082';c.font='bold 12px monospace';c.fillText('—:—',28,27);return cv.toDataURL()}
 const PORTRAITS={};function portrait(id){if(PORTRAITS[id])return PORTRAITS[id];let cv=document.createElement('canvas');cv.width=cv.height=32;let c=cv.getContext('2d'),p=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(x,y,w,h)},col=PERSON[id]?.[1]||'#809b92',hair=id==='uncle'?'#aab4ad':id==='kid'?'#593d35':id==='aunt'?'#65423b':'#37454b';p(0,0,32,32,'#31474d');p(4,23,24,9,col);p(8,5,16,20,'#27353e');p(9,6,14,10,hair);p(10,13,12,10,'#dbb38d');p(12,15,2,2,'#293b44');p(18,15,2,2,'#293b44');p(14,20,4,1,'#98695e');if(id==='uncle'){p(10,14,5,1,'#6c7776');p(17,14,5,1,'#6c7776')}if(id==='kid')p(22,8,4,4,'#ecbd72');if(id==='nurse')p(12,5,8,3,'#e5e8dc');if(id==='manager')p(7,5,18,4,'#bda67d');return PORTRAITS[id]=cv.toDataURL()}
@@ -4469,6 +5887,10 @@ function discoveredPeople() {
 function characterEndingCards(){if(S.stats.health<=0||S.flags.deathCause)return '';let ids=discoveredPeople(),cards=ids.map(id=>'<article class="character-card"><div class="portrait-row"><img src="'+portrait(id)+'" alt=""><div><b>'+PERSON[id][0]+'</b><div class="small muted">'+CHARACTERS[id].role+'</div></div></div><p>'+characterAftermath(id)+'</p></article>').join('');return '<h2 class="endHeading">你們後來怎麼了？</h2>'+(cards||'<p class="caption">你把時間留給自己的安全與安置，沒有深入認識其他角色。</p>')}
 
 
+
+</script>
+<script data-version-source="src/world/citizens.js">
+'use strict';
 // v0.7 — autonomous activity, conversations, cross-character events and timed surroundings.
 const WORLD_TALK=[
  {id:'care',loc:'basement',a:'aunt',b:'kid',at:2,lines:['小晴，先坐我旁邊。','我把媽媽畫在這裡。'],note:'林阿姨替小晴留了位置。'},
@@ -4876,6 +6298,10 @@ function worldHistory(){let notes=S.worldNotes||[];return notes.length?'<h2 clas
 function worldAftermath(id){let F=S.flags,lines={manager:F.sharedNeighbors?'他和陳伯互相提醒，住戶聯絡簿由接班人員接手。':'',uncle:F.sharedNeighbors?'老周把椅子拉過來，兩人約好之後一起喝茶。':'',aunt:F.sharedLetters?'她把小晴畫的星星留在聯絡紙上。':'',kid:F.sharedLetters?'她還記得那位一起寫信的阿姨。':F.sharedGame?'她把不用電的遊戲地圖收進書包。':'',gamer:F.sharedGame?'他把不用電的遊戲地圖摺好，說下次要畫兩個玩家。':'',volunteer:F.sharedShift?'她和小周都已把工作交給接班同事。':'',nurse:F.sharedShift?'她看到許志工也開始休息，終於笑了。':'',reg:F.sharedStock?'他把確認過的公告交給負責人，沒有猜測補給數量。':'',supply:F.sharedStock?'她拍拍蔡志工肩膀，讓他和前輩一起核對庫存。':''};return lines[id]||''}
 
 
+
+</script>
+<script data-version-source="src/world/incidents.js">
+'use strict';
 // v0.8 — optional, spatially resolved incidents; no compulsory conversations.
 const INCIDENTS={
  boardCopy:{title:'白板上的新消息',color:'#b8d6cb',steps:['戴助聽器的住戶','服務台白板','等消息的住戶'],hint:['和拿著筆記本的住戶說話','去看值班員更新的白板','回去把消息寫給住戶'],reward:{trust:5},rel:{reg:1},fact:'留意現場人員更新的消息，並依個人需要詢問可用的協助。'},
@@ -5296,6 +6722,10 @@ function incidentAftermath(id){let F=S.flags;
 function incidentHistory(){let h=S.incidents?.history||[];return h.length?'<h2 class="endHeading">途中發生的事情</h2><div class="timeline">'+h.map(e=>'<div><b>'+e.title+' · '+(e.status==='completed'?'完成':e.status==='expired'?'工作人員接手':'略過')+'</b><small>'+e.result+'</small></div>').join('')+'</div>':''}
 
 // Mobile map coordinates stay in world tiles. Only the view of the canvas changes.
+
+</script>
+<script data-version-source="src/input/camera.js">
+'use strict';
 const phoneLayout = matchMedia('(max-width: 740px), (pointer: coarse) and (max-width: 1100px)');
 const mapCanvas = $('map');
 const mapViewport = mapCanvas.parentElement;
@@ -5518,6 +6948,10 @@ function drawTouchMarks(now) {
   ctx.restore();
 }
 
+
+</script>
+<script data-version-source="src/input/touch.js">
+'use strict';
 function walkToTile(x, y) {
   const route = bfs(x, y);
   if (!route) {
@@ -5693,6 +7127,10 @@ function renderTouchCopy() {
   }
 }
 
+
+</script>
+<script data-version-source="src/input/keyboard.js">
+'use strict';
 const incidentLightControl=document.createElement('button');
 incidentLightControl.id='incidentFlash';
 incidentLightControl.type='button';
@@ -5700,10 +7138,64 @@ incidentLightControl.className='ghost';
 incidentLightControl.textContent='打開手電筒';
 incidentLightControl.onclick=incidentFlash;
 $('peopleJournal').onclick=personJournal;
-const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}, keyMap={w:'up',a:'left',s:'down',d:'right',arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right'};window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(keyMap[k]&&$('overlay').hidden){e.preventDefault();if(!e.repeat){keys[keyMap[k]]=true;path=[];target=null}}if(k==='e'&&$('overlay').hidden&&!e.repeat){e.preventDefault();interact()}if(k==='escape'&&modalType==='result'&&$('dialog').querySelector('.exchange')){e.preventDefault();$('dialog').querySelector('[data-action=returnStory]')?.click();return}if(k==='escape'&&['bag','help','confirm','quest','npc','neighborRequest','audio','achievements'].includes(modalType)){closeDialog();activeQuest=null;renderUI()}});window.addEventListener('keyup',e=>{let k=keyMap[e.key.toLowerCase()];if(k)keys[k]=false});window.addEventListener('blur',()=>{keys={}});document.querySelectorAll('[data-dir]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();if(!$('overlay').hidden)return;b.setPointerCapture(e.pointerId);keys[b.dataset.dir]=true;path=[];target=null;move(...dirs[b.dataset.dir])});['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,()=>keys[b.dataset.dir]=false))});
+const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+const keyMap={w:'up',a:'left',s:'down',d:'right',arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right'};
+class InputController {
+ constructor(keyBindings,directions){this.keyBindings=keyBindings;this.directions=directions;}
+ onKeyDown(event){
+  const k=event.key.toLowerCase(),direction=this.keyBindings[k];
+  if(direction&&$('overlay').hidden){
+   event.preventDefault();
+   if(!event.repeat){keys[direction]=true;path=[];target=null;}
+  }
+  if(k==='e'&&$('overlay').hidden&&!event.repeat){event.preventDefault();interact();}
+  if(k==='escape'&&modalType==='result'&&$('dialog').querySelector('.exchange')){
+   event.preventDefault();
+   $('dialog').querySelector('[data-action=returnStory]')?.click();
+   return;
+  }
+  if(k==='escape'&&['bag','help','confirm','quest','npc','neighborRequest','audio','achievements'].includes(modalType)){
+   closeDialog();activeQuest=null;renderUI();
+  }
+ }
+ onKeyUp(event){const direction=this.keyBindings[event.key.toLowerCase()];if(direction)keys[direction]=false;}
+ attach(){
+  window.addEventListener('keydown',event=>this.onKeyDown(event));
+  window.addEventListener('keyup',event=>this.onKeyUp(event));
+  window.addEventListener('blur',()=>{keys={};});
+  document.querySelectorAll('[data-dir]').forEach(button=>{
+   button.addEventListener('pointerdown',event=>{
+    event.preventDefault();
+    if(!$('overlay').hidden)return;
+    button.setPointerCapture(event.pointerId);
+    keys[button.dataset.dir]=true;
+    path=[];target=null;
+    move(...this.directions[button.dataset.dir]);
+   });
+   ['pointerup','pointercancel','lostpointercapture'].forEach(type=>
+    button.addEventListener(type,()=>keys[button.dataset.dir]=false));
+  });
+ }
+}
+const inputController=new InputController(keyMap,dirs);
+inputController.attach();
 $('wait').onclick=waitScene;$('interact').onclick=interact;$('startprep').onclick=startPrep;$('help').onclick=help;$('sound').onclick=openAudioSettings;$('reset').onclick=()=>openDialog(`<h2 id="dialogTitle">重新開始？</h2><p>這一局將重新開始。圖鑑、成就和結局收藏會保留。</p><div class="foot"><button data-action="close">取消</button><button class="primary" data-action="restart">重新開始</button></div>`,'confirm');$('inventory').addEventListener('click',e=>{let b=e.target.closest('[data-bag]');if(b)showBag(Number(b.dataset.bag))});$('dialog').addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.action;if(a==='tutorial'||a==='skipTutorial'){openPrepNotice(a==='tutorial');return}if(a==='close'||a==='returnStory'){closeDialog();activeQuest=null;if(a==='returnStory'&&(S.flags.medicalTransfer||S.stats.health<=0)){end(true)}else renderUI()}else if(a==='waitBasement'||a==='waitRelief')waitScene();else if(a==='relief')moveScene('relief',12);else if(a==='final')moveScene('final',72);else if(a==='restart'){gameAudio.enterTitle();closeDialog();resetState();intro()}else if(b.dataset.cross!==undefined)crossStairs(b.dataset.cross);else if(b.dataset.wait!==undefined)resolveWait(b.dataset.wait);else if(b.dataset.quest!==undefined){let q=byID(b.dataset.quest);if(q)showQuest(q)}else if(b.dataset.use!==undefined){const slot=Number(b.dataset.use);if(modalType==='bag'&&$('dialog').contains(b)&&S.bag[slot]===b.dataset.item)useItem(slot)}else if(b.dataset.drop!==undefined){let i=Number(b.dataset.drop);if(['prep','tutorial'].includes(S.phase)&&S.bag[i]){playCue('drop');let k=S.bag.splice(i,1)[0];log(`丟棄 ${ITEMS[k].n}`);closeDialog();if(S.phase==='tutorial'){const practice=objects.find(o=>o.id===TRAIN_ITEM);if(practice)practice.items=[k];advance(6)}else{let spots=[[S.px,S.py],[S.px+1,S.py],[S.px-1,S.py],[S.px,S.py+1],[S.px,S.py-1]];let loc=spots.find(([x,y])=>pass(x,y)&&!objects.some(o=>o.x===x&&o.y===y&&(o.items?.length||o.kind)));if(loc)objects.push({id:'drop'+frame+'-'+objects.length,x:loc[0],y:loc[1],n:'地上物品',items:[k]});renderUI()}}}else if(b.dataset.choice!==undefined)choose(Number(b.dataset.choice))});
-setInterval(()=>{const now=performance.now();syncModalCountdown(now);if(S.phase==='prep'){let prev=S.seconds;S.seconds=Math.max(0,Math.ceil((S.deadline-now)/1000));if(prev!==S.seconds){renderUI();if(S.seconds===45){toast('電視插播整備消息');playCue('notify')}if(S.seconds===30){toast('家人：留出走到出口的時間。');playCue('notify')}if(S.seconds===15){playCue('attention');toast('剩 15 秒，留時間走到大門。')}if(S.seconds<=5&&S.seconds>0)playCue('count')}if(S.seconds===0){timeUp();return}}updateWalkingRest(now);if(!$('overlay').hidden||document.hidden||$('touchDrawer').open||S.phase==='end')return;if(now-S.lastStep>=stepDelay()){let dir=Object.keys(keys).find(k=>keys[k]);if(dir){move(...dirs[dir])}else if(path.length){let p=path[0],oldPath=path;let ok=move(p.x-S.px,p.y-S.py);if(ok&&path===oldPath){path.shift();if(!path.length&&target){let o=objects.find(a=>a.id===target);target=null;if(o&&near(o))interactObject(o)}}else if(!ok){path=[];target=null}}}},35);
 
+</script>
+<script data-version-source="src/core/ticker.js">
+'use strict';
+/* Single simulation ticker, evaluated after the rest of the game has loaded. */
+class GameLoop {
+ constructor(){this.handle=null;}
+ start(){if(this.handle!==null)return;this.handle=setInterval(()=>this.tick(),35);}
+ tick(){const now=performance.now();syncModalCountdown(now);if(S.phase==='prep'){let prev=S.seconds;S.seconds=Math.max(0,Math.ceil((S.deadline-now)/1000));if(prev!==S.seconds){renderUI();if(S.seconds===45){toast('電視插播整備消息');playCue('notify')}if(S.seconds===30){toast('家人：留出走到出口的時間。');playCue('notify')}if(S.seconds===15){playCue('attention');toast('剩 15 秒，留時間走到大門。')}if(S.seconds<=5&&S.seconds>0)playCue('count')}if(S.seconds===0){timeUp();return}}updateWalkingRest(now);if(!$('overlay').hidden||document.hidden||$('touchDrawer').open||S.phase==='end')return;if(now-S.lastStep>=stepDelay()){let dir=Object.keys(keys).find(k=>keys[k]);if(dir){move(...dirs[dir])}else if(path.length){let p=path[0],oldPath=path;let ok=move(p.x-S.px,p.y-S.py);if(ok&&path===oldPath){path.shift();if(!path.length&&target){let o=objects.find(a=>a.id===target);target=null;if(o&&near(o))interactObject(o)}}else if(!ok){path=[];target=null}}}}
+}
+const gameLoop=new GameLoop();
+function startGameTicker(){gameLoop.start();}
+
+</script>
+<script data-version-source="src/ui/share.js">
+'use strict';
 // These stable public identifiers keep old result links working when the report layout changes.
 const sharedEndingNames = Object.freeze({
   dusk:'未能抵達明天', care:'下一站：醫療照護', bear:'熊熊的任務完成了',
@@ -5836,5 +7328,122 @@ window.addEventListener('hashchange',()=>{
   if (S.phase==='tutorial' && (modalType==='intro'||modalType==='sharedResult')) openGameEntry();
 });
 
-resetState();openGameEntry();reflectAudioControls();requestAnimationFrame(draw);
 
+</script>
+<script data-version-source="src/core/entry.js">
+'use strict';
+resetState();openGameEntry();reflectAudioControls();startGameTicker();requestAnimationFrame(draw);
+
+
+
+</script>
+<script data-version-source="src/mobile-shell.js">
+
+(() => {
+  const touchLayout = matchMedia('(max-width: 740px), (pointer: coarse) and (max-width: 1100px)');
+  const shortLandscape = matchMedia('(max-height: 540px) and (orientation: landscape)');
+  const stage = document.querySelector('.game-stage');
+  const map = stage.querySelector('.mapwrap');
+  const rail = document.createElement('div');
+  rail.className = 'touch-rail';
+
+  // Move the live controls to a scrollable rail only when a landscape phone needs it.
+  const railParts = Array.from(stage.children).filter(part => part !== map).map(part => {
+    const anchor = document.createComment('HUD');
+    part.before(anchor);
+    return {part, anchor};
+  });
+  function layoutStage() {
+    const wide = touchLayout.matches && shortLandscape.matches;
+    if (wide === stage.classList.contains('touch-wide')) return;
+    stage.classList.toggle('touch-wide', wide);
+    if (wide) {
+      map.after(rail);
+      rail.append(...railParts.map(({part}) => part));
+    } else {
+      for (const {part, anchor} of railParts) anchor.after(part);
+      rail.remove();
+    }
+  }
+
+  const drawer = document.getElementById('touchDrawer');
+  const body = document.getElementById('drawerBody');
+  const overlay = document.getElementById('overlay');
+  const side = document.querySelector('.side');
+  const [bag, people, log] = side.querySelectorAll(':scope > section');
+  const panels = {
+    touchBag: ['緊急避難包', bag],
+    touchJournal: ['手帳', people, log],
+    touchMenu: ['遊戲選單', document.querySelector('.top-actions'), document.querySelector('.footer')]
+  };
+  const drawerTimer = document.getElementById('drawerTimer');
+  let openedPhase;
+  function syncTimer() {
+    if (!drawer.open) return;
+    if (openedPhase === 'prep' && S.phase === 'evacuate') {
+      closeDrawer();
+      return;
+    }
+    drawerTimer.hidden = S.phase !== 'prep';
+    if (!drawerTimer.hidden) drawerTimer.textContent = document.getElementById('timer').textContent;
+  }
+  new MutationObserver(syncTimer).observe(document.getElementById('timer'), {childList:true});
+  drawer.addEventListener('keydown', event => {
+    // Arrow keys can scroll the panel without moving the player behind it.
+    event.stopPropagation();
+  });
+  const homes = new Map();
+  for (const [, ...parts] of Object.values(panels)) {
+    for (const part of parts) {
+      const anchor = document.createComment('Panel');
+      part.before(anchor);
+      homes.set(part, anchor);
+    }
+  }
+  function closeDrawer() {
+    if (drawer.open) drawer.close();
+    for (const part of Array.from(body.children)) homes.get(part).after(part);
+  }
+  for (const [id, [title, ...parts]] of Object.entries(panels)) {
+    document.getElementById(id).addEventListener('click', () => {
+      if (!touchLayout.matches || !overlay.hidden || drawer.open) return;
+      // Stop any queued movement when the player opens a panel.
+      path = [];
+      target = null;
+      keys = {};
+      document.getElementById('drawerTitle').textContent = title;
+      body.append(...parts);
+      openedPhase = S.phase;
+      if (id === 'touchBag') playCue('bag');
+      gameAudio.stopTalk();
+      drawer.showModal();
+      document.getElementById("drawerTitle").focus({preventScroll:true});
+      syncTimer();
+      body.scrollTop = 0;
+    });
+  }
+  // The game's item, journal and settings handlers can open another modal.
+  // Close the native sheet first so the game dialog receives touches and focus.
+  body.addEventListener('click', event => {
+    if (event.target.closest('[data-bag], #peopleJournal, #reset, #help, #sound, #achievementBook')) closeDrawer();
+  }, true);
+  document.getElementById('closeTouchDrawer').addEventListener('click', closeDrawer);
+  drawer.addEventListener('close', () => { if (!drawer.open) closeDrawer(); });
+  drawer.addEventListener('click', event => {
+    if (event.target !== drawer) return;
+    const r = drawer.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeDrawer();
+  });
+  new MutationObserver(() => {
+    if (!overlay.hidden && drawer.open) {
+      closeDrawer();
+      document.getElementById('dialog').focus({preventScroll:true});
+    }
+  }).observe(overlay, {attributes:true, attributeFilter:['hidden']});
+  touchLayout.addEventListener('change', () => { closeDrawer(); layoutStage(); });
+  shortLandscape.addEventListener('change', layoutStage);
+  layoutStage();
+})();
+
+
+</script></body></html>
