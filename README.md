@@ -2,8 +2,8 @@
 
 全民國防教育互動生存 RPG。
 
-目前版本：v1.8
+目前版本：v1.9
 
-開啟 `index.html` 即可遊玩，無需額外套件。歷史版本位於 `versions/`。
+最新版已拆成 `index.html`、`src/`、`styles/`，不需任何額外套件。獨立可開啟的完整歷史快照位於 `versions/`，架構與物件導向重構方式請見 [ARCHITECTURE.md](ARCHITECTURE.md)。
 
 遊戲情境為虛構模擬，實際應變請遵循官方指引：https://prepare.mnd.gov.tw/
