@@ -1051,14 +1051,14 @@ body > #badgeToast {
 </style>
 <style id="v18-playtest-fixes">
 /* Countdown follows the user into every timed dialog, even on narrow screens. */
-#dialog > .modal-countdown { position:sticky;top:-22px;z-index:25;display:block;margin:-22px -22px 13px;padding:9px 14px;background:#24453f;color:#fff3cd;border-bottom:2px solid #e6be72;text-align:center;font:750 15px/1.4 ui-monospace,system-ui,sans-serif;font-variant-numeric:tabular-nums; }
+#dialog > .modal-countdown { position:sticky;top:0;z-index:25;display:block;margin:-22px -22px 13px;padding:9px 14px;background:#24453f;color:#fff3cd;border-bottom:2px solid #e6be72;text-align:center;font:750 15px/1.4 ui-monospace,system-ui,sans-serif;font-variant-numeric:tabular-nums; }
 #dialog > .modal-countdown[hidden] {display:none!important}
 #dialog > .modal-countdown.critical {color:#fff;background:#6e3930;border-bottom-color:#f2b48a;}
 .mapwrap > .movement-state {position:absolute;left:10px;bottom:52px;z-index:14;max-width:min(190px,calc(100% - 120px));box-sizing:border-box;padding:3px 7px;border-radius:4px;background:#253939ed;border:1px solid #d6ae72;color:#ffe4b1;font:650 11px/1.35 system-ui,sans-serif;pointer-events:none;white-space:normal;}
 .mapwrap > .movement-state[hidden] {display:none!important}
 @media (max-width:740px),(pointer:coarse) and (max-width:1100px) {
   #dialog {--v18-dialog-pad:16px}
-  #dialog > .modal-countdown {top:-16px;margin:-16px -16px 12px;padding:8px 12px;font-size:14px}
+  #dialog > .modal-countdown {top:0;margin:-16px -16px 12px;padding:8px 12px;font-size:14px}
   .mapwrap > .movement-state {left:max(9px,env(safe-area-inset-left,0px));bottom:52px;font-size:10px;}
 }
 </style></head><body><main class="shell"><header class="top"><div class="brand"><div class="logo" aria-hidden="true">72</div><div><div class="title">撤離倒數：72小時</div></div></div><span id="stairWords" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span><div id="badgeToast" role="status" aria-live="polite" hidden></div><div class="top-actions"><button class="ghost" id="achievementBook" aria-haspopup="dialog">成就</button><button class="ghost" id="sound" aria-haspopup="dialog">聲音設定</button><button class="ghost" id="help">操作說明</button><button class="ghost" id="reset">重新開始</button></div></header><div class="board"><section class="panel game-stage"><div class="maphead"><div><div class="eyebrow" id="chapter">序章 · 操作教學</div><div class="maptitle" id="location">自家公寓</div></div><div style="text-align:right"><div class="small muted" id="timerLabel">準備演練</div><div class="timer" id="timer">--:--</div></div><button type="button" class="mobile-only touch-menu" id="touchMenu" aria-label="遊戲選單" aria-haspopup="dialog" aria-controls="touchDrawer"><span class="menu-glyph" aria-hidden="true"></span></button></div><div id="intakeHint" role="status" aria-live="polite" hidden></div><div class="field-bulletin" id="fieldBulletin" hidden role="status" aria-live="polite"></div><div id="tutorialBar" class="tutorial-bar" hidden aria-live="polite"><div class="stepnum" id="stepnum"></div><div><div class="tutorial-title" id="stepTitle"></div><div class="tutorial-copy" id="stepCopy"></div><div class="tutorial-dots" id="stepDots"></div></div><div id="tutorialVitalsGuide" hidden>
