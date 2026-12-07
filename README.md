@@ -2,9 +2,9 @@
 
 全民國防教育互動生存 RPG。
 
-目前版本：v1.9
+目前版本：v2.0
 
-最新版已拆成 `index.html`、`src/`、`styles/`，不需任何額外套件。獨立可開啟的完整歷史快照位於 `versions/`，架構與物件導向重構方式請見 [ARCHITECTURE.md](ARCHITECTURE.md)。
+最新網頁由 `index.html` 載入 `src/`、`styles/` 的獨立模組，不需遊戲框架；歷史完整可執行快照位於 `versions/`，物件導向架構與模組規範請見 [ARCHITECTURE.md](ARCHITECTURE.md)。
 
 遊戲情境為虛構模擬，實際應變請遵循官方指引：https://prepare.mnd.gov.tw/
 
@@ -14,3 +14,12 @@
 ## v2.0 版本建置
 
 正式網頁按遊戲領域分檔，以 `src/manifest.cjs` 管理固定載入順序。執行 `node tools/build-standalone.cjs` 可以重建 `versions/v2.0.html` 完整單檔版本，不需安裝額外依賴。
+
+
+### 開發與測試
+
+- **直接遊玩**：GitHub Pages 網頁；開發時可在本機以任何靜態 HTTP server 服務 `index.html`。
+- **規則測試**：`node --test tests/*.test.cjs`，使用 Node 內建 test runner。
+- **完整版本**：`node tools/build-standalone.cjs` 可重新生成 `versions/v2.0.html`，不需 npm 安裝。
+- **裝置驗收**：GitHub Actions 透過 Playwright 分開測桌面、手機直向／橫向及核心劇情。
+- **協作改版**：修改 `src/` 新增檔案時須同步更新 `src/manifest.cjs`、`index.html` 和版本快照，且不刪除舊版。
