@@ -1,0 +1,234 @@
+/* original section 29 */
+
+/* Minimal scene HUD: heart + red bar above lightning + green bar. */
+.mapwrap > #playerStatus {
+  position:absolute; left:11px; bottom:11px; z-index:11;
+  display:grid; grid-template-columns:minmax(0,1fr); gap:4px;
+  width:138px; max-width:calc(100% - 22px);
+  margin:0; padding:0; box-sizing:border-box;
+  background:transparent; border:none; border-radius:0; box-shadow:none;
+  pointer-events:none; backdrop-filter:none;
+}
+.mapwrap > #playerStatus[hidden] { display:none!important; }
+.mapwrap > #playerStatus .vital {
+  display:grid; grid-template-columns:12px minmax(0,1fr); gap:5px;
+  align-items:center; align-content:center; min-width:0; position:relative;
+}
+.mapwrap > #playerStatus .vital-heading {
+  display:flex; justify-content:center; align-items:center;
+  width:12px; min-width:0; line-height:1;
+}
+.mapwrap > #playerStatus .vital-icon {
+  width:10px; height:10px; flex:none;
+}
+/* Keep descriptive names and condition alerts accessible without rendering labels. */
+.mapwrap > #playerStatus :is(.vital-label,.vital-condition) {
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); clip-path:inset(50%);
+  white-space:nowrap; border:0;
+}
+.mapwrap > #playerStatus .vital-reading {
+  height:14px; min-width:0; border-radius:2px;
+  border:1px solid #698780a8; background:rgba(9,22,25,.65);
+}
+.mapwrap > #playerStatus .vital-fill { transition:width .12s linear; }
+.mapwrap > #playerStatus .vital-value {
+  color:#fff9ed; font-size:10px; line-height:1;
+  font-variant-numeric:tabular-nums; text-shadow:0 1px 3px #05100f;
+}
+/* The old scene-status footer must not cover the new meters. */
+.mapwrap .scene-status { left:auto; right:10px; bottom:10px; max-width:min(42%,16rem); }
+/* Make the floating subtitle, feedback and all dialogue reflow inside the viewport. */
+#mapNoticeAnchor, #mapNotices { min-width:0; max-width:100%; box-sizing:border-box; }
+#mapNoticeAnchor { width:100%; }
+#mapNotices { grid-template-columns:minmax(0,1fr); }
+#mapNotices > #conversationReceipt {
+  width:min(28rem,calc(100% - 12px)); max-width:calc(100% - 12px); min-width:0;
+  white-space:normal; overflow-wrap:anywhere; word-break:break-word;
+}
+#mapNotices > #conversationReceipt :is(strong,span,small) {
+  min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; word-break:break-word;
+}
+#badgeToast { box-sizing:border-box; min-width:0; max-width:calc(100vw - 24px); white-space:normal; }
+#badgeToast > * { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+.mapwrap .toast { box-sizing:border-box; min-width:0; max-width:calc(100% - 24px); white-space:normal; overflow-wrap:anywhere; word-break:break-word; }
+#dialog, #dialog :is(.exchange,.talk-head,.talk-sheet-body,.talk-flow,.talk-turn,.talk-turn p,.talk-replies,.talk-answer,.talk-question,.choice,.choice strong,.choice span,.dialog-note-copy,.notice,.talk-setting),
+.field-bulletin, .broadcast-quote {
+  box-sizing:border-box; min-width:0; max-width:100%;
+  white-space:normal; overflow-wrap:anywhere; word-break:break-word;
+}
+#dialog .talk-answer, #dialog .talk-question { height:auto; flex-wrap:wrap; }
+@media (max-width:740px), (pointer:coarse) and (max-width:1100px) {
+  .mapwrap > #playerStatus {
+    left:max(9px,env(safe-area-inset-left,0px));
+    bottom:max(9px,env(safe-area-inset-bottom,0px));
+    width:138px; max-width:calc(100% - 18px);
+    gap:4px; padding:0;
+  }
+  .mapwrap .scene-status { right:8px; left:auto; bottom:8px; max-width:calc(100% - 154px); }
+  #dialog :is(.talk-answer,.talk-question,.choice) { height:auto; min-height:44px; }
+}
+@media (max-width:350px) {
+  .mapwrap > #playerStatus { width:128px; padding:0; }
+  .mapwrap .scene-status { max-width:calc(100% - 146px); }
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .game-stage.touch-wide { grid-template-rows:minmax(0,1fr); }
+  .touch-wide > .mapwrap { grid-area:1/1; }
+  .touch-wide > .touch-rail { grid-area:1/2; }
+  .touch-wide .mapwrap > #playerStatus { bottom:8px; left:8px; }
+}
+
+
+/* original section 30 */
+
+/* Full-size landscape players now use the same follow-camera and map controls. */
+@media (min-width:741px) and (pointer:fine) {
+  .game-stage > .mapwrap {
+    height:clamp(420px,67vh,810px);
+    min-height:0; width:100%; overflow:hidden; display:block; position:relative;
+  }
+}
+.mapwrap > canvas#map {
+  position:absolute; left:0; top:0; max-width:none; max-height:none;
+  margin:0; border:0; box-shadow:none; transform-origin:0 0;
+  touch-action:none; cursor:crosshair;
+}
+.mapwrap > .touch-map-tools {
+  display:flex; position:absolute; top:10px; right:10px;
+  left:auto; bottom:auto; z-index:11; gap:5px; line-height:1;
+}
+.mapwrap > .touch-map-tools button {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:44px; min-height:44px; margin:0; padding:0 7px;
+  color:#fff1cc; background:#172a30ed;
+  border:1px solid #93a39a; border-radius:6px;
+  font:600 13px/1.2 system-ui,sans-serif;
+}
+.mapwrap > .touch-map-tools button[hidden]{display:none}
+.mapwrap > .touch-map-tools button[aria-pressed=true]{color:#142830;background:#f4d798}
+.mapwrap > .touch-map-tools #mapOverview{
+  display:flex; flex-direction:column; align-items:stretch;
+  justify-content:center; width:clamp(88px,12vw,114px);
+  min-height:44px; padding:3px;
+  overflow:hidden; border-color:#8daca8; background:#11262b;
+}
+.mapwrap > .touch-map-tools canvas#miniMap{
+  position:static; display:block; width:100%; height:auto;
+  aspect-ratio:26/19; max-width:none; max-height:none;
+  border:0; margin:0; box-shadow:none;
+  pointer-events:none; image-rendering:auto;
+}
+.mapwrap > .touch-map-tools .mini-caption{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:6px; padding:3px 4px 1px; font:600 12px/1.3 system-ui,sans-serif;
+}
+.mapwrap > .touch-map-tools #mapOverview[aria-pressed=true]{
+  width:auto; padding:0 10px;
+}
+.mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] #miniMap{display:none}
+.mapwrap > .touch-map-tools #mapRecenter{
+  position:absolute; top:calc(100% + 5px); right:0;
+  bottom:auto; white-space:nowrap;
+}
+/* Status bars stay lower-left and pop-up subtitles clear the mini-map. */
+.mapwrap > #playerStatus{z-index:11}
+.mapwrap > #mapNoticeAnchor{top:clamp(100px,12vw,128px)}
+@media (max-width:740px), (pointer:coarse) and (max-width:1100px){
+  .game-stage > .mapwrap{height:auto;min-height:0}
+  .mapwrap > .touch-map-tools{top:8px;right:8px;bottom:auto}
+  .mapwrap > .touch-map-tools #mapOverview{width:clamp(82px,25vw,108px)}
+  .mapwrap > #mapNoticeAnchor{top:clamp(94px,25vw,120px)}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .touch-wide > .mapwrap{height:100%;min-height:0}
+  .touch-wide .mapwrap > #mapNoticeAnchor{top:98px}
+}
+
+
+/* original section 31 */
+
+@media (min-width:741px) and (pointer:fine) {
+  /* The desktop uses point-and-click navigation; keyboard shortcuts still work. */
+  .game-stage .dpad { display:none; }
+  .game-stage .controls { justify-content:flex-end; }
+}
+
+
+/* original section 32 */
+
+/* Slightly larger clean mini-map, bottom-right; no expand icon or visible label. */
+.mapwrap > .touch-map-tools {
+  position:absolute; inset:auto 9px 9px auto;
+  display:flex; align-items:flex-end; gap:4px; z-index:14;
+}
+.mapwrap > .touch-map-tools #mapOverview {
+  position:relative; display:flex; flex-direction:column; justify-content:center;
+  align-items:stretch; width:92px; min-width:0; min-height:44px;
+  padding:3px; margin:0; border:1px solid #91aaa7;
+  border-radius:7px; background:#132a2ee8; overflow:hidden;
+  box-shadow:0 2px 8px #08171bbb; touch-action:manipulation;
+}
+.mapwrap > .touch-map-tools canvas#miniMap {
+  display:block; position:static; width:100%; max-width:none; height:auto;
+  aspect-ratio:26 / 19; margin:0; padding:0; border:0;
+  border-radius:3px; box-shadow:none; pointer-events:none;
+}
+.mapwrap > .touch-map-tools #miniMapCaption {display:none!important;}
+/* The map itself remains visible and tappable even while viewing the full floor. */
+.mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] {
+  width:92px; min-width:0; min-height:44px; padding:3px;
+  border-color:#e3ca93; background:#142d30ee;
+}
+.mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] #miniMap {display:block;}
+.mapwrap > .touch-map-tools #mapRecenter {
+  position:absolute; right:0; top:auto; bottom:calc(100% + 5px);
+  white-space:nowrap;
+}
+/* The map no longer occupies the top of the playfield; messages return there. */
+.mapwrap > #mapNoticeAnchor {top:10px;}
+.mapwrap .scene-status {bottom:87px;}
+/* Badge notification uses the scene's top-left, below any active message. */
+#badgeToast {
+  position:absolute; top:11px; left:11px; right:auto; bottom:auto;
+  width:max-content; max-width:min(238px,calc(100% - 22px));
+  z-index:1302; box-sizing:border-box; margin:0;
+}
+.mapwrap > #badgeToast {position:absolute;}
+#touchDrawer > #badgeToast {position:absolute; top:70px; left:10px;}
+body > #badgeToast {
+  position:fixed; top:max(12px,env(safe-area-inset-top)); left:max(12px,env(safe-area-inset-left));
+}
+@media (max-width:740px), (pointer:coarse) and (max-width:1100px) {
+  .mapwrap > .touch-map-tools {
+    inset:auto max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) auto;
+  }
+  .mapwrap > .touch-map-tools #mapOverview,
+  .mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] { width:88px; }
+  .mapwrap > #mapNoticeAnchor {top:10px;}
+  .mapwrap .scene-status {bottom:84px;}
+  #touchDrawer .drawer-body > .top-actions {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:6px; width:100%; margin:12px 0 0; align-items:stretch;
+  }
+  #touchDrawer .drawer-body > .top-actions > button {
+    min-width:0; width:100%; min-height:62px;
+    padding:10px 3px; font-size:clamp(11px,3.1vw,13px);
+    line-height:1.25; text-align:center; white-space:normal;
+    overflow-wrap:anywhere; word-break:normal;
+  }
+  #badgeToast {max-width:min(220px,calc(100% - 20px));}
+}
+@media (max-width:350px) {
+  .mapwrap > .touch-map-tools #mapOverview,
+  .mapwrap > .touch-map-tools #mapOverview[aria-pressed=true] {width:82px;}
+  #touchDrawer .drawer-body > .top-actions {gap:4px;}
+  #touchDrawer .drawer-body > .top-actions > button {font-size:11px;padding-inline:2px;}
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .touch-wide .mapwrap > .touch-map-tools {
+    top:auto; right:7px; bottom:7px; left:auto;
+  }
+  .touch-wide .mapwrap > #mapNoticeAnchor {top:8px;}
+}
+

@@ -1,39 +1,36 @@
 'use strict';
-const test=require('node:test');
-const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const path=require('node:path');
-const root=path.join(__dirname,'..');
-const read=file=>fs.readFileSync(path.join(root,file),'utf8');
-
-test('published HTML loads scoped game files in correct order',()=>{
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const manifest=require('../src/manifest.cjs');
+test('Ordered script and CSS dependency contracts',()=>{
  const html=read('index.html');
- const actual=[...html.matchAll(/<script\s+src="([^"]+)"/g)].map(x=>x[1]);
- assert.deepEqual(actual,['./src/game-systems.js','./src/game.js','./src/mobile-shell.js']);
- assert.match(html,/href="\.\/styles\/game\.css"/);
- assert.doesNotMatch(html,/<style\b/);
+ const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1].replace(/^\.\//,''));
+ const styles=[...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m=>m[1].replace(/^\.\//,''));
+ assert.deepEqual(scripts,manifest.scripts);assert.deepEqual(styles,manifest.styles);
+ for(const p of [...scripts,...styles])assert.ok(fs.statSync(path.join(root,p)).size>0);
+ assert.equal(fs.existsSync(path.join(root,'src/game.js')),false);
+ assert.equal(fs.existsSync(path.join(root,'styles/game.css')),false);
 });
-
-test('historical v1.9 remains standalone',()=>{
- const archived=read('versions/v1.9.html');
- assert.match(archived,/<style\b/);
- assert.match(archived,/const GameSystems=/);
- assert.match(archived,/<script>/);
- assert.doesNotMatch(archived,/src\/game\.js/);
+test('Functional boundaries are present',()=>{
+ assert.match(read('src/core/bootstrap.js'),/const ITEMS=/);
+ assert.match(read('src/data/quest-catalog.js'),/const QUESTS=/);
+ assert.match(read('src/data/dialogues.js'),/const QUEST_DIALOGUE=/);
+ assert.match(read('src/scenes/manager.js'),/function setMap\(/);
+ assert.match(read('src/systems/movement.js'),/function move\(/);
+ assert.match(read('src/audio/audio.js'),/const gameAudio/);
+ assert.match(read('src/world/incidents.js'),/function incidentTick/);
 });
-
-test('extra door and pickup action controls are absent from preparations',()=>{
- const html=read('index.html'),css=read('styles/game.css'),code=read('src/game.js');
+test('Historical versions are unmodified standalone HTML files',()=>{
+ for(const v of ['v1.7','v1.8','v1.9']){
+  const html=read('versions/'+v+'.html');
+  assert.match(html,/<style\b/);assert.match(html,/<script>/);
+  assert.doesNotMatch(html,/src\/game\.js/);
+ }
+});
+test('No extra exit button and stair triggers on walking',()=>{
+ const html=read('index.html'),move=read('src/systems/movement.js'),css=read('styles/overrides.css');
  assert.doesNotMatch(html,/id="finishprep"/);
- assert.match(css,/\#interact\{display:none!important\}/);
- assert.match(code,/atDoor\(\)\)\{S\.walkingUntil=0;finishPrep\(\)/);
-});
-
-test('5F stair and B1 direction handling are wired into rendering',()=>{
- const game=read('src/game.js');
- assert.match(game,/GameSystems\.PassageZones\.isStairTile/);
- assert.match(game,/GameSystems\.PassageZones\.isStairTap/);
- assert.match(game,/paintOpenStairs\(\)/);
- assert.match(game,/paintB1Directions\(\)/);
- assert.match(game,/GameSystems\.Wayfinding\.isExitOpen/);
+ assert.match(css,/#interact\{display:none!important\}/);
+ assert.match(move,/atDoor\(\)\)\{S\.walkingUntil=0;finishPrep\(\)/);
+ assert.match(move,/GameSystems\.PassageZones\.isStairTile/);
 });

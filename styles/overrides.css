@@ -1,0 +1,85 @@
+/* original section 33 */
+
+/* The map has line-height:0 for canvas rendering; the badge must override it. */
+#badgeToast {
+  line-height:1.4;
+  text-align:left;
+  align-items:center;
+  gap:10px;
+  min-height:66px;
+  overflow:visible;
+}
+#badgeToast > img.merit-mark {
+  display:block;
+  flex:0 0 42px;
+  width:42px;
+  height:auto;
+  max-width:42px;
+  object-fit:contain;
+}
+#badgeToast > .badge-copy {
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:3px;
+  min-width:0;
+  max-width:100%;
+  line-height:1.4;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+#badgeToast > .badge-copy > small {
+  display:block;
+  font-size:12px;
+  line-height:1.35;
+  font-weight:500;
+  color:#efd29b;
+  margin:0;
+}
+#badgeToast > .badge-copy > strong {
+  display:block;
+  font-size:16px;
+  line-height:1.4;
+  font-weight:750;
+  color:#f8f1dc;
+  margin:0;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+@media(max-width:350px) {
+  #badgeToast {gap:8px; padding:8px 10px;}
+  #badgeToast > img.merit-mark {flex-basis:36px;width:36px;max-width:36px;}
+  #badgeToast > .badge-copy > strong {font-size:15px;}
+}
+
+
+/* original section 34 */
+
+#tutorialVitalsGuide .tutorial-energy-rate{margin:8px 0 6px;padding:7px 10px;border-left:3px solid #f0cb82;background:#192b2bc7;color:#ffe3a5;font-size:14px;font-weight:750;line-height:1.45;overflow-wrap:anywhere}
+#tutorialVitalsGuide .tutorial-energy-rules{margin:0 0 10px;font-size:12px;color:#d7e4d7;line-height:1.6;overflow-wrap:anywhere}
+@media(max-width:740px){#tutorialVitalsGuide .tutorial-energy-rate{font-size:13px;padding:6px 8px}#tutorialVitalsGuide .tutorial-energy-rules{font-size:12px}}
+
+
+/* original section 35 */
+
+/* Countdown follows the user into every timed dialog, even on narrow screens. */
+#dialog > .modal-countdown { position:sticky;top:0;z-index:25;display:block;margin:-22px -22px 13px;padding:9px 14px;background:#24453f;color:#fff3cd;border-bottom:2px solid #e6be72;text-align:center;font:750 15px/1.4 ui-monospace,system-ui,sans-serif;font-variant-numeric:tabular-nums; }
+#dialog > .modal-countdown[hidden] {display:none!important}
+#dialog > .modal-countdown.critical {color:#fff;background:#6e3930;border-bottom-color:#f2b48a;}
+.mapwrap > .movement-state {position:absolute;left:10px;bottom:52px;z-index:14;max-width:min(190px,calc(100% - 120px));box-sizing:border-box;padding:3px 7px;border-radius:4px;background:#253939ed;border:1px solid #d6ae72;color:#ffe4b1;font:650 11px/1.35 system-ui,sans-serif;pointer-events:none;white-space:normal;}
+.mapwrap > .movement-state[hidden] {display:none!important}
+@media (max-width:740px),(pointer:coarse) and (max-width:1100px) {
+  #dialog {--v18-dialog-pad:16px}
+  #dialog > .modal-countdown {top:0;margin:-16px -16px 12px;padding:8px 12px;font-size:14px}
+  .mapwrap > .movement-state {left:max(9px,env(safe-area-inset-left,0px));bottom:52px;font-size:10px;}
+}
+
+
+/* original section 36 */
+
+/* v1.9: only direct map or keyboard pickup, no extra exit buttons. */
+body[data-ui-phase="tutorial"] .game-stage #interact,body[data-ui-phase="prep"] .game-stage #interact,body[data-ui-phase="evacuate"] .game-stage #interact{display:none!important}
+@media (min-width:741px) and (pointer:fine){.game-stage #interact{display:none!important}.game-stage .controls{justify-content:flex-end}}
