@@ -41,5 +41,3 @@ function paintCommunitySupply(o){
   const sprite=SPRITES[o.item];
   if(sprite.complete&&sprite.naturalWidth)ctx.drawImage(sprite,x+4,y-2,24,24);
 }
-
-function moveScene(m,clock){incidentLeave();closeDialog();$('toast').classList.remove('visible');clearTimeout(toastTimer);advanceStoryTime(clock);if(S.stats.health<=0){end(true);return}S.route.push(LOC[m]);setMap(m);placeCommunitySupply(m);renderUI();sceneTransition(LOC[m],`H + ${String(S.clock).padStart(2,'0')}`);playCue('arrival');log(`抵達｜${LOC[m]}`);if(m==='relief'){log('體育館只開著入口的備用燈。三座提燈分別掛在登記桌、休息區和東側連廊。');toast('入口有燈。登記桌、床位和連廊還暗著。');}if(m==='basement'){incidentState().next=performance.now()+3200;if(S.landingDelay?.signal){const line=S.landingDelay.signal==='whistle'?'陳伯把哨聲聽得很清楚。「剛才我數了兩次，這下三個人都到了。」':S.landingDelay.signal==='flash'?'許志工指著樓層牌。「剛才那束光一照，我就知道你們在哪了。」':'值班員在三個名字旁畫了勾。「剛才回喊的，就是你吧？」';log(line);toast(line);}else{log('H + '+String(S.clock).padStart(2,'0')+'｜B1 頂燈仍未恢復。許志工已點亮營燈，在長椅旁引導居民就座。');toast('長椅旁亮著幾盞營燈。許志工招呼居民坐下。')}}}

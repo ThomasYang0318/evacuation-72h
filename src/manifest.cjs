@@ -1,4 +1,4 @@
-/* Explicit, ordered dependency graph for browser classic scripts. */
+/* Ordered dependency graph: class and data modules precede boot. */
 module.exports={
   "version": "v2.0",
   "scripts": [
@@ -37,6 +37,7 @@ module.exports={
     "src/input/camera.js",
     "src/input/touch.js",
     "src/input/keyboard.js",
+    "src/core/ticker.js",
     "src/ui/share.js",
     "src/core/entry.js",
     "src/mobile-shell.js"

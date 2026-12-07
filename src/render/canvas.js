@@ -76,7 +76,9 @@ function beginSceneFrame() {
   return true;
 }
 
-function draw(now){worldTick(now);incidentTick(now);frame++;updateMapCamera(now);
+class SceneRenderer {
+ constructor(surface){this.surface=surface;}
+ render(now){worldTick(now);incidentTick(now);frame++;updateMapCamera(now);
  if(!beginSceneFrame()){requestAnimationFrame(draw);return}
 
  incidentFloor();paintB1Directions();const pos=positionAt(now),nearId=nearest()?.id,depth=[];
@@ -88,4 +90,6 @@ function draw(now){worldTick(now);incidentTick(now);frame++;updateMapCamera(now)
  // labels and interaction prompts are screen overlays, never mixed into sprite depth.
  for(const o of objects){if(o.npc){if(o.kind==='incident'&&!incidentVisible(o))continue;let np=worldPos(o,now),a=np.x*T,b=np.y*T;if(o.kind!=='communitySupply'&&(o.kind||questsFor(o.id).length)){let bx=a+16,by=b+3+(frame%60<30?0:2);r(bx-7,by-7,14,14,'#3c3528');r(bx-5,by-5,10,10,o.kind==='incident'?'#eec98a':o.kind?'#b8d8b0':'#f5d081');label(o.kind==='station'?'+':o.kind==='incident'?'!':o.kind?'➜':'·',bx,by+3,'#594627',11)}if(mode==='stairs'&&o.kind==='down')continue;let tw=o.n.length*12+10,x=Math.max(1,Math.min(W*T-tw-1,a+16-tw/2));r(x,b+33,tw,15,'#23383be0');label(o.n,x+tw/2,b+44,'#e9ebd3',11)}else if(o.items?.length&&S.phase==='prep'&&(hoverId===o.id||(!hoverId&&nearId===o.id))){let k=o.items[0],a=o.x*T,b=o.y*T,t=ITEMS[k].n+' · '+ITEMS[k].w+'格',tw=t.length*10+14,xx=Math.max(2,Math.min(W*T-tw-2,a+16-tw/2));r(xx,b-20,tw,18,'#273a3cf8');label(t,xx+tw/2,b-7,'#fff0ce',11)}}
  if(path.length){const last=path[path.length-1];ctx.strokeStyle='#f8e1a6';ctx.lineWidth=2;ctx.strokeRect(last.x*T+4,last.y*T+4,T-8,T-8)}drawCollect(now);worldBubble(now);if(mode==='stairs')paintStairWords(now);if(S.phase==='tutorial'&&$('overlay').hidden){if(homeTutorialGoal(tutorialStep)) tutorialFocus()}if(['prep','evacuate'].includes(S.phase)&&S.seconds<=10){ctx.strokeStyle='#dca076';ctx.lineWidth=6;ctx.strokeRect(3,3,W*T-6,H*T-6)}drawTouchMarks(now);sceneContext.restore();requestAnimationFrame(draw)}
-
+}
+const sceneRenderer=new SceneRenderer(sceneSurface);
+function draw(now){return sceneRenderer.render(now);}

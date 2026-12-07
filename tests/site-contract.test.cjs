@@ -14,7 +14,7 @@ test('Ordered script and CSS dependency contracts',()=>{
 test('Functional boundaries are present',()=>{
  assert.match(read('src/core/bootstrap.js'),/const ITEMS=/);
  assert.match(read('src/data/quest-catalog.js'),/const QUESTS=/);
- assert.match(read('src/data/dialogues.js'),/const QUEST_DIALOGUE=/);
+ assert.match(read('src/data/dialogues.js'),/const QUEST_DIALOGUE\\s*=/);
  assert.match(read('src/scenes/manager.js'),/function setMap\(/);
  assert.match(read('src/systems/movement.js'),/function move\(/);
  assert.match(read('src/audio/audio.js'),/const gameAudio/);

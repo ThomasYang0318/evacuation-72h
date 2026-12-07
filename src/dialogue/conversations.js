@@ -1,11 +1,15 @@
 'use strict';
-function questConversation(quest) {
+class DialogueManager {
+ constructor(readState){this.readState=readState;}
+ get state(){return this.readState();}
+ opening(quest) {
   const scene = QUEST_DIALOGUE[quest.id];
   const opening = typeof scene.opening === 'function' ? scene.opening() : scene.opening;
   return {speaker: scene.speaker || quest.npc, opening};
 }
 
-function questExchange(quest, index) {
+
+ exchange(quest, index) {
   if(quest.id==='sharedGame'&&index===2&&nextPaperChallenge('pairs')==='expert'){
     return {speaker:'kid',player:'小晴，這次我想試試十對。',reply:'最後那兩張我也差點記錯。謝謝你陪我翻！'};
   }
@@ -14,6 +18,11 @@ function questExchange(quest, index) {
   return {speaker: speaker || scene.speaker || quest.npc, player, reply};
 }
 
+
+}
+const dialogueManager=new DialogueManager(()=>S);
+function questConversation(quest){return dialogueManager.opening(quest);}
+function questExchange(quest,index){return dialogueManager.exchange(quest,index);}
 let ongoingTalk=null;
 const talkPlaces={hall:'五樓走廊',stairs:'樓梯間',basement:'地下避難處',relief:'體育館',final:'中庭'};
 const residentPrompts={
@@ -191,29 +200,36 @@ function spendPhysicalEffort(cost){
   const detail='體力 −'+spent+(injury?' · 健康 −'+injury:'');
   return {spent,injury,detail};
 }
-function choose(i,paperFinished=false){let e=activeQuest,o=e?.options[i];if(!e||!questAvailable(e)||!o||!optionOK(o)||modalType!=='quest'||ongoingTalk?.quest!==e.id)return;const exchange=ongoingTalk.choices.get(i),before={...S.stats};if(!exchange)return;
+class QuestController {
+ constructor(readState){this.readState=readState;}
+ get state(){return this.readState();}
+ choose(i,paperFinished=false){let e=activeQuest,o=e?.options[i];if(!e||!questAvailable(e)||!o||!optionOK(o)||modalType!=='quest'||ongoingTalk?.quest!==e.id)return;const exchange=ongoingTalk.choices.get(i),before={...this.state.stats};if(!exchange)return;
 if(!paperFinished && e.id==='sharedGame' && (i===0||i===2)){
   startPaperGame(i===0?'route':'pairs',e,i);return;
 }
 if(o.effort&&!physicalWorkReady())return;
 const effort=o.effort?spendPhysicalEffort(o.effort):null;
 const result=effort?.injury?o.strainResult:o.r;
-playCue('decision');if(o.intake)markIntake(...o.intake);changeStats(o.d);changeRel(o.rel);let keysUsed=[...(o.need||[]),...(o.use||[])];if(o.any){let k=o.any.find(has);if(k)keysUsed.push(k)}if(o.useAny){let k=o.useAny.find(has);if(k)keysUsed.push(k)}for(let k of new Set(keysUsed))recordItem(k,e.title,(o.use||[]).includes(k)||(o.useAny||[]).includes(k));if(o.once)S.flags['used_'+o.once]=true;if(o.flag)S.flags[o.flag]=true;if(o.extraFlag)S.flags[o.extraFlag]=true;
-if(e.id==='medical'||e.id==='nurseShift'){S.flags.stairInjury=false;S.flags.effortInjury=false;}
-S.done.push(e.id);recordResidentMemory(e,i);if(o.risky){S.flags.riskCount=(S.flags.riskCount||0)+1;}if(o.fatal){S.flags.deathCause=o.fatal;S.stats.health=0;}
+playCue('decision');if(o.intake)markIntake(...o.intake);changeStats(o.d);changeRel(o.rel);let keysUsed=[...(o.need||[]),...(o.use||[])];if(o.any){let k=o.any.find(has);if(k)keysUsed.push(k)}if(o.useAny){let k=o.useAny.find(has);if(k)keysUsed.push(k)}for(let k of new Set(keysUsed))recordItem(k,e.title,(o.use||[]).includes(k)||(o.useAny||[]).includes(k));if(o.once)this.state.flags['used_'+o.once]=true;if(o.flag)this.state.flags[o.flag]=true;if(o.extraFlag)this.state.flags[o.extraFlag]=true;
+if(e.id==='medical'||e.id==='nurseShift'){this.state.flags.stairInjury=false;this.state.flags.effortInjury=false;}
+this.state.done.push(e.id);recordResidentMemory(e,i);if(o.risky){this.state.flags.riskCount=(this.state.flags.riskCount||0)+1;}if(o.fatal){this.state.flags.deathCause=o.fatal;this.state.stats.health=0;}
 const delta=e.loc==='hall'||e.loc==='stairs'?0:e.loc==='basement'?2:5;
 if(delta){
-  const elapsedCost=(e.loc==='basement'?3:6)+(capacity()>=10?2:0)+(S.scenario==='rain'&&e.loc==='relief'?1:0);
-  changeStats({energy:effort?0:-elapsedCost,comm:-(e.loc==='basement'&&S.scenario==='network'?6:2)});
+  const elapsedCost=(e.loc==='basement'?3:6)+(capacity()>=10?2:0)+(this.state.scenario==='rain'&&e.loc==='relief'?1:0);
+  changeStats({energy:effort?0:-elapsedCost,comm:-(e.loc==='basement'&&this.state.scenario==='network'?6:2)});
 }
-const intakeDamage=advanceStoryTime(Math.min(e.loc==='basement'?10:e.loc==='relief'?70:5,S.clock+delta));
+const intakeDamage=advanceStoryTime(Math.min(e.loc==='basement'?10:e.loc==='relief'?70:5,this.state.clock+delta));
 const effects=effort?{...o.d,energy:-effort.spent,health:-effort.injury}:o.d;
-S.decisions.push({id:e.id,title:e.title,choice:o.t,result,fact:e.fact,source:e.source||sourceMnd,history:e.history,items:[...new Set(keysUsed)],effects,rel:o.rel});
-log(e.title+'｜'+(effort?result+' '+effort.detail:o.t));S.lastResult=result;activeQuest=null;
-if((effort?.injury||intakeDamage)&&S.stats.health<=0){end(true);return}
-const receipt=visibleStats.map(({n,k})=>({n,delta:S.stats[k]-before[k]})).filter(s=>s.delta).map(({n,delta})=>n+' '+(delta>0?'+':'−')+Math.abs(delta)).join(' · ');
+this.state.decisions.push({id:e.id,title:e.title,choice:o.t,result,fact:e.fact,source:e.source||sourceMnd,history:e.history,items:[...new Set(keysUsed)],effects,rel:o.rel});
+log(e.title+'｜'+(effort?result+' '+effort.detail:o.t));this.state.lastResult=result;activeQuest=null;
+if((effort?.injury||intakeDamage)&&this.state.stats.health<=0){end(true);return}
+const receipt=visibleStats.map(({n,k})=>({n,delta:this.state.stats[k]-before[k]})).filter(s=>s.delta).map(({n,delta})=>n+' '+(delta>0?'+':'−')+Math.abs(delta)).join(' · ');
 finishQuestTalk(e,effort?.injury?{...exchange,reply:o.strainReply}:exchange,receipt);renderUI()}
 
+
+}
+const questController=new QuestController(()=>S);
+function choose(i,paperFinished=false){return questController.choose(i,paperFinished);}
 function showBag(i){if(!phoneLayout.matches && S.bag[i])playCue('bag');if(S.phase==='tutorial'){oldBag(i);return}let k=S.bag[i];if(!k)return;let use=['water','food','snack','power','hygiene'].includes(k)&&S.phase==='story'&&(k!=='power'||hasChoiceGear({need:['power','cable'],once:'charge'}));openDialog(`<div class="eyebrow">${S.phase==='prep'?'緊急避難包':'物資手帳'}</div><h2 id="dialogTitle">${ITEMS[k].n}</h2><div class="itemrow"><img class="item-icon" src="${ICONS[k]}" alt=""><div>${ITEMS[k].desc}<p>${ITEMS[k].w} 格 · 目前負重 ${capacity()}／${CAP}</p><p>行走每秒 −${walkingEnergyCost()} 體力</p>${S.phase==='prep'?`<p>丟棄後每秒 −${walkingEnergyCostFor(capacity()-ITEMS[k].w)} 體力</p>`:''}</div></div>${use?noteAtEvent({title:'自主使用物品',fact:'依自身需求合理使用物資。',source:sourceBag}):''}<div class="foot">${S.phase==='prep'?`<button data-drop="${i}">丟棄物品</button>`:''}${needsPrizeRoom()?`<button type="button" data-prize-set-aside="${i}" data-item="${k}">放下這件物品</button>`:''}${use?`<button class="primary" data-use="${i}" data-item="${k}">${rationAction[k]||(k==='power'?'充電':'使用')}</button>`:''}<button data-action="close">返回</button></div>`,'bag')}
 function useItem(i){if(S.phase!=='story')return;let k=S.bag[i];if(!['water','food','snack','power','hygiene'].includes(k))return;if(k==='power'){if(!hasChoiceGear({need:['power','cable'],once:'charge'}))return;S.flags.used_charge=true;recordItem('power','背包充電');recordItem('cable','背包充電');changeStats({comm:32})}else{recordItem(k,'自主使用',true,i);if(k==='water')markIntake('water');else if(k==='food'||k==='snack')markIntake('meal');changeStats(k==='water'?{health:7,energy:8}:k==='hygiene'?{health:7}:{energy:k==='food'?17:11})}S.decisions.push({title:'自主使用物品',choice:ITEMS[k].n,result:'在安全位置使用道具。',items:[k],fact:'依自身需求合理使用物資。'});log('使用 '+ITEMS[k].n);closeDialog();renderUI();toast(`已使用 ${ITEMS[k].n}`)}
 function epilogue(o){let line=characterAftermath(o.id);visitResident(o,line,true);if(!S.gains.includes(o.id)){S.gains.push(o.id);S.decisions.push({title:'最後的道別｜'+o.n,choice:'與居民道別',result:line,items:[]});renderUI()}}
