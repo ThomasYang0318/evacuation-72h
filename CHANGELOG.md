@@ -1,5 +1,15 @@
 # 版本紀錄
 
+## v2.2（2026-12-08）
+
+- 依網站作者提供的 Umami Cloud Tracking Code 啟用匿名流量與遊玩事件統計，僅適用正式 `https://thomasyang0318.github.io/evacuation-72h/` 與 `index.html`。
+- 沿用既有 `PrivateGameAnalytics` 動態注入一次 Umami script，避免額外貼入第二份追蹤碼導致重複計數；明確設定 Umami host URL 和網站識別碼。
+- 作者可在自己的 Umami 私人儀表板查看造訪量、估計訪客數、開始遊戲、住宅撤離、章節到達、結局與重玩次數；**遊戲 UI 沒有公開統計數字或管理員入口**。
+- 維持玩家本機退出、Do Not Track／Global Privacy Control、測試與 localhost 排除；不追蹤歷史版本快照，不上傳姓名或背包、對話內容。
+- 更新統計整合測試與使用說明，完整獨立版本另存為 `versions/v2.2.html`，舊版本快照保留。
+- 追蹤數據從 v2.2 正式上線、Umami 接收事件之後才開始累積，不能回溯過去；網站上線不等於已確認私人儀表板收到真實事件。
+
+
 ## v2.1（2026-12-08）
 
 - 修正居民自主活動的 `worldSync()` 持續覆寫 B1 路線提示：解除警報後即使靠近居民，仍優先引導前往東南集合點；解除警報前保留等候與非強制交談提示。
