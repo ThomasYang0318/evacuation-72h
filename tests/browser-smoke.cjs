@@ -129,7 +129,7 @@ const server=http.createServer((req,res)=>{
     return {config,local,externalScript:!!document.querySelector('script[src="https://cloud.umami.is/script.js"]'),
       counter:!!document.querySelector('#publicVisitorCount,#visitorCounter,[data-public-player-count]')};
   });
-  assert.equal(privacy.config,false,'owner must configure analytics before collection begins');
+  assert.equal(privacy.config,true,'Umami Website ID is configured for live GitHub Pages');
   assert.equal(privacy.local,false,'CI/localhost never collects player traffic');
   assert.equal(privacy.externalScript,false,'no third-party requests before setup');
   assert.equal(privacy.counter,false,'private analytics never prints public totals');

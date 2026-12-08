@@ -1,6 +1,6 @@
 /* Ordered dependency graph: analytics is optional and never changes gameplay. */
 module.exports={
-  "version": "v2.1",
+  "version": "v2.2",
   "scripts": [
     "src/game-systems.js",
     "src/analytics/config.js",
