@@ -2,7 +2,7 @@
 
 全民國防教育互動生存 RPG。
 
-目前版本：v2.0
+目前版本：v2.1
 
 最新網頁由 `index.html` 載入 `src/`、`styles/` 的獨立模組，不需遊戲框架；歷史完整可執行快照位於 `versions/`，物件導向架構與模組規範請見 [ARCHITECTURE.md](ARCHITECTURE.md)。
 
@@ -27,3 +27,7 @@
 ## 多興趣玩家研究統籌 Agent
 
 已建立 [玩家研究面板](agents/player-research/README.md) 與 `.github/agents/` 下的七種評審角色、統籌及修復協調 Agent。使用 [Player Panel GitHub Actions](.github/workflows/player-panel.yml) 產生**電腦、手機直向、手機橫向各自獨立**的模擬測試與截圖；確定的問題會交由對應領域 Agent，主觀意見仍需真正的 Agent／人工評審補齊。
+
+## v2.1 操作改善與私人統計
+
+電腦對話框改進焦點循環／關閉後返回位置；操作說明依手機／電腦分流。已備好 [私人匿名遊玩統計整合](docs/PRIVATE_ANALYTICS.md)，但需要作者自行填入 Umami Website ID 才會真正開始蒐集；遊戲內不顯示公開人數。

@@ -1,8 +1,10 @@
-/* Ordered dependency graph: class and data modules precede boot. */
+/* Ordered dependency graph: analytics is optional and never changes gameplay. */
 module.exports={
-  "version": "v2.0",
+  "version": "v2.1",
   "scripts": [
     "src/game-systems.js",
+    "src/analytics/config.js",
+    "src/analytics/private-analytics.js",
     "src/core/bootstrap.js",
     "src/core/services.js",
     "src/scenes/home.js",

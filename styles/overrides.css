@@ -83,3 +83,19 @@
 /* v1.9: only direct map or keyboard pickup, no extra exit buttons. */
 body[data-ui-phase="tutorial"] .game-stage #interact,body[data-ui-phase="prep"] .game-stage #interact,body[data-ui-phase="evacuate"] .game-stage #interact{display:none!important}
 @media (min-width:741px) and (pointer:fine){.game-stage #interact{display:none!important}.game-stage .controls{justify-content:flex-end}}
+
+/* v2.1: keyboard focus visibility and minimum touch sizes. */
+#dialog :is(button,a,summary,input,select,textarea):focus-visible,
+.top-actions button:focus-visible,#map:focus-visible,
+.touch-drawer :is(button,a):focus-visible{
+ outline:3px solid #ffda87;
+ outline-offset:3px;
+ border-radius:5px;
+}
+#dialog .analytics-privacy{margin:12px 0;padding:8px 11px;border:1px solid #70887a;border-radius:7px;line-height:1.65}
+#dialog .analytics-privacy summary{cursor:pointer;font-weight:650}
+#dialog .analytics-privacy p{font-size:13px;margin:9px 0}
+#dialog .analytics-privacy button{min-height:44px;padding:8px 12px}
+@media (max-width:740px),(pointer:coarse) and (max-width:1100px){
+ #dialog .foot button,#dialog .choices button,#dialog .talk-answer{min-height:44px}
+}

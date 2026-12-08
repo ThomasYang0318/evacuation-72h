@@ -48,3 +48,11 @@ test('B1 wayfinding opens only after official clearance',()=>{
  const last=Wayfinding.arrows(10).at(-1);
  assert.equal(last.join(','),'23,16,↙');
 });
+
+test('Story route hints update after official all-clear, and never force NPC dialogue',()=>{
+ assert.match(Wayfinding.navigationHint('basement',9),/等候正式通知/);
+ assert.match(Wayfinding.navigationHint('basement',10),/東南集合點/);
+ assert.match(Wayfinding.navigationHint('relief',70),/東側連廊/);
+ assert.match(Wayfinding.navigationHint('final',72),/道別不是必做/);
+ assert.match(Wayfinding.navigationHint('hall',0),/較寬的樓梯口/);
+});

@@ -275,7 +275,7 @@ function escapeReportText(value){
   return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
 
-function end(failed){S.phase='end';let name;let rel=S.relations, flags=S.flags;if(S.stats.health<=0||S.flags.deathCause){name='未能抵達明天'}else if(failed){name='下一站：醫療照護'}else if(S.stats.health<30){name='下一站：醫療照護'}else if(flags.bear&&flags.kidReunion){name='熊熊的任務完成了'}else if(flags.helper&&S.stats.trust>=48&&S.stats.health>=55){name='守護家園'}else if(flags.consoleAward&&(rel.gamer||0)>=3){name='最昂貴的磚頭'}else if(flags.late){name='晚了幾秒'}else if(S.stats.health<50||S.stats.energy<28){name='陌生人的善意'}else if(flags.truth&&S.stats.trust>=32){name='真相守門人'}else if(flags.family){name='我回來了'}else if(flags.noodles){name='泡麵富翁'}else if(S.stats.comm<15){name='永遠的離線'}else if(S.packed.length<=3&&!S.late){name='極簡生存者'}else{name='平安度過'}S.outcome=name;playCue(failed||S.stats.health<30?'loss':'ending');let unlocked=[];try{const saved=JSON.parse(localStorage.getItem('evac72-v5-endings')||'[]');unlocked=Array.isArray(saved)?saved.filter(n=>typeof n==='string'):[];if(!unlocked.includes(name))unlocked.push(name);localStorage.setItem('evac72-v5-endings',JSON.stringify(unlocked))}catch{unlocked=[name]};renderUI();showEndReport(name,unlocked)}
+function end(failed){S.phase='end';let name;let rel=S.relations, flags=S.flags;if(S.stats.health<=0||S.flags.deathCause){name='未能抵達明天'}else if(failed){name='下一站：醫療照護'}else if(S.stats.health<30){name='下一站：醫療照護'}else if(flags.bear&&flags.kidReunion){name='熊熊的任務完成了'}else if(flags.helper&&S.stats.trust>=48&&S.stats.health>=55){name='守護家園'}else if(flags.consoleAward&&(rel.gamer||0)>=3){name='最昂貴的磚頭'}else if(flags.late){name='晚了幾秒'}else if(S.stats.health<50||S.stats.energy<28){name='陌生人的善意'}else if(flags.truth&&S.stats.trust>=32){name='真相守門人'}else if(flags.family){name='我回來了'}else if(flags.noodles){name='泡麵富翁'}else if(S.stats.comm<15){name='永遠的離線'}else if(S.packed.length<=3&&!S.late){name='極簡生存者'}else{name='平安度過'}S.outcome=name;siteAnalytics.track('game_complete',{ending:name,completed:!(failed||S.stats.health<=0||S.flags.deathCause)});playCue(failed||S.stats.health<30?'loss':'ending');let unlocked=[];try{const saved=JSON.parse(localStorage.getItem('evac72-v5-endings')||'[]');unlocked=Array.isArray(saved)?saved.filter(n=>typeof n==='string'):[];if(!unlocked.includes(name))unlocked.push(name);localStorage.setItem('evac72-v5-endings',JSON.stringify(unlocked))}catch{unlocked=[name]};renderUI();showEndReport(name,unlocked)}
 function intro() {
   const controls = GameSystems.ControlScheme.intro(phoneLayout.matches);
   openDialog(`<time class="eyebrow" datetime="21:21">21:21</time>
@@ -284,6 +284,27 @@ function intro() {
     <div class="mission"><strong>目標</strong>　60 秒內裝好背包，到大門撤離。</div>
     <div class="foot"><button class="ghost" data-action="skipTutorial">跳過教學</button><button class="primary" data-action="tutorial">開始教學</button></div>`, 'intro');
 }
-function help(){openDialog(`<h2 id="dialogTitle">操作說明</h2><ul class="help-points"><li>${phoneLayout.matches?'手機：點地板移動、點物品拾取。':'電腦：WASD／方向鍵移動、E 拾取或交談，滑鼠也能點物品。'}</li><li>走到住宅大門自動撤離，進入五樓的開放式樓梯口會自動下樓。</li><li>拖曳查看附近，右下角小地圖可展開全圖；青色是你，金色是目標。</li><li>電腦可按 WASD／方向鍵移動、E 互動，Tab／Shift+Tab 切換對話選項、Enter 確認。</li><li>整備限時 60 秒，開啟選單仍會倒數。行走時依負重每秒消耗體力：空包 1 點／秒、1–5 格 2 點／秒、6–10 格 3 點／秒、11–14 格 4 點／秒。</li><li>停下約 1 秒後會開始恢復體力。體力歸零仍能緩慢移動，恢復至 ${WALK_AGAIN_AT} 點以前都會慢走。搬運等重活也會耗力，體力不足時硬撐可能受傷。</li><li>警報響起即停止搜集，前往大門。到避難處後，可與居民交談或休息。</li><li>缺水或肚子餓時，狀態列會提醒你。打開背包可喝一瓶水，或吃一份食物。</li><li>和居民交談時，可按右上角的「小知識」查看出處。</li></ul><div class="foot"><button class="primary" data-action="close">返回遊戲</button></div>`,'help')}
+function help(){
+ const phone=phoneLayout.matches;
+ const controls=phone?
+  '<li>手機：點地板移動、點物品拾取；地圖可以拖曳與縮放視野。</li><li>點右下小地圖查看全圖，背包／人物手帳從手機選單開啟。</li>':
+  '<li>電腦：WASD／方向鍵移動，E 拾取／交談；滑鼠也可點地板與物品。</li><li>對話使用 Tab／Shift+Tab 切換、Enter 確認，Esc 返回可關閉的選單。</li>';
+ const privacy=siteAnalytics.getPreferenceLabel();
+ const toggle=siteAnalytics.hasConfig()&&siteAnalytics.isGameOrigin()&&!siteAnalytics.privacyBlocked()?
+  '<button type="button" data-action="toggleAnalytics">'+(siteAnalytics.isOptedOut()?'重新允許匿名統計':'停止匿名統計')+'</button>':'';
+ openDialog(`<h2 id="dialogTitle">操作說明</h2>
+  <ul class="help-points">${controls}
+  <li>走進住宅大門即自動撤離；五樓開放式樓梯口可直接走入。</li>
+  <li>60 秒整備期間開啟背包、選單或說明仍持續倒數；倒數結束請立即撤離。</li>
+  <li>背包越重移動越慢、每秒耗力越多；停下約一秒體力會恢復，即使歸零仍能慢走。</li>
+  <li>到 B1 後遵循現場正式通知，解除警報前不要擅自離開；人物支線可自由選擇，不會強迫交談。</li>
+  <li>知識卡可查看避難原則與資料出處；現實發生警報時請立即依官方指示就近避難。</li></ul>
+  <details class="analytics-privacy"><summary>隱私與遊玩統計</summary>
+   <p>網站作者可能統計匿名網頁造訪、開始遊戲、抵達章節與結局等彙總數據，用來改善遊戲；不公開人數、不傳送姓名或對話、也不建立玩家帳號。</p>
+   <p>統計服務使用 Umami，未啟用時不會傳送任何統計資料。啟用後 Umami 會處理裝置與網路技術資訊以估算訪客和場次；不使用本站設定的追蹤 Cookie。你可以在此停用統計，也可在瀏覽器設定「Do Not Track」。</p>
+   <p><strong>${privacy}</strong></p>${toggle}
+  </details>
+  <div class="foot"><button class="primary" data-action="close">返回遊戲</button></div>`,'help');
+}
 
 
