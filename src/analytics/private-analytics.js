@@ -1,7 +1,7 @@
 'use strict';
 /**
  * Anonymous aggregated game analytics; there is no public counter.
- * The service is disabled until GAME_ANALYTICS_CONFIG.websiteId is filled.
+ * Analytics runs only on the explicitly allowed live GitHub Pages origin/path.
  * Never send names, inventory, conversation text, photos, or persistent IDs.
  */
 class PrivateGameAnalytics {
@@ -33,6 +33,8 @@ class PrivateGameAnalytics {
   script.src=this.config.trackerUrl;
   script.defer=true;
   script.dataset.websiteId=this.config.websiteId;
+  // Explicit host for dynamically inserted trackers (recommended by Umami).
+  script.dataset.hostUrl='https://cloud.umami.is';
   script.dataset.domains=this.config.hostname;
   script.dataset.excludeHash='true';
   script.onload=()=>{
