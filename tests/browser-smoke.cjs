@@ -133,7 +133,8 @@ const server=http.createServer((req,res)=>{
   assert.equal(privacy.local,false,'CI/localhost never collects player traffic');
   assert.equal(privacy.externalScript,false,'no third-party requests before setup');
   assert.equal(privacy.counter,false,'private analytics never prints public totals');
-  await page.evaluate(()=>{closeDialog();const b=document.querySelector('#help');b.focus();help();});
+  const opener=mobile?'touchMenu':'help';
+  await page.evaluate(id=>{closeDialog();const b=document.getElementById(id);b.focus();help();},opener);
   const helpText=await page.locator('#dialog').textContent();
   assert.match(helpText,mobile?/手機：點地板移動/:/電腦：WASD/);
   assert.match(helpText,/隱私與遊玩統計/);
@@ -143,9 +144,9 @@ const server=http.createServer((req,res)=>{
   await page.keyboard.press('Shift+Tab');
   assert.equal(await page.evaluate(()=>document.querySelector('#dialog').contains(document.activeElement)),true,
     'Reverse Tab must remain in open dialog');
-  assert.equal(await page.evaluate(()=>focusBeforeOverlay?.id),'help','modal should remember its opener');
+  assert.equal(await page.evaluate(()=>focusBeforeOverlay?.id),opener,'modal should remember its visible opener');
   await page.locator('#dialog [data-action="close"]').click();
-  assert.equal(await page.evaluate(()=>document.activeElement?.id),'help',
+  assert.equal(await page.evaluate(()=>document.activeElement?.id),opener,
     'Closing the modal should restore focus to the help button');
   assert.deepEqual(errors,[],'no console page errors or failed local resources');
   await context.close();
