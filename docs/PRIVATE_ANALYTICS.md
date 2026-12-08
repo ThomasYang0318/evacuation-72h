@@ -1,37 +1,34 @@
-# 私人遊玩統計（Umami）— 管理員設定
+# 私人遊玩統計：Umami Cloud（v2.2）
 
-目前整合程式已完成，但**尚未啟用**。需要網站作者自行建立私人的 Umami 網站，取得公開的 `Website ID`；沒有這個 ID 時程式不會傳送網路統計事件。
+**狀態：已設定 Website ID，程式可在正式網站啟用匿名統計。** 你提供的是可公開的網站追蹤識別碼，不是登入密碼或 API 金鑰。追蹤器只會在正式 GitHub Pages 網址載入，遊戲畫面不會顯示計數器。
 
-## 1. 建立分析網站
-1. 登入 [Umami Cloud](https://cloud.umami.is/)（Hobby 有免費方案；請以官方當前方案與事件配額為準）。
-2. 進入 Websites → Add website。名稱可以填「撤離倒數 72 小時」；網域填 `thomasyang0318.github.io`。
-3. 到 Websites → Edit → Tracking code，複製其中的 **Website ID**（UUID，形如 `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`）。
-4. 打開 `src/analytics/config.js`，將 `websiteId:''` 換為你自己的 UUID；不要寫入登入密碼或 API key。
-5. 在 GitHub 建立 PR；待測試通過合併到 main。資料會從合併後開始累積，**不能回溯網站原本的訪問次數**。
-6. 進入自己的 Umami 儀表板查看；**不要開啟 Share URL 或 Public Dashboard**，也不要把任何統計數字加進遊戲 HTML。
+## 查看私人數據
+1. 在 <https://cloud.umami.is/> 使用建立此 Website ID 的帳號登入，選擇「撤離倒數：72 小時」的網站。
+2. 使用 **Overview / Realtime** 查看 Pageviews、Visitors、Visits；使用 **Events** 查看自訂事件。只有有 Umami 權限的帳號能看到私人儀表板。
+3. **不要開啟 Share URL 或 Public Dashboard**，也不要在 README、遊戲網頁或 PR 附上私人報表連結。
+4. 驗證時可用未封鎖分析的瀏覽器開啟 <https://thomasyang0318.github.io/evacuation-72h/>。在 Umami 查看 Pageviews，再真正完成教學並進入正式整備，應出現 `game_start`。進入新場景及看見結局後應出現對應事件。
+5. 若數據沒有出現，先確認 GitHub Pages 已更新到 v2.2、網域設定為 `thomasyang0318.github.io`，並在瀏覽器 Network 檢查 `https://cloud.umami.is/script.js` 是否成功載入。廣告阻擋或瀏覽器隱私設定可能讓數字偏低。
 
-## 2. 可以看到什麼
+## 各數據代表什麼
 
-| 指標 | 代表 | 注意 |
-|---|---|---|
-| Pageviews | 被載入的網頁次數 | 包含只打開首頁的人，不代表真的玩 |
-| Visitors | Umami 估計的訪客數 | 使用去識別化技術推估，不能保證等於真人數 |
-| Visits | 估計造訪工作階段 | 同一人可多次訪問 |
-| `game_start` | 開始正式 60 秒整備的事件次數 | 一個人重玩可計多次 |
-| `tutorial_complete` | 完成操作教學 | 與略過教學分開 |
-| `evacuation_complete` | 走到住宅門口，完成整備撤離 | 以遊戲事件為準 |
-| `chapter_enter` | 抵達五樓、樓梯、B1、救濟站、中庭 | 可以看哪一關流失 |
-| `game_complete` | 遊戲真的出現結局 | 成功／失敗結局都會紀錄 |
-| `game_restart` | 按重新開始 | 不等於新人數 |
+| 私人儀表板指標 | 說明 |
+|---|---|
+| **Visitors** | Umami 去識別化估計的訪客數，不等於精確、可識別的人頭數 |
+| **Visits** | 預估造訪工作階段；同一人多次訪問可計多次 |
+| **Pageviews** | 有多少次載入遊戲網頁，不代表每次真的開始 |
+| `game_start` | 開始正式 60 秒整備的事件；重玩會重複計數 |
+| `tutorial_complete` | 完成八步遊戲操作教學 |
+| `evacuation_complete` | 成功走到住宅大門轉入下一階段 |
+| `chapter_enter` | 抵達五樓、樓梯、B1、救濟站、中庭的章節事件 |
+| `game_complete` | 出現遊戲結局，包含成功、死亡及需要醫療照護等 |
+| `game_restart` | 玩家選擇重新開始 |
 
-自訂事件只傳 `version`、`device`、`chapter`、`late`、`completed`、`ending`（皆為遊戲類別）；不傳玩家姓名、電子信箱、背包內容、對話、選擇全文、個人身分 ID。Umami 在處理匿名工作階段時可能使用 IP 與 User-Agent 產生輪換識別值，且可能受阻擋追蹤工具影響；數值是估計而非精確身分識別。
+統計事件僅傳送 `version`、`device`、`chapter`、`late`、`completed`、`ending` 等遊戲分類資訊；不會傳送姓名、電子信箱、對話原文、背包內容、玩家決策全文或自建的永久個人 ID。Umami 仍可能處理 IP 與瀏覽器技術資訊以產生匿名統計，因此它是**隱私導向分析**，不等於完全零資料處理。
 
-## 3. 不顯示給遊戲玩家
+## 公開遊戲與退出選擇
+- **公開頁面不顯示任何遊玩人數、排行榜或統計管理介面。** 玩家在「操作說明 → 隱私與遊玩統計」可以閱讀告知，選擇停止匿名統計；本機只儲存 `evac72.stats.optout` 偏好值。
+- 追蹤尊重 Do Not Track 與 Global Privacy Control。開啟退出選擇的瀏覽器不會主動載入 Umami script。
+- 只有正式 `https://thomasyang0318.github.io/evacuation-72h/` 和 `/evacuation-72h/index.html` 計入；`localhost`、GitHub Actions、其他網域與 `versions/` 歷史快照不計入。
+- 不會自動回溯 v2.2 啟用之前的訪客數。真實統計應以 Umami 私人儀表板是否收到事件為準，而非單看 GitHub Commit。
 
-本專案**沒有公開計數器、排行榜或管理員統計入口**。一般玩家在操作說明的「隱私與遊玩統計」可讀透明說明，並選擇停止蒐集，但看不到任何統計結果。只有你登入自己的 Umami 帳號可看到分析儀表板；請保持 Share URL 關閉。
-
-- 僅在正式 `https://thomasyang0318.github.io/evacuation-72h/` 或其 `index.html` 啟用，GitHub Actions、localhost、歷史 `versions/` 皆不計入。
-- 尊重 Do Not Track、Global Privacy Control 與使用者的匿名統計退出選擇；退出偏好只在瀏覽器本機保存布林值，不建立玩家帳號或追蹤 ID。
-- 這是第三方匿名分析服務，不是「完全零資料」。建議保持說明與隱私退出途徑、定期檢查 Umami 保留政策。
-
-官方文件：[新增網站](https://docs.umami.is/docs/add-a-website)／[安裝追蹤碼](https://docs.umami.is/docs/collect-data)／[事件追蹤](https://docs.umami.is/docs/track-events)／[儀表板分享設定](https://docs.umami.is/docs/enable-share-url)。
+官方文件：[收集網頁訪問](https://docs.umami.is/docs/collect-data)、[JavaScript 事件](https://docs.umami.is/docs/tracker-functions)、[追蹤配置](https://docs.umami.is/docs/tracker-configuration)。
