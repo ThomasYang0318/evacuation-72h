@@ -143,6 +143,7 @@ const server=http.createServer((req,res)=>{
   await page.keyboard.press('Shift+Tab');
   assert.equal(await page.evaluate(()=>document.querySelector('#dialog').contains(document.activeElement)),true,
     'Reverse Tab must remain in open dialog');
+  assert.equal(await page.evaluate(()=>focusBeforeOverlay?.id),'help','modal should remember its opener');
   await page.locator('#dialog [data-action="close"]').click();
   assert.equal(await page.evaluate(()=>document.activeElement?.id),'help',
     'Closing the modal should restore focus to the help button');
