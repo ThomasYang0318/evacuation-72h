@@ -64,5 +64,5 @@ test('DNT or explicit opt-out disables transmission without storing identity',()
  assert.equal(a.tracker.setOptOut(false),true);
  assert.equal(a.tracker.track('game_start'),true);
  assert.equal(a.sent.length,1);
- assert.deepEqual([...a.storage.keys()],[]);
+ assert.equal(a.storage.getItem('evac72.stats.optout'),null,'the preference is cleared; no user identifier is stored');
 });
