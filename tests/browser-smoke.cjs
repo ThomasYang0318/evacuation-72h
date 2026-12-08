@@ -120,6 +120,30 @@ const server=http.createServer((req,res)=>{
    assert.ok(story.sessionChanged&&story.sessionMatches&&story.versionAdvanced);
    process.stdout.write('PASS deep-controllers-and-story '+JSON.stringify(story.gaveBear)+'\n');
   }
+  // New v2.1 accessibility and privacy checks, separately for each viewport.
+  const privacy=await page.evaluate(()=>{
+    const config=siteAnalytics.hasConfig();
+    const local=siteAnalytics.canTrack();
+    return {config,local,externalScript:!!document.querySelector('script[src="https://cloud.umami.is/script.js"]'),
+      counter:!!document.querySelector('#publicVisitorCount,#visitorCounter,[data-public-player-count]')};
+  });
+  assert.equal(privacy.config,false,'owner must configure analytics before collection begins');
+  assert.equal(privacy.local,false,'CI/localhost never collects player traffic');
+  assert.equal(privacy.externalScript,false,'no third-party requests before setup');
+  assert.equal(privacy.counter,false,'private analytics never prints public totals');
+  await page.evaluate(()=>{closeDialog();const b=document.querySelector('#help');b.focus();help();});
+  const helpText=await page.locator('#dialog').textContent();
+  assert.match(helpText,mobile?/手機：點地板移動/:/電腦：WASD/);
+  assert.match(helpText,/隱私與遊玩統計/);
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(()=>document.querySelector('#dialog').contains(document.activeElement)),true,
+    'Tab must remain in open dialog');
+  await page.keyboard.press('Shift+Tab');
+  assert.equal(await page.evaluate(()=>document.querySelector('#dialog').contains(document.activeElement)),true,
+    'Reverse Tab must remain in open dialog');
+  await page.locator('#dialog [data-action="close"]').click();
+  assert.equal(await page.evaluate(()=>document.activeElement?.id),'help',
+    'Closing the modal should restore focus to the help button');
   assert.deepEqual(errors,[],'no console page errors or failed local resources');
   await context.close();
   process.stdout.write('PASS '+label+' '+JSON.stringify({tutorial:copy.slice(0,45),door:state.scene,stairs:stair.scene,b1:b1.after})+'\n');

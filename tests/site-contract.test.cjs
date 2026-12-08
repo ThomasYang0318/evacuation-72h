@@ -41,3 +41,14 @@ test('Ticker is initialized only after the boot scene is ready',()=>{
  assert.match(ticker,/function startGameTicker\(\)/);
  assert.match(entry,/resetState\(\);openGameEntry\(\);reflectAudioControls\(\);startGameTicker\(\);requestAnimationFrame\(draw\)/);
 });
+
+test('Optional analytics loads before game engine but is off until owner setup',()=>{
+ const html=read('index.html'),config=read('src/analytics/config.js'),telemetry=read('src/analytics/private-analytics.js');
+ const links=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
+ const configIndex=links.indexOf('./src/analytics/config.js'),engineIndex=links.indexOf('./src/core/bootstrap.js');
+ assert.ok(configIndex>=0&&configIndex<engineIndex);
+ assert.match(config,/websiteId:''/);
+ assert.match(telemetry,/privacyBlocked/);
+ assert.match(telemetry,/allowedNames=new Set/);
+ assert.doesNotMatch(html,/publicVisitorCount|visitorCounter|data-public-player-count/);
+});
