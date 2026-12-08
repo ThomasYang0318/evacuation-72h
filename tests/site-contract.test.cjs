@@ -52,3 +52,10 @@ test('Optional analytics loads before game engine but is off until owner setup',
  assert.match(telemetry,/allowedNames=new Set/);
  assert.doesNotMatch(html,/publicVisitorCount|visitorCounter|data-public-player-count/);
 });
+
+test('Autonomous world updates cannot overwrite the all-clear route hint',()=>{
+ const world=read('src/world/citizens.js');
+ assert.match(world,/const allClear=\(mode==='basement'&&S\.clock>=10\)/);
+ assert.match(world,/GameSystems\.Wayfinding\.navigationHint\(mode,S\.clock\)/);
+ assert.doesNotMatch(world,/可在此等候解除警報。/);
+});
