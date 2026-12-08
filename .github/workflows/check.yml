@@ -42,7 +42,7 @@ jobs:
   # Only same-repository v2.0 PR branches may commit the reproducible snapshot.
   standalone-snapshot:
     needs: [unit-tests, browser-smoke]
-    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'refactor-v2.') }}
+    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (startsWith(github.head_ref, 'refactor-v2.') || startsWith(github.head_ref, 'feature/v2.1-')) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -54,16 +54,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Generate deterministic v2.0 snapshot
+      - name: Generate deterministic versioned snapshot
         run: node tools/build-standalone.cjs
       - name: Commit snapshot only when changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add versions/v2.0.html
+          git add versions/v2.1.html
           if git diff --cached --quiet; then
             echo "Snapshot already up-to-date"
           else
-            git commit -m "build(v2.0): 保留單檔可執行版本"
+            git commit -m "build(v2.1): 保留單檔可執行版本"
             git push origin HEAD:${{ github.head_ref }}
           fi
