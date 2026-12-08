@@ -170,7 +170,7 @@ function renderTouchCopy() {
     $('sceneStatus').textContent = phase === 'evacuate' ? '立即撤離' : atDoor() ? '已到大門' : '整備中';
   } else if (phase === 'story') {
     syncStoryTouch(nearest());
-    $('hint').textContent = nearest() ? '點人物交談，或點空地移動。' : '點地板移動，點人物或任務標記互動。';
+    $('hint').textContent = nearest() ? '點人物交談（可略過），或點空地移動。' : GameSystems.Wayfinding.navigationHint(mode,S.clock);
   }
 }
 

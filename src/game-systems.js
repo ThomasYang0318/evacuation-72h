@@ -25,6 +25,16 @@ const GameSystems=(()=>{
  class Wayfinding{
   static arrows(hour){return hour<10?[]:[[5,6,'→'],[10,6,'→'],[16,6,'→'],[22,6,'→'],[24,9,'↓'],[24,13,'↓'],[23,16,'↙']]}
   static isExitOpen(hour){return hour>=10}
+  static navigationHint(mode,hour){
+   switch(mode){
+    case 'hall':return '從右側較寬的樓梯口走入，不需再點入口圖示。';
+    case 'stairs':return '沿樓梯向下；照明不足時可停下並尋求工作人員協助。';
+    case 'basement':return hour<10?'仍在避難中，等候正式通知；居民對話可跳過。':'警報已解除，沿地面箭頭前往東南集合點。';
+    case 'relief':return hour<70?'在體育館等待下一次通知；可以自由休息或交談。':'中庭集合已開放，沿東側連廊前往下一站。';
+    case 'final':return '前往東南的點名桌查看結局；與居民道別不是必做。';
+    default:return '請留意現場安全指示。';
+   }
+  }
  }
  return Object.freeze({InventoryModel,PassageZones,ControlScheme,Wayfinding});
 })();
