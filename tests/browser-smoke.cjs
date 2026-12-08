@@ -75,7 +75,7 @@ const server=http.createServer((req,res)=>{
   assert.equal(b1.before,0,'B1 should not direct escape before clearance');
   assert.ok(b1.after>0,'B1 should point to SE exit when all-clear');
   const guidance=await page.locator('#hint').textContent();
-  assert.match(guidance,/東南集合點/,'B1 instructions must update when the all-clear is announced');
+  assert.match(guidance,/東南集合點/,'B1 route hint: '+JSON.stringify(await page.evaluate(()=>({hint:document.getElementById('hint').textContent,mode,clock:S.clock,phase:S.phase,near:nearest()?.id||null,expected:GameSystems.Wayfinding.navigationHint(mode,S.clock)}))));
   await page.screenshot({path:path.join(output,label+'-b1.png'),fullPage:false});
   // Deep-regression checks exercise the actual controllers and an optional quest.
   if(!mobile){
